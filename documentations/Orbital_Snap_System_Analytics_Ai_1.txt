@@ -1,0 +1,402 @@
+================================================================================
+SYSTEM ANALYTICS DOCUMENT: ORBITAL SNAP (AI-READABLE SPECIFICATION)
+================================================================================
+
+[METADATA]
+PROJECT_NAME: Orbital Snap
+DOCUMENT_TYPE: System Analytics Specification
+SCOPE: Mandatory requirements FR-01 to FR-08 (Stages V0.1 - V1.0) and key desirable requirements FR-09 to FR-10 (Stage V1.1)
+FORMAT_NOTE: Plain-text specification; visual/Mermaid diagrams converted to structured text flows and state transitions.
+
+[1_FUNCTIONAL_COVERAGE]
+Covers:
+- Detailed function specifications (inputs, outputs, business rules, relationships), including camera control, double/single click separation, module inversion, and item-on-item interaction during drag-and-drop.
+- Behavioral flows and state transitions (converted to structured text).
+- Step-by-step system operation scenarios, including alternative flows and exception handling.
+- Open questions, accepted assumptions, and end-to-end requirements traceability.
+
+[2_DETAILED_SYSTEM_FUNCTIONS]
+
+FUNCTION: F-01 | Two-Layer Tetris Grid and Input Control
+TRACEABILITY_LINK: FR-01
+ACTOR: Player
+INPUTS:
+  - Mouse cursor coordinates (converted to local platform grid coordinates)
+  - Mouse presses (single press-and-hold / double click)
+  - Keys: Q (-90 deg rotation), E (+90 deg rotation), F (inversion/mirroring)
+  - Target layer (main layer or wire layer)
+OUTPUT:
+  - Movement, rotation, or mirroring of the module matrix in the selected layer's cell array
+  - Update of wire connections
+  - Or return of the object to its previous position
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Click separation (world vs. UI):
+    * On platform grid: single press-and-hold initiates dragging (releasing in place leaves the object in place); double click opens containers/object menus or toggles wire connection state.
+    * Inside UI menus: normal single clicks work.
+  - Module transformation during dragging: Q rotates counterclockwise (-90 deg), E rotates clockwise (+90 deg), F inverts (mirrors) the shape matrix.
+  - Layers:
+    * Lower layer: wires; automatically connect to adjacent wire cells; double-clicking a wire changes its connection state.
+    * Main layer: modules and conveyors with matrix-based collision checks.
+  - Collision with interaction: releasing dragged object A over an occupied cell with object B triggers the F-10 interaction rule (if defined) instead of a collision error.
+RELATIONSHIPS: Precedes F-02, F-03, F-10.
+
+FUNCTION: F-02 | Tetris Containers, Object Inventories, and Multi-Selection
+TRACEABILITY_LINK: FR-02
+ACTOR: Player
+INPUTS:
+  - Double click on an object in the world (open inventory)
+  - Single clicks / dragging in the menu
+  - Selection box (V1.0+ only; not in V0.1)
+OUTPUT:
+  - Movement of a single object, a group of objects, or an entire filled container
+  - Display/hide of the object inventory window
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Unified inventory model (no exchange buffers): machines and lasers do not have hidden transfer buffers; each object has its own Tetris inventory (like a container), where resources appear and are consumed directly.
+  - Scale consistency: a module's dimensions and shape are identical inside a container and on the platform grid; a container's internal space may exceed its external dimensions (e.g., external 3x3 -> internal 5x7).
+  - Type-based nesting filter:
+    * Placing other containers inside a regular container is forbidden (anti-nesting).
+    * Placing any objects other than mined ore inside a drilling laser is forbidden.
+  - Filled containers can be dragged with the mouse without unloading their contents.
+  - Resources can be picked up with the mouse directly from a moving conveyor.
+  - Multi-selection with a selection box is available starting from V1.0.
+RELATIONSHIPS: Uses F-01; blocked by F-08 rules for unpaid goods.
+
+FUNCTION: F-03 | Adjacency Validation and Power-Grid Calculation
+TRACEABILITY_LINK: FR-03
+ACTOR: System (fixed simulation tick)
+INPUTS:
+  - Main-layer and wire-layer tables
+  - Battery charge
+  - Contents of machine inventories
+OUTPUT:
+  - Update of module active flag
+  - Deduction of energy from connected batteries
+  - Start of production or drilling tick
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Check order: first check for input resources/target needed for operation, then check for energy.
+  - Adjacency rules:
+    * Fuel tank must border engines (fuel is not consumed in V1).
+    * Container must border the drilling laser (or a conveyor/container must be at the output port).
+  - Load distribution: system finds all batteries connected via active wires with sufficient charge; required energy E is divided equally among N suitable batteries (E / N).
+RELATIONSHIPS: Depends on F-01; controls activation of F-04, F-05, F-07.
+
+FUNCTION: F-04 | Camera, Piloting, and Shuttle Autopilot
+TRACEABILITY_LINK: FR-04
+ACTOR: Player, System (camera / autopilot)
+INPUTS:
+  - WASD keys
+  - Click on UI platform-switch button
+  - Double click on autopilot block -> single clicks in autopilot menu (record points, launch)
+OUTPUT:
+  - Free camera movement or shuttle control
+  - Memorization of two waypoints (coordinates + rotation angle)
+  - Shuttle flight along the route
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Camera and platform switching:
+    * When piloting module is inactive, WASD moves the camera freely, aligning to the platform grid in the center of the screen, bounded around the currently bound player platform.
+    * Persistent UI button switches focus to another player-owned platform (teleports camera and updates constraint center).
+  - Manual piloting: when piloting module is active, WASD controls shuttle thrust and rotation; all attached modules rotate with the hull. Fuel is not consumed in V1.
+  - Autopilot recording and flight:
+    * First press of record button stores coordinates (X, Y) and rotation angle R of Point 1.
+    * Second press stores coordinates (X, Y) and rotation angle R of Point 2.
+    * On launch, the shuttle: (1) turns its nose toward the next point, (2) flies to its coordinates, (3) rotates to the saved angle R.
+  - Obstacle avoidance on route is desirable but not mandatory for V1.
+RELATIONSHIPS: Transitions to F-06 when entering the station port zone.
+
+FUNCTION: F-05 | Asteroid Drilling
+TRACEABILITY_LINK: FR-05
+ACTOR: System (fixed tick), Player (shuttle positioning)
+INPUTS:
+  - Position and direction of laser beam
+  - Distance to asteroid
+  - Ore reserve in asteroid
+  - Free space in laser inventory
+OUTPUT:
+  - Reduction of ore reserve in asteroid
+  - Appearance of an "Ore" item directly in laser inventory (or loss if inventory is full)
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Laser drills automatically when an asteroid is within beam radius/sector and energy is available per F-03.
+  - Mined ore goes directly into the laser's Tetris inventory; if no free space exists, the resource is lost (no exchange buffer).
+  - Mining stops when the asteroid is depleted.
+RELATIONSHIPS: Starts after F-01 and F-03; supplies resources to F-07.
+
+FUNCTION: F-06 | Docking and Undocking with the Station
+TRACEABILITY_LINK: FR-06
+ACTOR: Player / Autopilot, System
+INPUTS:
+  - Coordinates of shuttle port relative to station port
+  - Platform dimensions
+OUTPUT:
+  - Alignment of shuttle to station grid with port contact
+  - Activation of docking cooldown
+  - Opening of logistics bridge
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - When shuttle port enters station port capture zone, system checks if the shuttle platform intersects station platforms or other shuttles along the alignment path (individual modules are not checked).
+  - If no platform intersections exist, the shuttle smoothly aligns to the grid so ports touch.
+  - Post-docking cooldown of several seconds (2-3 sec) applies; once expired, moving the shuttle sideways (WASD) undocks it.
+RELATIONSHIPS: Connects F-04 and F-07 / F-08.
+
+FUNCTION: F-07 | Conveyor Logistics and Crafting
+TRACEABILITY_LINK: FR-07
+ACTOR: System (fixed tick), Player (recipe configuration)
+INPUTS:
+  - Conveyor directions
+  - Machine input/output ports
+  - Contents of object Tetris inventories
+OUTPUT:
+  - Movement of items along belt (maximum 1 item per cell)
+  - Loading raw materials into machine inventory
+  - Spawning finished products into machine inventory or onto adjacent conveyor/container
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Machine ports: machines pull a resource from the cell in front of the input port every tick (even if the conveyor on that cell is not rotated directly into the port) and output finished items to the cell in front of the output port if a conveyor or container is present.
+  - Container and battery rule: resources/energy can be drawn from any side, but feeding into them requires a conveyor (or wire) leading into/out of them.
+  - Waiting and overflow: when target machine or container inventory is full, items wait on the conveyor or in the previous object's inventory. If a machine finishes crafting while its own inventory is completely full and no output exists, the produced resource is lost (no exchange buffer).
+RELATIONSHIPS: Uses F-01 and F-06; supplies goods for F-08.
+
+FUNCTION: F-08 | Trade Shipyard and NPC Ships
+TRACEABILITY_LINK: FR-08
+ACTOR: Player, System (NPC shuttle spawner)
+INPUTS:
+  - Trade module at the port
+  - Menu settings (single clicks: "Auto-sell", "Auto-buy" checkboxes, shuttle type filter)
+  - Transferred goods, player balance
+OUTPUT:
+  - Spawn and docking of trade ships
+  - Trade calculation, balance update, ship departure
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Shuttle type filter (e.g., "Resource shuttle") reduces spawn frequency of filtered types.
+  - Confirmation mode: items moved to shuttle and station appear in trade lists; confirm button is inactive if player balance is insufficient.
+  - "Unpaid" status: before payment, items moved from the ship carry an "Unpaid" label prohibiting placing them in a container, on a conveyor, connecting them to power, or loading resources into them (by mouse or conveyor).
+  - Departure before confirmation: if the shuttle departs before confirmation, player's items return to free space at the station, and unpaid ship items on the station (if deployed and unable to fit automatically back onto the shuttle) are lost.
+  - With auto-sell/auto-buy checkboxes enabled, settlement is instant.
+RELATIONSHIPS: Depends on F-02, F-06, F-07.
+
+FUNCTION: F-09 | Save and Load (V1.1)
+TRACEABILITY_LINK: FR-09 (V1.1)
+ACTOR: Player / System
+INPUTS: Platform tables, coordinates, object inventories, autopilot points, balance
+OUTPUT: Serialization and restoration of the game world
+
+FUNCTION: F-10 | Item-on-Item Interaction During Overlap
+TRACEABILITY_LINK: FR-02
+ACTOR: Player, System
+INPUTS:
+  - Dragged tool object A
+  - Target object B under cursor
+  - Interaction recipe table
+OUTPUT:
+  - Transformation/removal of target B
+  - Return of tool A to its original position
+  - Appearance of new object/resource C in the nearest free cell
+BUSINESS_RULES_AND_CONSTRAINTS:
+  - Triggers when releasing object A over object B (on both platform grid and inside container inventory).
+  - Example: dragging scrap/screwdriver (A) onto a garbage pile (B) removes B, returns A to its previous position, and creates scrap metal (C) in a free space.
+  - If no rule exists for pair (A, B) in the interaction table, standard placement refusal triggers (red highlight and return of A).
+RELATIONSHIPS: Extends F-01 and F-02.
+
+[3_BEHAVIORAL_FLOWS_AND_STATES]
+
+ACTOR_TO_USE_CASE_MAPPING:
+  - Player:
+    * Grid, layers, Q/E/F, double click (F-01) [extended by: Item-on-item interaction (F-10)]
+    * Object inventories and multi-selection (F-02)
+    * WASD camera and platform switching (F-04)
+    * Piloting and 2-point autopilot (F-04)
+    * Docking / undocking (F-06)
+    * Trading and trade confirmation (F-08)
+    * Save and load (F-09, V1.1)
+  - Simulation (Tick):
+    * Power-grid and adjacency calculation (F-03)
+    * Asteroid drilling (F-05)
+    * Conveyors and crafting in inventory (F-07)
+  - NPC Traffic System:
+    * Spawn and departure of trade shuttles (F-08) [includes: Docking / undocking (F-06)]
+
+FLOW_3_2: Dragging and Item Overlap (F-01, F-02, F-10)
+  1. LMB press on object A.
+  2. Check hold/mouse movement:
+     - IF released immediately without drag:
+       * Check for second click (double click):
+         - NO -> Leave object in place.
+         - YES -> Open object menu / toggle wire.
+     - IF holding/dragging:
+       * Apply Q/E (rotation) and F (inversion) transforms.
+       * Release LMB over target cell.
+       * Check if target cells are free and in bounds:
+         - YES -> Place object A.
+         - NO -> Check if object B is under cursor:
+           * NO -> Return A to original position.
+           * YES -> Check interaction recipe table for (A + B):
+             - NO -> Return A to original position.
+             - YES -> Remove B, return A back, create resource C in a free cell.
+
+FLOW_3_3: Autopilot Flight (F-04)
+  1. Launch autopilot from menu.
+  2. Read coordinates (X, Y) and angle R of next point (1 or 2).
+  3. Turn shuttle nose toward (X, Y).
+  4. Fly straight-line approach to (X, Y) (optional: obstacle avoidance).
+  5. Repeat flight until coordinates (X, Y) are reached.
+  6. Rotate shuttle to saved angle R.
+  7. Check if station port is nearby and platforms do not intersect:
+     - YES -> Align and dock shuttle.
+     - NO -> Wait at point.
+
+FLOW_3_4: Trading at the Shipyard (F-08)
+  1. NPC Shuttle approaches and docks with Trade Module (platform intersection check).
+  2. Trade Module notifies Dock Menu UI to display shuttle and its containers.
+  3. Player moves ore to shuttle (mouse or conveyor) -> Dock Menu adds ore to "For Sale" list.
+  4. Player moves T2 module from port to station -> Dock Menu attaches "Unpaid" label and adds to "For Purchase" list.
+  5. Branch:
+     - CASE A (Player presses "Confirm Trade" with sufficient money):
+       * Single click "Confirm" -> Check balance -> Process payment -> Remove "Unpaid" label.
+     - CASE B (Parking timer expires before confirmation):
+       * Departure timer = 0 -> Return player's ore to free space at station -> Remove unpaid T2 module if it does not fit back -> NPC Shuttle undocks and departs.
+
+STATE_MACHINE_3_5: Shuttle Lifecycle (F-04, F-06)
+  INITIAL_STATE: Docked (at start or upon successful docking)
+  TRANSITIONS:
+    - Docked -> UndockingCooldown : Docking completed (cooldown 2-3 sec)
+    - UndockingCooldown -> Docked : Cooldown expired, shuttle in place
+    - Docked -> ManualFlight : WASD movement (cooldown passed, pilot active)
+    - Docked -> AutoPilotFlight : Autopilot launched (cooldown passed)
+    - ManualFlight -> AutoPilotFlight : Autopilot enabled
+    - AutoPilotFlight -> ManualFlight : WASD control override
+    - ManualFlight -> DockingAlignment : Ports nearby + no platform collisions
+    - AutoPilotFlight -> DockingAlignment : Ports nearby + no platform collisions
+    - DockingAlignment -> Docked : Alignment completed
+
+[4_SYSTEM_OPERATION_SCENARIOS]
+
+SCENARIO_1: Assembly, Object Transformation, and Interaction in V0.1
+  LINKED_FUNCTIONS: F-01, F-02, F-10
+  ACTOR: Player
+  PRECONDITIONS: Starting scene loaded; camera focused on 5x7 platform with a 3x3 container.
+  MAIN_FLOW:
+    1. Double-click container to open its Tetris menu (5x7).
+    2. Single-click and drag T-shaped laser (3x2) from menu onto platform grid.
+    3. During drag, press E (clockwise rotation) and F (inversion), then release LMB on free cells -> laser is fixed.
+    4. Lay wires on lower layer; double-click a wire to toggle its connection.
+  ALTERNATIVE_FLOW: Drag scrap over a garbage pile -> garbage pile disappears, scrap returns to original cell, scrap metal appears in free space.
+  EXCEPTIONS:
+    - Single click on container in world: system waits for drag and leaves container in place upon release.
+    - Placing a container into another container or an extra object into the laser: action blocked, object returned.
+  POSTCONDITIONS: Objects placed; menus controlled by single clicks; world controlled by double clicks.
+
+SCENARIO_2: Recording Autopilot Points, Drilling, and Docking
+  LINKED_FUNCTIONS: F-03, F-04, F-05, F-06
+  ACTOR: Player, System
+  PRECONDITIONS: Shuttle has laser, container, battery, and autopilot installed; wires connected.
+  MAIN_FLOW:
+    1. Laser aimed at asteroid with wire power -> mined ore appears directly in laser inventory (and goes into adjacent container).
+    2. Double-click autopilot to open menu -> single-click to record Point 1 (near asteroid) -> fly to station via WASD -> record Point 2 (coordinates and angle).
+    3. Launch autopilot -> shuttle turns toward next point, flies to it, rotates to saved angle.
+    4. Near station port, system checks platform intersection; if clear, shuttle aligns so ports touch.
+  ALTERNATIVE_FLOW: Press UI platform-switch button -> camera teleports to base; WASD moves camera (aligning to grid at screen center) within base radius.
+  EXCEPTIONS:
+    - Laser inventory full during drilling: new resource does not fit and is lost.
+    - Shuttle platform touches edge of neighboring shuttle or station during docking: docking blocked until space is freed.
+  POSTCONDITIONS: Shuttle docked; undocking cooldown started.
+
+SCENARIO_3: Conveyors, Ports, and Trade Shipyard
+  LINKED_FUNCTIONS: F-07, F-08
+  ACTOR: Player, NPC Traffic System
+  PRECONDITIONS: Trade module connected to station port; auto checkboxes off.
+  MAIN_FLOW:
+    1. Port conveyor takes ore from shuttle inventory; smelter takes ore from cell in front of input port and spawns metal into its inventory / onto output conveyor.
+    2. Trade shuttle arrives and docks at shipyard.
+    3. Player moves metal to ship and desired module to station (module receives "Unpaid" label).
+    4. Player opens port menu and confirms trade with a single click.
+  ALTERNATIVE_FLOW: Player takes ore with mouse directly from a moving conveyor, OR enables auto-sell/auto-buy checkboxes.
+  EXCEPTIONS:
+    - Attempting to load resources into an unpaid module or place it on a conveyor: forbidden by "Unpaid" label.
+    - Shuttle departure before confirmation: player goods return to station; unpaid deployed ship objects are lost.
+  POSTCONDITIONS: Trade completed or cleanly cancelled.
+
+[5_OPEN_QUESTIONS_AND_ASSUMPTIONS]
+- POWER_GRID_VS_FUEL_V1: Liquids and fuel are not consumed in V1, but the electrical grid (wires + batteries + E/N load sharing) is fully functional.
+- MACHINE_INVENTORY_OVERFLOW: Machines have no exchange buffer; if a machine/laser's own inventory has no free space, newly produced resources are lost (conveyors before a full machine still hold items in a waiting backlog).
+- AUTOPILOT_OBSTACLE_AVOIDANCE: Straight-line flight between Point 1 and Point 2 without complex pathfinding is accepted for V1; obstacle avoidance is deferred to later stages.
+
+[6_REQUIREMENTS_TRACEABILITY]
+
+REQ_ID: FR-01
+  REQUIREMENT: Two-layer Tetris grid
+  ANALYTICS_FUNCTION: F-01 Grid, layer, and input control (Q/E/F, double click)
+  FLOWS_AND_SCENARIOS: Actor Mapping, Flow 3.2, Scenario 1
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-02
+  REQUIREMENT: Tetris containers and drag-and-drop
+  ANALYTICS_FUNCTION: F-02 Object inventories; F-10 Item-on-item interaction
+  FLOWS_AND_SCENARIOS: Actor Mapping, Flow 3.2, Scenarios 1, 3
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-03
+  REQUIREMENT: Adjacency rules and power grid
+  ANALYTICS_FUNCTION: F-03 Adjacency validation and power-grid calculation
+  FLOWS_AND_SCENARIOS: Actor Mapping, Scenario 2
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-04
+  REQUIREMENT: Free flight and piloting
+  ANALYTICS_FUNCTION: F-04 WASD camera, platform switching, 2-point autopilot
+  FLOWS_AND_SCENARIOS: Actor Mapping, Flow 3.3, State 3.5, Scenario 2
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-05
+  REQUIREMENT: Asteroid drilling
+  ANALYTICS_FUNCTION: F-05 Drilling into laser inventory
+  FLOWS_AND_SCENARIOS: Actor Mapping, Scenario 2
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-06
+  REQUIREMENT: Docking with station
+  ANALYTICS_FUNCTION: F-06 Docking with platform check and cooldown
+  FLOWS_AND_SCENARIOS: Actor Mapping, State 3.5, Scenario 2
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-07
+  REQUIREMENT: Conveyors and basic factory
+  ANALYTICS_FUNCTION: F-07 Conveyors, ports, and crafting without buffers
+  FLOWS_AND_SCENARIOS: Actor Mapping, Scenario 3
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-08
+  REQUIREMENT: Trade port and NPC ships
+  ANALYTICS_FUNCTION: F-08 Trade shipyard and NPC ships
+  FLOWS_AND_SCENARIOS: Actor Mapping, Flow 3.4, Scenario 3
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-09
+  REQUIREMENT: Save and load (desirable, V1.1)
+  ANALYTICS_FUNCTION: F-09 Save and load
+  FLOWS_AND_SCENARIOS: Actor Mapping (deferred to V1.1)
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+REQ_ID: FR-10
+  REQUIREMENT: Extended state sprites (desirable, V1.1)
+  ANALYTICS_FUNCTION: (Deferred to V1.1)
+  FLOWS_AND_SCENARIOS: (Deferred to V1.1)
+  ARCH_STAGE_3: [TBD]
+  TEST_STAGE_4: [TBD]
+  DOC_STAGE_5: [TBD]
+
+================================================================================

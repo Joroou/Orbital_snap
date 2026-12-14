@@ -1,0 +1,87 @@
+{
+	"modules": {
+		"container_3x3": {
+			"display_name": "Container 3x3",
+			"description": "Cargo container with a 5x7 inventory. Double-click to open. Cannot hold other containers.",
+			"shape": ["XXX", "XXX", "XXX"],
+			"color": "#6b7a8f",
+			"tags": ["module", "container"],
+			"layer": "main",
+			"inventories": {
+				"main": { "width": 5, "height": 7, "allow_tags": [], "deny_tags": ["container"] }
+			}
+		},
+		"laser_t1": {
+			"display_name": "T-Laser",
+			"description": "Mining laser. Its small hopper accepts only ore.",
+			"shape": ["XXX", ".X."],
+			"color": "#d94a4a",
+			"tags": ["module", "laser"],
+			"layer": "main",
+			"power_consumption": 5.0,
+			"mining": { "duration": 30.0, "range": 260.0, "output": "ore", "output_count": 1 },
+			"inventories": {
+				"main": { "width": 3, "height": 2, "allow_tags": ["ore"], "deny_tags": [] }
+			}
+		},
+		"fuel_tank_t1": {
+			"display_name": "Fuel Tank",
+			"description": "Stores fuel for the thrusters.",
+			"shape": ["XXX", "XXX", "XXX"],
+			"color": "#e0a030",
+			"tags": ["module", "fuel_tank"],
+			"layer": "main",
+			"inventories": {}
+		},
+		"thruster_t1": {
+			"display_name": "Thruster",
+			"description": "Produces thrust. Consumes fuel.",
+			"shape": ["X", "X"],
+			"color": "#4aa3df",
+			"tags": ["module", "thruster"],
+			"layer": "main",
+			"requires_adjacent": ["fuel_tank"],
+			"inventories": {}
+		},
+		"battery_t1": {
+			"display_name": "Battery",
+			"description": "Stores electric power for modules.",
+			"shape": ["X"],
+			"color": "#5fc46a",
+			"tags": ["module", "battery"],
+			"layer": "main",
+			"energy_capacity": 100.0,
+			"initial_energy": 100.0,
+			"inventories": {}
+		},
+		"pilot_t1": {
+			"display_name": "Pilot Module",
+			"description": "Required to control the shuttle. Manual flight (A/D turn, W/S thrust) or autopilot via the menu. Needs no power.",
+			"shape": ["X"],
+			"color": "#a06ad8",
+			"tags": ["module", "pilot"],
+			"layer": "main",
+			"inventories": {}
+		},
+		"wire_basic": {
+			"display_name": "Wire",
+			"description": "Carries power between modules. Double-click to cut or restore the link.",
+			"shape": ["X"],
+			"color": "#d8d34a",
+			"tags": ["module", "wire"],
+			"layer": "wire",
+			"inventories": {}
+		},
+		"wire_box": {
+			"display_name": "Wire Box",
+			"description": "Small box for spare wires (7x7). Not a container: it fits inside containers.",
+			"shape": ["X"],
+			"color": "#c9a23a",
+			"tags": ["module", "wire_box"],
+			"layer": "main",
+			"inventories": {
+				"main": { "width": 7, "height": 7, "allow_tags": ["wire"], "deny_tags": [] }
+			}
+		}
+	}
+}

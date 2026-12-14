@@ -1,0 +1,157 @@
+extends RefCounted
+## Generates contrasting pixel-art placeholder textures in code, so the project
+## runs without any PNG on disk. One texture covers the whole footprint of a
+## module/item (CELL_PX pixels per grid cell), drawn from GridEntry.base_rows
+## and then flipped/rotated exactly like the shape (entry.flipped, entry.rot).
+##
+## Orientation aids (so Q/E/F are clearly visible):
+##  - a WHITE triangle in the corner of the FIRST filled cell (row-major, base shape)
+##  - a DARK square with a yellow dot in the corner of the LAST filled cell
+##
+## Wires have their own textures (arms depend on the connection mask).
+## Read-only data consumers only: no Node/scene dependencies.
+
+const CELL_PX := 16
+
+static var _cache: Dictionary = {}
+
+
+## Texture for an entry in its CURRENT orientation.
+static func get_entry_texture(entry) -> ImageTexture:
+	if entry.layer == "wire":
+		return get_wire_texture(0, bool(entry.get_meta("wire_enabled", true)))
+	var key := "%s|%d|%s|%s" % [entry.def_id, int(entry.rot), str(entry.flipped), "/".join(entry.base_rows)]
+	if _cache.has(key):
+		return _cache[key]
+	var img := _build_module_image(entry.base_rows, entry.color)
+	if entry.flipped:
+		img.flip_x()
+	for i in int(entry.rot):
+		img.rotate_90(CLOCKWISE)
+	var tex := ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
+## Wire texture. mask: bit0 up, bit1 right, bit2 down, bit3 left (WireLayer).
+static func get_wire_texture(mask: int, enabled: bool) -> ImageTexture:
+	var key := "wire|%d|%s" % [mask, str(enabled)]
+	if _cache.has(key):
+		return _cache[key]
+	var img := Image.create_empty(CELL_PX, CELL_PX, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var fill_col := Color(0.95, 0.86, 0.2) if enabled else Color(0.5, 0.5, 0.56)
+	var line_col := Color(0.15, 0.1, 0.0) if enabled else Color(0.2, 0.1, 0.1)
+	for r in _wire_rects(mask, 1):
+		_fill(img, r, line_col)
+	for r in _wire_rects(mask, 0):
+		_fill(img, r, fill_col)
+	if not enabled:
+		_fill(img, Rect2i(7, 7, 2, 2), Color(0.9, 0.2, 0.2))
+	var tex := ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
+## Draws the display name inside the entry rect when it fits on one row of cells.
+static func draw_label(ci: CanvasItem, entry, rect: Rect2, font_size: int = 11) -> void:
+	var cells: Array = entry.shape.get_cells()
+	if cells.is_empty():
+		return
+	var cell_px: float = rect.size.x / float(entry.shape.width)
+	var c: Vector2i = cells[0]
+	var run := 0
+	while entry.shape.is_filled(c.x + run, c.y):
+		run += 1
+	var font := ThemeDB.fallback_font
+	var text := String(entry.display_name)
+	var sz := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+	if sz.x > run * cell_px - 6.0:
+		return
+	var pos := rect.position + Vector2(c) * cell_px + Vector2(4, font_size + 3)
+	ci.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0, 0, 0.9))
+	ci.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
+
+
+# ---------------------------------------------------------------- internals
+
+static func _is_filled(rows: Array, x: int, y: int) -> bool:
+	if y < 0 or y >= rows.size():
+		return false
+	var line := String(rows[y])
+	if x < 0 or x >= line.length():
+		return false
+	return line[x] == "X" or line[x] == "#"
+
+
+static func _fill(img: Image, rect: Rect2i, color: Color) -> void:
+	var r := rect.intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+	if r.size.x > 0 and r.size.y > 0:
+		img.fill_rect(r, color)
+
+
+static func _wire_rects(mask: int, g: int) -> Array[Rect2i]:
+	var rects: Array[Rect2i] = [Rect2i(5 - g, 5 - g, 6 + 2 * g, 6 + 2 * g)]
+	if mask & 1:
+		rects.append(Rect2i(6 - g, 0, 4 + 2 * g, 6))
+	if mask & 2:
+		rects.append(Rect2i(10, 6 - g, 6, 4 + 2 * g))
+	if mask & 4:
+		rects.append(Rect2i(6 - g, 10, 4 + 2 * g, 6))
+	if mask & 8:
+		rects.append(Rect2i(0, 6 - g, 6, 4 + 2 * g))
+	return rects
+
+
+static func _build_module_image(rows: Array, color: Color) -> Image:
+	var h := rows.size()
+	var w := 0
+	for r in rows:
+		w = maxi(w, String(r).length())
+	var img := Image.create_empty(maxi(w, 1) * CELL_PX, maxi(h, 1) * CELL_PX, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var first := Vector2i(-1, -1)
+	var last := Vector2i(-1, -1)
+	for cy in h:
+		for cx in w:
+			if not _is_filled(rows, cx, cy):
+				continue
+			if first.x < 0:
+				first = Vector2i(cx, cy)
+			last = Vector2i(cx, cy)
+			_paint_cell(img, rows, cx, cy, color)
+	if first.x >= 0:
+		# white triangle in the top-left corner of the first cell
+		for py in 7:
+			for px in 7:
+				if px + py <= 5:
+					img.set_pixel(first.x * CELL_PX + px, first.y * CELL_PX + py, Color.WHITE)
+				elif px + py == 6:
+					img.set_pixel(first.x * CELL_PX + px, first.y * CELL_PX + py, Color(0.05, 0.05, 0.1))
+		# dark square with a yellow dot in the bottom-right corner of the last cell
+		_fill(img, Rect2i(last.x * CELL_PX + 10, last.y * CELL_PX + 10, 5, 5), Color(0.05, 0.05, 0.1))
+		_fill(img, Rect2i(last.x * CELL_PX + 11, last.y * CELL_PX + 11, 2, 2), Color(1.0, 0.9, 0.2))
+	return img
+
+
+static func _paint_cell(img: Image, rows: Array, cx: int, cy: int, color: Color) -> void:
+	var outline := color.darkened(0.65)
+	var seam := color.darkened(0.2)
+	var light := color.lightened(0.3)
+	var has_left := _is_filled(rows, cx - 1, cy)
+	var has_right := _is_filled(rows, cx + 1, cy)
+	var has_top := _is_filled(rows, cx, cy - 1)
+	var has_bottom := _is_filled(rows, cx, cy + 1)
+	var last := CELL_PX - 1
+	for py in CELL_PX:
+		for px in CELL_PX:
+			var c := color
+			if (px * 7 + py * 13 + cx * 5 + cy * 3) % 11 == 0:
+				c = color.lightened(0.08)
+			if (px == 1 and not has_left) or (py == 1 and not has_top):
+				c = light
+			if (px == 0 and has_left) or (px == last and has_right) or (py == 0 and has_top) or (py == last and has_bottom):
+				c = seam
+			if (px == 0 and not has_left) or (px == last and not has_right) or (py == 0 and not has_top) or (py == last and not has_bottom):
+				c = outline
+			img.set_pixel(cx * CELL_PX + px, cy * CELL_PX + py, c)

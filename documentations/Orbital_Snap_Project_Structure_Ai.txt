@@ -1,0 +1,91 @@
+================================================================================
+PROJECT ARCHITECTURE & DIRECTORY STRUCTURE: ORBITAL SNAP (AI-READABLE)
+================================================================================
+
+[METADATA]
+PROJECT_NAME: Orbital Snap
+ENGINE: Godot 4
+LANGUAGE: GDScript
+ARCHITECTURE_STYLE: Domain-driven, data-driven (JSON in data/), strict separation of simulation data and rendering
+
+[DIRECTORY_TREE]
+orbital_snap/
+├── project.godot
+├── addons/                     # Plugins (e.g., GUT for logic unit tests)
+│
+├── assets/                     # Graphics, audio, and fonts only
+│   ├── sprites/
+│   │   ├── modules/            # Static module sprites (by ID, e.g., laser_t1.png)
+│   │   ├── items/              # Resource and tool icons
+│   │   ├── platforms/          # Platform tiles, docking ports, asteroids
+│   │   └── ui/                 # Icons, borders/frames, "Unpaid" label badge
+│   ├── fonts/
+│   └── audio/
+│
+├── data/                       # All game balance and content in JSON (modding foundation)
+│   ├── modules/                # Shape matrices, ports, energy, inventory dimensions
+│   │   ├── core_modules.json   # Laser, fuel tank, engines, battery, autopilot
+│   │   └── factory_modules.json# Conveyors, smelter, builder, docking port, trade module
+│   ├── items/                  # Resources, tools, prices, filter tags
+│   │   └── items.json
+│   ├── recipes/                # Crafting and item-overlap recipes
+│   │   ├── crafting.json       # Ore -> metal, T1 module crafting
+│   │   └── item_on_item.json   # Interactions (crowbar/scrap + garbage -> scrap metal)
+│   └── ships/                  # Presets for starting shuttle, station, and NPC traders
+│       └── presets.json
+│
+├── src/                        # Source code and scenes organized by domain
+│   ├── core/                   # Project infrastructure
+│   │   ├── event_bus.gd        # Global signals (docking, platform switch)
+│   │   ├── data_registry.gd    # Loads JSON from data/ into fast dictionaries
+│   │   ├── mod_loader.gd       # Reads external mods on top of data/
+│   │   └── sim_ticker.gd       # Fixed simulation tick (FPS-independent)
+│   │
+│   ├── grid/                   # Pure grid math and rendering
+│   │   ├── tetris_shape.gd     # Shape matrix, Q/E rotation, F inversion
+│   │   ├── grid_model.gd       # 2D table of the main layer (data only)
+│   │   ├── wire_layer.gd       # 2D table of wires and their connections
+│   │   └── grid_renderer.gd    # Renders sprites from GridModel/WireLayer data
+│   │
+│   ├── inventory/              # Unified Tetris inventory system (no buffers)
+│   │   ├── inventory_model.gd  # Cell logic and nesting filters (anti-nesting)
+│   │   ├── item_interaction.gd # Handles F-10 (item-on-item overlap)
+│   │   ├── inventory_window.gd # UI window controller
+│   │   └── inventory_window.tscn
+│   │
+│   ├── simulation/             # Subsystems running on SimTicker ticks
+│   │   ├── power_network.gd    # Wire graph, battery lookup, E/N load sharing
+│   │   ├── conveyor_system.gd  # Belt movement, backlogs (1 item per cell)
+│   │   ├── machine_ports.gd    # Resource intake/output via machine ports
+│   │   └── mining_system.gd    # Laser operation and asteroid depletion
+│   │
+│   ├── space/                  # Space, platform physics, and camera
+│   │   ├── platform.gd         # Platform entity (links RigidBody2D + GridModel)
+│   │   ├── platform.tscn
+│   │   ├── shuttle_flight.gd   # Manual WASD flight control
+│   │   ├── autopilot.gd        # Recording 2 waypoints and flight (turn -> fly -> rotate)
+│   │   ├── docking_system.gd   # Platform intersection check, alignment, and cooldown
+│   │   └── camera_rig.gd       # WASD camera anchored to the selected platform
+│   │
+│   ├── trade/                  # Trade shipyard and NPC shuttles
+│   │   ├── trade_module.gd     # Auto modes, trade list, "Unpaid" status
+│   │   ├── npc_spawner.gd      # Shuttle spawning with type filter
+│   │   └── trade_menu.tscn
+│   │
+│   ├── input/                  # Input handling
+│   │   └── world_input.gd      # Single/double click, drag-and-drop, selection box (V1.0)
+│   │
+│   └── ui/                     # General interface
+│       ├── hud.gd              # Platform-switch button, balance display
+│       └── hud.tscn
+│
+└── tests/                      # Headless unit tests (no graphics; math verification)
+    ├── test_tetris_shape.gd
+    ├── test_power_network.gd
+    └── test_conveyor_system.gd
+
+[ARCHITECTURAL_RULES_FOR_AI]
+- DATA_VS_VISUALS: GridModel, WireLayer, InventoryModel, and simulation/ scripts must contain pure data/logic with zero rendering dependencies so they can run headless in tests/ and on fixed SimTicker ticks.
+- DATA_DRIVEN_CONTENT: All modules, items, recipes, and ship presets live in data/*.json and are loaded via data_registry.gd (overridable by mod_loader.gd).
+- ASSET_CONVENTION: Static sprites in assets/sprites/modules/ are mapped by module ID (e.g., laser_t1.png).
+================================================================================

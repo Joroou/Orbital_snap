@@ -1,0 +1,136 @@
+extends RigidBody2D
+## V0.3/V0.4 shuttle body. One RigidBody2D carries the whole assembled grid
+## (the renderer is a child). Each physics tick it asks FlightModel for the
+## step (manual input or autopilot command) and applies velocity/angle.
+## Collision covers the entire platform rectangle; mass scales with platform
+## area and installed modules so larger ships move less on impact.
+
+const FlightModel = preload("res://src/space/flight_model.gd")
+const AdjacencyRules = preload("res://src/simulation/adjacency_rules.gd")
+
+const CELL_SIZE := 32.0
+
+var platform = null
+## Layout cache (recomputed by refresh_layout).
+var layout: Dictionary = {}
+## Engines whose fuel tank requirement is satisfied.
+var working_engines: Array = []
+## Set by the controller: true when the pilot module is installed.
+var has_pilot: bool = false
+## Manual inputs for the current tick (set by the controller).
+var input_throttle: float = 0.0
+var input_strafe: float = 0.0
+var input_turn: float = 0.0
+
+var _collider: CollisionShape2D = null
+var _collider_size: Vector2i = Vector2i.ZERO
+
+
+func _ready() -> void:
+	gravity_scale = 0.0
+	linear_damp = 0.0
+	angular_damp = 0.0
+	can_sleep = false
+	continuous_cd = RigidBody2D.CCD_MODE_CAST_RAY
+	var mat := PhysicsMaterial.new()
+	mat.bounce = 0.2
+	mat.friction = 0.1
+	physics_material_override = mat
+
+
+## Binds a platform model and rebuilds the layout.
+func bind_platform(p_platform) -> void:
+	platform = p_platform
+	refresh_layout()
+
+
+## Hull cells: every cell covered by a main-layer entry.
+## Nozzle cells: one step beyond each WORKING thruster, computed from its
+## rotation. A thruster counts only if its adjacency is satisfied AND its nozzle
+## lies in open space (outside the platform).
+func refresh_layout() -> void:
+	if platform == null:
+		layout = {}
+		working_engines = []
+		return
+	var hull: Array = []
+	working_engines = []
+	var nozzles: Array = []
+	var rules := AdjacencyRules.new()
+	var grid = platform.main_grid
+	for e in grid.get_entries():
+		var cells: Array = e.get_cells_at(e.origin)
+		hull.append_array(cells)
+		if not (e.has_tag("thruster") and rules.is_satisfied(platform, e)):
+			continue
+		var dir := FlightModel.nozzle_dir(e.rot)
+		var nozzle := FlightModel.nozzle_cell(cells, dir)
+		if FlightModel.nozzle_in_space(nozzle, grid.width, grid.height):
+			working_engines.append(e)
+			nozzles.append({"cell": nozzle, "dir": dir})
+	layout = FlightModel.analyze_layout(hull, nozzles)
+
+	var psize := Vector2i(platform.width, platform.height)
+	if psize != _collider_size:
+		_collider_size = psize
+		_rebuild_platform_collision(psize)
+	mass = maxf(float(platform.width * platform.height) * 0.5 + float(hull.size()), 1.0)
+
+
+func _rebuild_platform_collision(psize: Vector2i) -> void:
+	if _collider != null and is_instance_valid(_collider):
+		_collider.queue_free()
+		_collider = null
+	if psize.x <= 0 or psize.y <= 0:
+		return
+	_collider = CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(psize.x, psize.y) * CELL_SIZE
+	_collider.shape = rect
+	_collider.position = Vector2.ZERO
+	add_child(_collider)
+
+
+## True when piloting and autopilot may run: pilot module installed and the
+## layout is valid (engines not symmetric, at least one working engine).
+func can_fly() -> bool:
+	return has_pilot and bool(layout.get("ok", false))
+
+
+## Human-readable reason for the warning UI, empty when flight is allowed.
+func block_reason() -> String:
+	if not has_pilot:
+		return "Pilot module required"
+	var r: String = String(layout.get("reason", ""))
+	if r == "symmetric":
+		return "Engines are symmetric: thrust is equal on all sides. Move engines to one side."
+	if r == "no_engines":
+		return "No working engines (need a fuel tank adjacent to each thruster)."
+	if r == "no_hull":
+		return "No hull."
+	return ""
+
+
+## Integration hook: the physics server reads the state we write here, so
+## turning and thrust are not overwritten by the solver.
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if not can_fly():
+		state.linear_velocity = state.linear_velocity.move_toward(Vector2.ZERO, 60.0 * state.step)
+		state.angular_velocity = 0.0
+		return
+	var current_angle: float = state.transform.get_rotation()
+	var next := FlightModel.step(
+			{"angle": current_angle, "velocity": state.linear_velocity},
+			state.step, input_throttle, input_turn, working_engines.size(),
+			layout["forward"], input_strafe)
+	state.transform = Transform2D(float(next["angle"]), state.transform.origin)
+	state.linear_velocity = next["velocity"]
+	state.angular_velocity = 0.0
+
+
+func get_speed() -> float:
+	return linear_velocity.length()
+
+
+func is_moving(threshold: float = 1.0) -> bool:
+	return get_speed() > threshold

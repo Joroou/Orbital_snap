@@ -1,0 +1,2665 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Include Blender workspace operations"
+msgstr "包含 Blender 工作区操作"
+
+msgid "Allow workspace help, inspection, modeling, previews and exports automatically. Project import and scene placement still require approval."
+msgstr "自动执行工作区帮助、检查、建模、预览和导出。导入项目和放入场景仍需批准。"
+
+msgid "Allow automatic Blender operations"
+msgstr "允许自动执行 Blender 操作"
+
+msgid "Orca can inspect, model, preview and export assets automatically in your connected dedicated Blender workspace in Work mode. Edits are validated and saved as immutable recovery revisions.\n\nProject imports and scene placement still require their exact approval. This permission covers only Orca's fixed workspace commands. It does not start Blender or authorize arbitrary code or other MCP servers.\n\nRemember for this project enables this scope in future Work conversations and editor restarts. Plan stays read-only. Click the green edit icon beside ORCA to revoke automation and clear the remembered defaults."
+msgstr "在工作模式下，Orca 可在已连接的专用 Blender 工作区中自动检查、建模、预览和导出资源。修改会经过验证，并保存为不可变的恢复版本。\n\n导入项目和放入场景仍需逐项批准。此权限仅涵盖 Orca 的固定工作区命令，不会启动 Blender，也不授权任意代码或其他 MCP 服务器。\n\n勾选“为此项目记住”后，后续工作对话和编辑器重启可使用此权限。计划模式保持只读。点击 ORCA 旁的绿色编辑图标可撤销自动化并清除记住的默认设置。"
+
+msgid "Automate dedicated workspace modeling, inspection, previews and exports after confirmation. Project import and scene placement still require review."
+msgstr "确认后自动执行专用工作区的建模、检查、预览和导出。导入项目和放入场景仍需审阅。"
+
+msgid "Review operations (default)"
+msgstr "审阅操作（默认）"
+
+msgid "Blender workspace operation"
+msgstr "Blender 工作区操作"
+
+msgid "Auto apply workspace…"
+msgstr "自动应用工作区操作…"
+
+msgid "Running automatically…"
+msgstr "正在自动执行…"
+
+msgid "Auto applied"
+msgstr "已自动应用"
+
+msgid "Blender operation completed"
+msgstr "Blender 操作已完成"
+
+msgid "Blender operation did not complete"
+msgstr "Blender 操作未完成"
+
+msgid "Frame"
+msgstr "完整取景"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Expand"
+msgstr "放大"
+
+msgid "Blender 3D preview"
+msgstr "Blender 3D 预览"
+
+msgid "Drag to orbit · Shift-drag or middle-drag to pan · Scroll to zoom"
+msgstr "拖动旋转 · Shift 拖动或中键拖动平移 · 滚轮缩放"
+
+msgid "3D preview unavailable. The rendered image remains available."
+msgstr "3D 预览不可用，仍可查看渲染图像。"
+
+msgid "3D preview released to save memory. The rendered image remains available."
+msgstr "已释放 3D 预览以节省内存，仍可查看渲染图像。"
+
+msgid " Blender workspace Auto apply is enabled."
+msgstr " 已启用 Blender 工作区自动应用。"
+
+msgid " Blender workspace operations still require review."
+msgstr " Blender 工作区操作仍需审阅。"
+
+msgid "BLENDER ASSET STUDIO"
+msgstr "BLENDER 资产工作室"
+
+msgid "Model Studio region"
+msgstr "Model Studio 地区"
+
+msgid "Workspace ID"
+msgstr "工作空间 ID"
+
+msgid "From Model Studio's workspace API Host"
+msgstr "来自 Model Studio 工作空间的 API Host"
+
+msgid "Custom endpoint"
+msgstr "自定义端点"
+
+msgid "Singapore"
+msgstr "新加坡"
+
+msgid "US (Virginia)"
+msgstr "美国（弗吉尼亚）"
+
+msgid "China (Beijing)"
+msgstr "中国（北京）"
+
+msgid "China (Hong Kong)"
+msgstr "中国（香港）"
+
+msgid "Germany (Frankfurt)"
+msgstr "德国（法兰克福）"
+
+msgid "Japan (Tokyo)"
+msgstr "日本（东京）"
+
+msgid "Model Studio API Key"
+msgstr "Model Studio API 密钥"
+
+msgid "Anthropic API Key"
+msgstr "Anthropic API 密钥"
+
+msgid "Use a Model Studio API key from the same region. Workspace-specific endpoints are recommended. Qwen chat website access is separate."
+msgstr "使用同一地区的 Model Studio API 密钥。建议使用工作空间专属端点。Qwen 网页聊天的访问权限与此独立。"
+
+msgid "Use an Anthropic API key. API billing is separate from Claude subscriptions. Orca uses the native Messages API."
+msgstr "使用 Anthropic API 密钥。API 计费与 Claude 订阅独立。Orca 使用原生 Messages API。"
+
+msgid "Enter a workspace ID or paste its complete base URL."
+msgstr "输入工作空间 ID，或粘贴其完整基础 URL。"
+
+msgid "On and Off control thinking on supported Qwen models. Provider default follows the model's default. Workspace and custom profiles need a matching check after changes."
+msgstr "开启和关闭可控制受支持 Qwen 模型的思考。提供商默认遵循模型的默认设置。工作空间和自定义配置修改后需要匹配的兼容性检查。"
+
+msgid "Official regional endpoint."
+msgstr "官方区域端点。"
+
+msgid "Enter an API key to use Agent tools."
+msgstr "输入 API 密钥以使用智能体工具。"
+
+msgid "Agent tools ready for this supported official profile."
+msgstr "此受支持的官方配置已可使用智能体工具。"
+
+msgid "Agent tools are off for this official profile."
+msgstr "此官方配置的智能体工具已关闭。"
+
+msgid "Thinking options depend on the selected Claude model. Signed thinking is private and retained only during the active tool turn."
+msgstr "思考选项取决于所选 Claude 模型。带签名的思考保持私密，仅在当前工具回合中保留。"
+
+msgid "On"
+msgstr "开启"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Create game assets in a dedicated Blender workspace. Setup uses Blender's built-in Python; no commands, JSON or separate Python installation are needed."
+msgstr "在专用 Blender 工作区中创建游戏资产。使用 Blender 内置的 Python，无需输入命令、JSON 或另行安装 Python。"
+
+msgid "Set up Blender"
+msgstr "设置 Blender"
+
+msgid "Choose Blender…"
+msgstr "选择 Blender…"
+
+msgid "Choose Blender"
+msgstr "选择 Blender"
+
+msgid "Connect asset workspace"
+msgstr "连接资产工作区"
+
+msgid "Disconnect workspace"
+msgstr "断开工作区"
+
+msgid "New asset workspace"
+msgstr "新建资产工作区"
+
+msgid "Open asset in Blender"
+msgstr "在 Blender 中打开资产"
+
+msgid "Attach asset texture…"
+msgstr "附加资产纹理…"
+
+msgid "Choose asset texture"
+msgstr "选择资产纹理"
+
+msgid "Restore previous asset revision"
+msgstr "恢复上一资产版本"
+
+msgid "Revert last asset import"
+msgstr "撤销上次资产导入"
+
+msgid "Attach preview to chat"
+msgstr "将预览附加到聊天"
+
+msgid "Blender workspace"
+msgstr "Blender 工作区"
+
+msgid "Start the selected Blender installation with Orca's shipped asset connector? It uses an isolated startup and writes only dedicated asset revisions. Your open Blender files are preserved."
+msgstr "使用 Orca 随附的资产连接器启动所选 Blender？它使用独立启动环境，仅保存专用资产版本，并保留您已打开的 Blender 文件。"
+
+msgid "Restore the previous asset revision as a new workspace revision? Project imports are unchanged."
+msgstr "将上一资产版本恢复为新的工作区版本？项目中已导入的资产保持不变。"
+
+msgid "Revert the last imported asset only if its project bytes and recovery checkpoint still match?"
+msgstr "仅在项目文件与恢复检查点仍匹配时撤销上次导入的资产？"
+
+msgid "Advanced MCP connections"
+msgstr "高级 MCP 连接"
+
+msgid "Review Blender workspace operation"
+msgstr "审查 Blender 工作区操作"
+
+msgid "Approve this exact operation in the dedicated asset workspace. Project imports have their own reviewed destination and recovery checkpoint."
+msgstr "批准专用资产工作区中的此项确切操作。项目导入拥有单独审查的目标位置与恢复检查点。"
+
+msgid "Apply operation"
+msgstr "应用操作"
+
+msgid "Allow operation"
+msgstr "允许操作"
+
+msgid "Applied in editor · Save pending"
+msgstr "已在编辑器中应用 · 待保存"
+
+msgid "Start from saved Blender file…"
+msgstr "从已保存的 Blender 文件开始…"
+
+msgid "Choose Blender template"
+msgstr "选择 Blender 模板"
+
+msgid "Technical review details"
+msgstr "技术审查详情"
+
+msgid "Use the selected saved Blender file as a trusted asset template? Blender loads a private copy with automatic scripts disabled. Linked libraries, embedded scripts and drivers are unsupported. The original file is preserved."
+msgstr "将所选已保存的 Blender 文件用作可信资产模板？Blender 加载私有副本并禁用自动脚本。不支持链接库、内嵌脚本及驱动器。原始文件保持不变。"
+
+msgid "Blender asset workspace"
+msgstr "Blender 资产工作区"
+
+msgid "Choose Blender to prepare the asset workspace."
+msgstr "选择 Blender 以准备资产工作区。"
+
+msgid "Connected to the Blender asset workspace."
+msgstr "已连接 Blender 资产工作区。"
+
+msgid "Asset workspace actions"
+msgstr "资产工作区操作"
+
+msgid "Get Blender"
+msgstr "获取 Blender"
+
+msgid "Extensions"
+msgstr "扩展"
+
+msgid "Available inspections"
+msgstr "可用检查"
+
+msgid "Connection needs attention"
+msgstr "连接需要处理"
+
+msgid "Connect local MCP servers for reviewed external inspection."
+msgstr "连接本地 MCP 服务器，进行需审核的外部检查。"
+
+msgid "EXTENSIONS"
+msgstr "扩展"
+
+msgid "MCP Connections"
+msgstr "MCP 连接"
+
+msgid "Connect local tools to Orca. This first release supports listed text resources and Blender scene/status inspection. Modeling, rigging and asset import need the next Blender workflow."
+msgstr "将本地工具连接到 Orca。首版支持已列出的文本资源及 Blender 场景和状态检查。建模、绑定及资产导入将在后续 Blender 工作流中实现。"
+
+msgid "Connection name"
+msgstr "连接名称"
+
+msgid "Executable (absolute path)"
+msgstr "可执行文件（绝对路径）"
+
+msgid "Arguments (JSON array)"
+msgstr "参数（JSON 数组）"
+
+msgid "Inspection profile"
+msgstr "检查配置"
+
+msgid "Listed text resources"
+msgstr "已列出的文本资源"
+
+msgid "Blender — Community"
+msgstr "Blender — 社区版"
+
+msgid "Blender Lab — Official"
+msgstr "Blender Lab — 官方版"
+
+msgid "Discovered tools are metadata. Only the listed operations can be requested."
+msgstr "发现的工具仅为元数据。只能请求列出的操作。"
+
+msgid "For Blender Lab, install its official MCP add-on and standalone server. Open Blender, start the add-on listener, and choose Blender Lab — Official. The executable above is the MCP server, not Blender."
+msgstr "使用 Blender Lab 时，请安装官方 MCP 插件和独立服务器。打开 Blender，启动插件监听服务，并选择 Blender Lab — 官方版。上方的可执行文件是 MCP 服务器，而非 Blender。"
+
+msgid "Blender inspection"
+msgstr "Blender 检查"
+
+msgid "Use a trusted, installed MCP stdio server. The executable runs with your user account's access. Orca does not install packages or start saved connections automatically. Keep credentials out of arguments."
+msgstr "请使用已安装且可信的 MCP stdio 服务器。程序以您的用户账户权限运行。Orca 不会自动安装软件包或启动已保存的连接。请勿在参数中填写凭据。"
+
+msgid "Save connection"
+msgstr "保存连接"
+
+msgid "Connect…"
+msgstr "连接…"
+
+msgid "Remove connection"
+msgstr "移除连接"
+
+msgid "Disconnected"
+msgstr "未连接"
+
+msgid "Blender setup"
+msgstr "Blender 设置"
+
+msgid "Install a compatible MCP bridge and its Blender add-on, then open Blender and enable the add-on connection. Choose the bridge executable and its arguments above. Only the supported inspection operations are offered to Orca."
+msgstr "安装兼容的 MCP 桥接程序及其 Blender 插件，然后打开 Blender 并启用插件连接。在上方选择桥接程序及参数。Orca 只能使用受支持的检查操作。"
+
+msgid "Connections are saved for this exact project on this computer. External reads require Work mode and an Allow read decision. Returned content is shared with the selected model. Cloud requires a server catalog advertising MCP inspection."
+msgstr "连接仅保存用于本机上的此确切项目。外部读取需要工作模式及“允许读取”确认。返回内容会共享给所选模型。Cloud 需要服务器目录声明支持 MCP 检查。"
+
+msgid "Connect MCP server?"
+msgstr "连接 MCP 服务器？"
+
+msgid "Start this local program with your user account's access? It can access files and the network. Only connect a server you trust. This approval starts the connection; external reads have separate review."
+msgstr "以您的用户账户权限启动此本地程序？它可以访问文件和网络。请仅连接可信的服务器。此确认仅启动连接，外部读取会单独审核。"
+
+msgid "New connection"
+msgstr "新建连接"
+
+msgid "Could not save. Check the name, absolute executable path and JSON argument array (up to four connections)."
+msgstr "无法保存。请检查名称、可执行文件绝对路径及 JSON 参数数组（最多四个连接）。"
+
+msgid "Save the configuration before connecting."
+msgstr "请先保存配置再连接。"
+
+msgid "Connected · %d tools · %d resources"
+msgstr "已连接 · %d 个工具 · %d 个资源"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Allow external MCP read?"
+msgstr "允许外部 MCP 读取？"
+
+msgid "Send this inspection request to the connected server and share its returned text with the selected model?"
+msgstr "将此检查请求发送给已连接的服务器，并将返回的文本共享给所选模型？"
+
+msgid "Allow read"
+msgstr "允许读取"
+
+msgid "MCP read finished"
+msgstr "MCP 读取已完成"
+
+msgid "MCP read did not complete"
+msgstr "MCP 读取未完成"
+
+msgid "Inspect MCP connection"
+msgstr "检查 MCP 连接"
+
+msgid "If Orca has been useful to you, a GitHub star or an honest Godot Asset Library review would help other Godot developers discover the project. Thanks for supporting Orca!"
+msgstr "如果 Orca 对你有所帮助，在 GitHub 上点个 Star，或在 Godot 资源库留下真实的评价，可以帮助其他 Godot 开发者发现这个项目。感谢你支持 Orca！"
+
+msgid "Star on GitHub"
+msgstr "GitHub 点 Star"
+
+msgid "Resume remaining work"
+msgstr "继续未完成的任务"
+
+msgid "Apply in editor"
+msgstr "在编辑器中应用"
+
+msgid "Validated the live native transform and saved instance provenance without loading scenes or scripts."
+msgstr "已验证当前原生变换及已保存的实例来源，未加载场景或脚本。"
+
+msgid "\nBaseline  Current editor state, including unsaved edits. Earlier edits are preserved; consecutive transforms do not require saving."
+msgstr "\n基准  当前编辑器状态，包括未保存的修改。保留已有修改；连续变换无需先保存。"
+
+msgid "Revert rechecks the reviewed editor state and Undo history."
+msgstr "还原前会重新检查已审阅的编辑器状态和撤销历史。"
+
+msgid "Revert in editor"
+msgstr "在编辑器中还原"
+
+msgid "APPLIED IN EDITOR · SAVE PENDING"
+msgstr "已在编辑器中应用 · 待保存"
+
+msgid "SAVED · NOT VERIFIED"
+msgstr "已保存 · 未验证"
+
+msgid "SAVE OBSERVED · NOT VERIFIED"
+msgstr "已观察到保存 · 未验证"
+
+msgid "UNDONE IN EDITOR"
+msgstr "已在编辑器中撤销"
+
+msgid "REVERTED IN EDITOR · SAVE PENDING"
+msgstr "已在编辑器中还原 · 待保存"
+
+msgid "EDITOR STATE CHANGED"
+msgstr "编辑器状态已变化"
+
+msgid "\n\nKeeps the scene open and preserves normal Godot Undo. Applies in the editor only; save the scene before running it. Script trust also covers live attachment, property restoration and revalidation."
+msgstr "\n\n保持场景打开，并保留 Godot 的正常撤销历史。仅在编辑器中应用；运行前请保存场景。脚本信任授权还涵盖编辑器中的脚本挂载、属性恢复和重新验证。"
+
+msgid "Continue the unfinished tasks in the current checklist. Re-inspect the current project state before acting. Do not repeat completed actions. Reassess blocked tasks and use the current mode and normal edit permissions."
+msgstr "继续当前任务清单中未完成的任务。操作前重新检查项目的当前状态，不要重复已完成的操作。重新评估受阻的任务，并遵循当前模式和正常的编辑权限。"
+
+msgid "Finding Orca useful?"
+msgstr "Orca 对你有帮助吗？"
+
+msgid "A GitHub star or an honest Godot Asset Library review helps other Godot developers discover the project. Thanks for supporting Orca!"
+msgstr "在 GitHub 上点个 Star，或在 Godot 资源库留下真实的评价，可以帮助其他 Godot 开发者发现这个项目。感谢你支持 Orca！"
+
+msgid "Dismiss support reminder"
+msgstr "关闭支持提醒"
+
+msgid "Leave a review"
+msgstr "留下评价"
+
+msgid "Not now"
+msgstr "暂时不用"
+
+msgid "Don't ask again"
+msgstr "不再提醒"
+
+msgid "Open Orca's GitHub repository in your browser"
+msgstr "在浏览器中打开 Orca 的 GitHub 仓库"
+
+msgid "Open Orca's Godot Asset Library page in your browser"
+msgstr "在浏览器中打开 Orca 的 Godot 资源库页面"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "GENERAL SETTINGS"
+msgstr "常规设置"
+
+msgid "Changes Orca's interface only. Replies follow your message language, using this language when unclear."
+msgstr "仅更改 Orca 的界面语言。回复使用您消息的语言；无法确定时使用此语言。"
+
+msgid "Provider"
+msgstr "提供商"
+
+msgid "System"
+msgstr "系统"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "About"
+msgstr "关于"
+
+msgid "API CONFIGURATION"
+msgstr "API 配置"
+
+msgid "API Provider"
+msgstr "API 提供商"
+
+msgid "API Key"
+msgstr "API 密钥"
+
+msgid "Optional API Key"
+msgstr "API 密钥（可选）"
+
+msgid "Enter API key"
+msgstr "输入 API 密钥"
+
+msgid "Optional for local servers"
+msgstr "本地服务器可不填写"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Get an API key"
+msgstr "获取 API 密钥"
+
+msgid "Stored in Godot Editor Settings and used only for requests to the selected provider."
+msgstr "保存在 Godot 编辑器设置中，仅用于向所选提供商发送请求。"
+
+msgid "Base URL"
+msgstr "基础 URL"
+
+msgid "Responses (reasoning + tools)"
+msgstr "Responses（推理与工具）"
+
+msgid "Reasoning Continuation"
+msgstr "推理续接"
+
+msgid "Standard"
+msgstr "标准"
+
+msgid "DeepSeek reasoning"
+msgstr "DeepSeek 推理"
+
+msgid "For Azure DeepSeek deployments, preserve private reasoning through Chat or Responses tool follow-ups and remove one leaked leading </think> delimiter. Works with custom deployment names."
+msgstr "用于 Azure DeepSeek 部署：在 Chat 或 Responses 工具续接中保留私有推理，并移除开头泄漏的一个 </think> 分隔符。支持自定义部署名称。"
+
+msgid "Model"
+msgstr "模型"
+
+msgid "Search available models..."
+msgstr "搜索可用模型…"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Model ID"
+msgstr "模型 ID"
+
+msgid "Exact deployment name"
+msgstr "准确的部署名称"
+
+msgid "Enable unconfirmed image input"
+msgstr "启用尚未确认的图像输入"
+
+msgid "Use only if this exact endpoint and model accept image_url content. This does not enable Agent tools or verify vision quality."
+msgstr "仅当此端点和模型确实支持 image_url 内容时使用。此选项不会启用智能体工具，也不验证视觉识别质量。"
+
+msgid "Reasoning Effort"
+msgstr "推理强度"
+
+msgid "Provider default"
+msgstr "提供商默认值"
+
+msgid "None"
+msgstr "无"
+
+msgid "Minimal"
+msgstr "最低"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "High"
+msgstr "高"
+
+msgid "Xhigh"
+msgstr "极高"
+
+msgid "Max"
+msgstr "最高"
+
+msgid "Higher effort can improve difficult planning and debugging, but may use more tokens."
+msgstr "更高的推理强度有助于复杂规划和调试，但可能消耗更多令牌。"
+
+msgid "Supported levels depend on your deployment. Provider default does not disable reasoning. For GPT reasoning with tools, prefer Responses; use None on Chat only if the deployment supports it."
+msgstr "支持的强度取决于您的部署。提供商默认值不会关闭推理。GPT 推理与工具配合时优先使用 Responses；仅在部署支持时，才可在 Chat 中选择“无”。"
+
+msgid "Use the resource's /openai/v1 base URL and exact deployment name. Responses supports reasoning with Orca function tools; requests use store=false. Select DeepSeek reasoning continuation for DeepSeek deployments."
+msgstr "使用资源的 /openai/v1 基础 URL 和准确的部署名称。Responses 支持推理与 Orca 函数工具；请求使用 store=false。DeepSeek 部署请选择 DeepSeek 推理续接。"
+
+msgid "For GPT reasoning with tools, prefer Responses. Chat without reasoning requires a deployment that supports None. Select DeepSeek reasoning continuation for DeepSeek deployments."
+msgstr "GPT 推理与工具配合时优先使用 Responses。Chat 关闭推理需要部署支持“无”。DeepSeek 部署请选择 DeepSeek 推理续接。"
+
+msgid "Request Timeouts"
+msgstr "请求超时"
+
+msgid "Use custom timeouts"
+msgstr "使用自定义超时"
+
+msgid "Override Orca's built-in response waits for this provider. Turning this off preserves your custom values."
+msgstr "覆盖 Orca 为此提供商设置的默认响应等待时间。关闭后保留您的自定义值。"
+
+msgid "Using Orca's default timeouts.\nHeaders: 30 s · Inactivity: 60 s"
+msgstr "使用 Orca 默认超时。\n响应头：30 秒 · 无活动：60 秒"
+
+msgid "Original timing: 30 seconds to connect, 30 seconds for response headers, 60 seconds without body data, and 45 seconds for an Agent compatibility check. Each full request is capped at 10 minutes."
+msgstr "默认时间：连接 30 秒、响应头 30 秒、响应体无数据 60 秒、智能体兼容性检查 45 秒。每个完整请求最长 10 分钟。"
+
+msgid "Response start"
+msgstr "响应开始"
+
+msgid "Stream inactivity"
+msgstr "流式传输无活动"
+
+msgid "Maximum wait for headers and initial response data, including model loading. Accepts 10–600 seconds."
+msgstr "等待响应头和初始响应数据的最长时间，包含模型加载时间。允许 10–600 秒。"
+
+msgid "Maximum pause after response data begins. Reasoning and keep-alive bytes count as activity. Accepts 10–600 seconds."
+msgstr "收到响应数据后允许的最长暂停时间。推理和保活数据均视为活动。允许 10–600 秒。"
+
+msgid "Allow extra time for model loading and slow generation."
+msgstr "为模型加载和较慢的生成留出更多时间。"
+
+msgid "Control how long Orca waits for this provider."
+msgstr "设置 Orca 等待此提供商的时间。"
+
+msgid "Saved per provider · 10–600 s\n10-minute limit · Stop available"
+msgstr "按提供商保存 · 10–600 秒\n最长 10 分钟 · 可随时停止"
+
+msgid "10-minute request limit.\nStop remains available."
+msgstr "请求最长 10 分钟。\n仍可随时停止。"
+
+msgid "Agent Compatibility"
+msgstr "智能体兼容性"
+
+msgid "Test & Enable Agent tools"
+msgstr "测试并启用智能体工具"
+
+msgid "Run the project-free compatibility check and enable Agent tools for this exact profile only if it passes."
+msgstr "运行不含项目数据的兼容性检查，仅在通过后为此准确配置启用智能体工具。"
+
+msgid "Enable Agent tools"
+msgstr "启用智能体工具"
+
+msgid "Enable Agent tools for this exact endpoint and model"
+msgstr "为此准确端点和模型启用智能体工具"
+
+msgid "This project-free check enables Agent tools when it passes. Agent tools may send project context and perform normal Plan/Work operations; edit permissions are controlled separately in the dock."
+msgstr "此检查不含项目数据，通过后启用智能体工具。工具可发送项目上下文并执行正常的规划/工作操作；编辑权限在面板中单独控制。"
+
+msgid "Agent tools enabled for this exact profile."
+msgstr "已为此准确配置启用智能体工具。"
+
+msgid "Compatibility passed. Agent tools are off."
+msgstr "兼容性检查已通过。智能体工具未启用。"
+
+msgid "Run the compatibility probe."
+msgstr "请运行兼容性检查。"
+
+msgid "Run Test & Enable Agent tools for this profile."
+msgstr "请为此配置运行“测试并启用智能体工具”。"
+
+msgid "Profile changed. Run Test & Enable Agent tools again."
+msgstr "配置已更改。请重新测试并启用智能体工具。"
+
+msgid "Profile changed during the check. Run Test & Enable Agent tools again."
+msgstr "检查期间配置已更改。请重新测试并启用智能体工具。"
+
+msgid "Compatibility passed, but Agent tools could not be enabled. Run the check again."
+msgstr "兼容性检查已通过，但无法启用智能体工具。请重新检查。"
+
+msgid "Compatibility check failed: %s"
+msgstr "兼容性检查失败：%s"
+
+msgid "Testing Agent compatibility, step %d of 2..."
+msgstr "正在测试智能体兼容性，第 %d 步，共 2 步…"
+
+msgid "Script edits"
+msgstr "脚本编辑"
+
+msgid "Review edits"
+msgstr "审核修改"
+
+msgid "Review edits (default)"
+msgstr "审核修改（默认）"
+
+msgid "Auto apply"
+msgstr "自动应用"
+
+msgid "Auto apply for this project"
+msgstr "为此项目自动应用"
+
+msgid "Default script edits for this project"
+msgstr "此项目的默认脚本编辑方式"
+
+msgid "Default script-edit behavior for this project on this computer. Auto apply requires explicit confirmation."
+msgstr "此电脑上该项目的默认脚本编辑方式。自动应用需要明确确认。"
+
+msgid "Remember Auto apply for new Work conversations and editor restarts in this project. Plan stays read-only. Scene/configuration changes still require review. Clicking the green edit icon beside ORCA turns it off and clears the remembered choice."
+msgstr "记住自动应用设置，用于此项目的新工作会话和编辑器重启。规划模式保持只读。场景和配置修改仍需审核。点击 ORCA 旁的绿色编辑图标可关闭并清除记住的选择。"
+
+msgid "Allow automatic script edits"
+msgstr "允许自动编辑脚本"
+
+msgid "Orca can create and edit eligible project .gd scripts automatically in Work mode. Every edit is validated, shown in the feed, and checkpointed before writing.\n\nScene/configuration changes and script-execution trust still require approval. Unsaved files and conflicts remain protected.\n\nWithout remembering, permission is for this session only. Remembering enables Auto apply for new Work conversations and editor restarts in this project. Plan stays read-only.\n\nClick the green edit icon beside ORCA in the header to revoke permission and clear any remembered default."
+msgstr "Orca 可在工作模式下自动创建和编辑符合条件的项目 .gd 脚本。每次修改都会经过验证、显示在会话中，并在写入前保存恢复检查点。\n\n场景和配置修改以及脚本执行信任仍需批准。未保存的文件和冲突仍受到保护。\n\n不勾选记住时，权限仅限当前会话。记住后，此项目的新工作会话和编辑器重启可启用自动应用。规划模式保持只读。\n\n点击标题栏 ORCA 旁的绿色编辑图标可撤销权限并清除记住的默认设置。"
+
+msgid "Remember for this project"
+msgstr "为此项目记住选择"
+
+msgid "Use Auto apply by default for this project"
+msgstr "此项目默认使用自动应用"
+
+msgid "Use Auto apply by default for this project. This is saved locally, outside project files and conversation history."
+msgstr "此项目默认使用自动应用。设置保存在本地，不存入项目文件或会话历史。"
+
+msgid "Allow edits"
+msgstr "允许编辑"
+
+msgid "Script edit permission"
+msgstr "脚本编辑权限"
+
+msgid "Script edit permission: %s"
+msgstr "脚本编辑权限：%s"
+
+msgid "Remembered for this project: new Work conversations and editor restarts use Auto apply."
+msgstr "已为此项目记住：新工作会话和编辑器重启使用自动应用。"
+
+msgid "Auto apply is enabled for this session only."
+msgstr "自动应用仅在当前会话启用。"
+
+msgid " Click to revoke before the next write and clear the remembered default. Stop keeps completed edits; Revert is a separate action."
+msgstr " 点击可在下次写入前撤销权限并清除记住的默认设置。停止会保留已完成的修改；还原是独立操作。"
+
+msgid "Review edits is active. Click in idle Work or while reviewing a project script to allow session Auto apply, optionally remembered for this project. Scene/configuration proposals still require approval."
+msgstr "当前需要审核修改。在工作模式空闲时或审核项目脚本时点击，可允许当前会话自动应用，并可选择为此项目记住。场景和配置提案仍需批准。"
+
+msgid " The project default remains saved; Auto apply is paused here or unavailable in this mode/session."
+msgstr " 项目默认设置仍已保存；自动应用在此处已暂停，或在当前模式/会话中不可用。"
+
+msgid "The project preference could not be saved. No automatic edit permission was granted."
+msgstr "无法保存项目偏好设置。未授予自动编辑权限。"
+
+msgid "Auto apply is off for this session, but its project default could not be saved."
+msgstr "此会话的自动应用已关闭，但无法保存项目默认设置。"
+
+msgid "ORCA ACCOUNT"
+msgstr "ORCA 账户"
+
+msgid "Sign in to access models provided by Orca."
+msgstr "登录以使用 Orca 提供的模型。"
+
+msgid "Sign in / Sign up"
+msgstr "登录 / 注册"
+
+msgid "Open browser again"
+msgstr "再次打开浏览器"
+
+msgid "Cancel connection"
+msgstr "取消连接"
+
+msgid "Choose model"
+msgstr "选择模型"
+
+msgid "Refresh account"
+msgstr "刷新账户"
+
+msgid "Open Orca Console"
+msgstr "打开 Orca 控制台"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Your connection is remembered in your OS credential vault. Account passwords and model-provider keys stay outside the plugin."
+msgstr "连接凭据保存在操作系统凭据库中。账户密码和模型提供商密钥不存入插件。"
+
+msgid "Account service is unavailable."
+msgstr "账户服务不可用。"
+
+msgid "Pairing code: %s"
+msgstr "配对码：%s"
+
+msgid "Plan: %s\nAvailable usage: %s\nReserved: %s"
+msgstr "套餐：%s\n可用额度：%s\n预留额度：%s"
+
+msgid "unavailable"
+msgstr "不可用"
+
+msgid "Signed out."
+msgstr "已退出登录。"
+
+msgid "Preparing connection…"
+msgstr "正在准备连接…"
+
+msgid "Restoring your Orca connection…"
+msgstr "正在恢复 Orca 连接…"
+
+msgid "Connected."
+msgstr "已连接。"
+
+msgid "Version %s"
+msgstr "版本 %s"
+
+msgid "A safety-first AI development assistant for the Godot editor."
+msgstr "内置于 Godot 编辑器、以安全为先的 AI 开发助手。"
+
+msgid "Explore project context, prepare Godot-aware changes, and run bounded checks without leaving the editor."
+msgstr "无需离开编辑器，即可探索项目上下文、准备符合 Godot 特性的修改并运行有限检查。"
+
+msgid "RESOURCES"
+msgstr "资源"
+
+msgid "Documentation"
+msgstr "文档"
+
+msgid "Guides and getting started"
+msgstr "指南与入门"
+
+msgid "Orca website"
+msgstr "Orca 网站"
+
+msgid "News and product updates"
+msgstr "新闻与产品更新"
+
+msgid "COMMUNITY & DEVELOPMENT"
+msgstr "社区与开发"
+
+msgid "Source code and releases"
+msgstr "源代码与版本发布"
+
+msgid "Report an issue"
+msgstr "报告问题"
+
+msgid "Bugs and troubleshooting"
+msgstr "缺陷与故障排查"
+
+msgid "Ideas & feature requests"
+msgstr "建议与功能请求"
+
+msgid "Discuss improvements with the community"
+msgstr "与社区讨论改进建议"
+
+msgid "%s\n%s\n%s\nOpens in your browser"
+msgstr "%s\n%s\n%s\n在浏览器中打开"
+
+msgid "REVIEW-FIRST"
+msgstr "审核优先"
+
+msgid "Plan mode is read-only. Work defaults to Review edits. You can allow bounded automatic script edits for one session or explicitly remember Auto apply for this project; scene/configuration changes retain approval."
+msgstr "规划模式为只读。工作模式默认要求审核修改。您可在当前会话允许有限的自动脚本编辑，或明确为此项目记住自动应用；场景和配置修改仍需批准。"
+
+msgid "COMPATIBILITY"
+msgstr "兼容性"
+
+msgid "SUPPORT"
+msgstr "支持"
+
+msgid "Copies a strict-allowlist report with Orca/Godot versions and coarse provider/request state. It excludes credentials, endpoint addresses, project data, conversations, model output, logs, and file changes."
+msgstr "复制仅含严格允许字段的报告，包括 Orca/Godot 版本和概略的提供商/请求状态。不包含凭据、端点地址、项目数据、会话、模型输出、日志或文件修改。"
+
+msgid "Copy Privacy-Safe Diagnostic Report"
+msgstr "复制保护隐私的诊断报告"
+
+msgid "Copied diagnostic report."
+msgstr "已复制诊断报告。"
+
+msgid "LICENSE"
+msgstr "许可证"
+
+msgid "MIT License\nCopyright (c) 2026 Minghang Chamling"
+msgstr "MIT 许可证\n版权所有 (c) 2026 Minghang Chamling"
+
+msgid "Select Refresh to load models from this endpoint."
+msgstr "点击刷新以从此端点加载模型。"
+
+msgid "Loading models..."
+msgstr "正在加载模型…"
+
+msgid "Waiting to load models..."
+msgstr "等待加载模型…"
+
+msgid "Enter an API key to load models."
+msgstr "输入 API 密钥以加载模型。"
+
+msgid "Enter the exact deployment name and run Test & Enable Agent tools."
+msgstr "输入准确的部署名称，然后测试并启用智能体工具。"
+
+msgid "Enter a Model ID and run Test & Enable Agent tools."
+msgstr "输入模型 ID，然后测试并启用智能体工具。"
+
+msgid "Connect in Account to load Orca models."
+msgstr "在账户页连接以加载 Orca 模型。"
+
+msgid "Endpoint changed. Select Refresh to contact it."
+msgstr "端点已更改。点击刷新以连接。"
+
+msgid "Using a manual Model ID. Select Refresh to restore discovered models."
+msgstr "正在使用手动模型 ID。点击刷新以恢复发现的模型。"
+
+msgid "Using an exact deployment name. Run Test & Enable Agent tools."
+msgstr "正在使用准确的部署名称。请测试并启用智能体工具。"
+
+msgid "Using a manual Model ID. Run Test & Enable Agent tools."
+msgstr "正在使用手动模型 ID。请测试并启用智能体工具。"
+
+msgid "Loaded %d models%s.%s"
+msgstr "已加载 %d 个模型%s。%s"
+
+msgid " from cache"
+msgstr "（来自缓存）"
+
+msgid " Known embedding models are hidden; enter a Model ID manually to override discovery."
+msgstr " 已隐藏已知嵌入模型；可手动输入模型 ID 以覆盖发现结果。"
+
+msgid "%s — subscription required"
+msgstr "%s — 需要订阅"
+
+msgid "No matching models."
+msgstr "没有匹配的模型。"
+
+msgid "Context: %s"
+msgstr "上下文：%s"
+
+msgid "Input: $%.2f/M"
+msgstr "输入：$%.2f/百万令牌"
+
+msgid "Output: $%.2f/M"
+msgstr "输出：$%.2f/百万令牌"
+
+msgid "Could not save this provider profile. Check the endpoint and API settings."
+msgstr "无法保存此提供商配置。请检查端点和 API 设置。"
+
+msgid "Invalid endpoint."
+msgstr "无效端点。"
+
+msgid "Invalid endpoint: %s"
+msgstr "无效端点：%s"
+
+msgid "Loopback endpoint. Requests stay addressed to this machine."
+msgstr "回环端点。请求仅发送到本机地址。"
+
+msgid "Lan"
+msgstr "局域网"
+
+msgid "Remote"
+msgstr "远程"
+
+msgid "%s endpoint%s %s"
+msgstr "%s端点%s %s"
+
+msgid " HTTP is unencrypted."
+msgstr " HTTP 未加密。"
+
+msgid "Trusted for this exact origin."
+msgstr "已信任此准确来源。"
+
+msgid "Confirmation is required before sending data."
+msgstr "发送数据前需要确认。"
+
+msgid "Trust AI Endpoint"
+msgstr "信任 AI 端点"
+
+msgid "Allow Orca to send this profile's credentials, prompts, and project context to %s? This confirmation is stored for this exact scheme, host, and port.%s"
+msgstr "允许 Orca 将此配置的凭据、提示词和项目上下文发送到 %s 吗？此确认仅对应准确的协议、主机和端口。%s"
+
+msgid " This connection is HTTP and is not encrypted."
+msgstr " 此连接使用 HTTP，未加密。"
+
+msgid "Endpoint changed before confirmation. Review it again."
+msgstr "确认前端点已更改。请重新审核。"
+
+msgid "Work with Orca"
+msgstr "与 Orca 一起开发"
+
+msgid "Plan, create, and debug your Godot project without leaving the editor."
+msgstr "无需离开编辑器，即可规划、创建和调试您的 Godot 项目。"
+
+msgid "Plan is read-only. Work can run the game and propose reviewed changes."
+msgstr "规划模式为只读。工作模式可运行游戏并提出待审核的修改。"
+
+msgid "New session"
+msgstr "新建会话"
+
+msgid "Conversation history"
+msgstr "会话历史"
+
+msgid "Orca settings"
+msgstr "Orca 设置"
+
+msgid "Describe what you want to build or fix..."
+msgstr "描述您想创建或修复的内容…"
+
+msgid "Choose an agent mode"
+msgstr "选择智能体模式"
+
+msgid "Choose Plan for analysis or Work for reviewed changes."
+msgstr "选择规划进行分析，或选择工作进行待审核的修改。"
+
+msgid "Work"
+msgstr "工作"
+
+msgid "Plan"
+msgstr "规划"
+
+msgid "Inspect, run, and propose reviewed edits"
+msgstr "检查、运行并提出待审核的修改"
+
+msgid "Analyze without changing files"
+msgstr "分析而不修改文件"
+
+msgid "Work mode: Explore, run the game, and propose reviewed project changes"
+msgstr "工作模式：探索项目、运行游戏并提出待审核的修改"
+
+msgid "Plan mode: Analyze and design without changing files"
+msgstr "规划模式：分析和设计而不修改文件"
+
+msgid "\nTab to switch modes in the prompt box"
+msgstr "\n在输入框中按 Tab 切换模式"
+
+msgid "No model"
+msgstr "未选择模型"
+
+msgid "Current model: %s\nClick to configure"
+msgstr "当前模型：%s\n点击配置"
+
+msgid "Send message"
+msgstr "发送消息"
+
+msgid "Stop response (draft text is kept)"
+msgstr "停止回复（保留草稿）"
+
+msgid "Thinking"
+msgstr "正在思考"
+
+msgid "Preparing response"
+msgstr "正在准备回复"
+
+msgid "Observing game"
+msgstr "正在观察游戏"
+
+msgid "Assessing results"
+msgstr "正在评估结果"
+
+msgid "Finalizing safely"
+msgstr "正在安全结束任务"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Orca (incomplete)"
+msgstr "Orca（未完成）"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copy code"
+msgstr "复制代码"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Start New Session"
+msgstr "新建会话"
+
+msgid "Save this conversation to History and start a new session?\n\nApplied file changes will remain."
+msgstr "将此会话保存到历史并新建会话吗？\n\n已应用的文件修改会保留。"
+
+msgid "HISTORY"
+msgstr "历史"
+
+msgid "History"
+msgstr "历史"
+
+msgid "New Chat"
+msgstr "新建聊天"
+
+msgid "Save the current session and start a new conversation"
+msgstr "保存当前会话并新建聊天"
+
+msgid "Conversations are stored locally for this project."
+msgstr "会话保存在此项目的本地历史中。"
+
+msgid "Up to 50 recent sessions"
+msgstr "最多保留 50 个最近会话"
+
+msgid "Delete All"
+msgstr "全部删除"
+
+msgid "No saved conversations yet."
+msgstr "尚无已保存的会话。"
+
+msgid " · %d changed"
+msgstr " · %d 个文件已修改"
+
+msgid " · View only"
+msgstr " · 仅供查看"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Current"
+msgstr "当前"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Delete Conversation"
+msgstr "删除会话"
+
+msgid "Delete \"%s\"? This cannot be undone."
+msgstr "删除“%s”吗？此操作无法撤销。"
+
+msgid "Delete All Conversations"
+msgstr "删除全部会话"
+
+msgid "Delete all saved Orca conversations for this project? This cannot be undone."
+msgstr "删除此项目所有已保存的 Orca 会话吗？此操作无法撤销。"
+
+msgid "Tasks %d/%d"
+msgstr "任务 %d/%d"
+
+msgid "Pending"
+msgstr "待处理"
+
+msgid "In progress"
+msgstr "进行中"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Blocked"
+msgstr "受阻"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Project activity"
+msgstr "项目活动"
+
+msgid "Read file"
+msgstr "读取文件"
+
+msgid "Read files"
+msgstr "读取文件"
+
+msgid "List directory"
+msgstr "列出目录"
+
+msgid "List directories"
+msgstr "列出目录"
+
+msgid "Search project"
+msgstr "搜索项目"
+
+msgid "Inspect scene"
+msgstr "检查场景"
+
+msgid "Inspect animation"
+msgstr "检查动画"
+
+msgid "%d result(s)%s"
+msgstr "%d 项结果%s"
+
+msgid " · Incomplete"
+msgstr " · 不完整"
+
+msgid "Inspect scenes"
+msgstr "检查场景"
+
+msgid "Inspect live scene"
+msgstr "检查编辑器实时场景"
+
+msgid "Inspect project settings"
+msgstr "检查项目设置"
+
+msgid "Read project skill"
+msgstr "读取项目技能"
+
+msgid "Read project skills"
+msgstr "读取项目技能"
+
+msgid "Inspect Godot API"
+msgstr "检查 Godot API"
+
+msgid "Read GDScript function"
+msgstr "读取 GDScript 函数"
+
+msgid "Read GDScript functions"
+msgstr "读取 GDScript 函数"
+
+msgid "Discover dependencies"
+msgstr "查找依赖关系"
+
+msgid "Find project symbols"
+msgstr "查找项目符号"
+
+msgid "Find reference candidates"
+msgstr "查找候选引用"
+
+msgid "Inspect editor context"
+msgstr "检查编辑器上下文"
+
+msgid "Read game status and diagnostics"
+msgstr "读取游戏状态与诊断"
+
+msgid "Observe game run"
+msgstr "观察游戏运行"
+
+msgid "Verify game criterion"
+msgstr "验证游戏条件"
+
+msgid "Run current scene"
+msgstr "运行当前场景"
+
+msgid "Run main scene"
+msgstr "运行主场景"
+
+msgid "Stop Orca game"
+msgstr "停止 Orca 启动的游戏"
+
+msgid "Update task checklist"
+msgstr "更新任务清单"
+
+msgid "Work mode decision"
+msgstr "工作模式决定"
+
+msgid "Prepare file patch"
+msgstr "准备文件补丁"
+
+msgid "Prepare Input Map changes"
+msgstr "准备输入映射修改"
+
+msgid "Prepare main scene change"
+msgstr "准备主场景修改"
+
+msgid "Prepare Project Settings changes"
+msgstr "准备项目设置修改"
+
+msgid "Prepare scene changes"
+msgstr "准备场景修改"
+
+msgid "Selected nodes"
+msgstr "选中的节点"
+
+msgid "Scene hierarchy"
+msgstr "场景层级"
+
+msgid "Open Docs"
+msgstr "打开文档"
+
+msgid "RUNNING"
+msgstr "运行中"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Applying"
+msgstr "应用中"
+
+msgid "Applied"
+msgstr "已应用"
+
+msgid "Rejected"
+msgstr "已拒绝"
+
+msgid "Reverted"
+msgstr "已还原"
+
+msgid "Interrupted"
+msgstr "已中断"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Review"
+msgstr "待审核"
+
+msgid "Conflict"
+msgstr "冲突"
+
+msgid "Recovery"
+msgstr "待恢复"
+
+msgid "Save pending"
+msgstr "待保存"
+
+msgid "Unsaved"
+msgstr "未保存"
+
+msgid "Save observed; not verified."
+msgstr "已检测到保存；尚未验证。"
+
+msgid "Saved"
+msgstr "已保存"
+
+msgid "Save observed"
+msgstr "已检测到保存"
+
+msgid "Undone"
+msgstr "已撤销"
+
+msgid "Changed"
+msgstr "已更改"
+
+msgid "Script trust review."
+msgstr "脚本执行信任审核。"
+
+msgid "Check recovery before further changes."
+msgstr "请先检查恢复状态，再进行更改。"
+
+msgid "Revert failed."
+msgstr "还原失败。"
+
+msgid "Recovery conflict; check recovery."
+msgstr "恢复冲突；请检查恢复状态。"
+
+msgid "Check recovery after applying."
+msgstr "请在应用后检查恢复状态。"
+
+msgid "Check recovery after reverting."
+msgstr "请在还原后检查恢复状态。"
+
+msgid "Applied in editor; save the scene before running."
+msgstr "已在编辑器中应用；运行前请保存场景。"
+
+msgid "Not verified."
+msgstr "尚未验证。"
+
+msgid "Undone in editor."
+msgstr "已在编辑器中撤销。"
+
+msgid "Reverted in editor; save the scene before running."
+msgstr "已在编辑器中还原；运行前请保存场景。"
+
+msgid "Editor state changed."
+msgstr "编辑器状态已更改。"
+
+msgid "Modified · %s"
+msgstr "已修改 · %s"
+
+msgid "Duration: %s"
+msgstr "耗时：%s"
+
+msgid "Total tool time: %s"
+msgstr "工具总耗时：%s"
+
+msgid "DONE"
+msgstr "完成"
+
+msgid "COMPLETED"
+msgstr "已完成"
+
+msgid "FAILED"
+msgstr "失败"
+
+msgid "INTERRUPTED"
+msgstr "已中断"
+
+msgid "CANCELLED"
+msgstr "已取消"
+
+msgid "REJECTED"
+msgstr "已拒绝"
+
+msgid "APPLYING"
+msgstr "应用中"
+
+msgid "APPLIED"
+msgstr "已应用"
+
+msgid "APPLIED RECOVERY"
+msgstr "已应用，需恢复检查"
+
+msgid "REVERTED"
+msgstr "已还原"
+
+msgid "REVERT FAILED"
+msgstr "还原失败"
+
+msgid "RECOVERY CONFLICT"
+msgstr "恢复冲突"
+
+msgid "APPLY RECOVERY REQUIRED"
+msgstr "应用后需恢复检查"
+
+msgid "REVERT RECOVERY REQUIRED"
+msgstr "还原后需恢复检查"
+
+msgid "%d call · %s"
+msgstr "%d 次调用 · %s"
+
+msgid "%d calls · %s"
+msgstr "%d 次调用 · %s"
+
+msgid "Switch to Work mode?"
+msgstr "切换到工作模式吗？"
+
+msgid "Orca needs Work mode to continue this task. Switching modes does not approve any file change."
+msgstr "Orca 需要工作模式才能继续此任务。切换模式不代表批准任何文件修改。"
+
+msgid "Switch to Work"
+msgstr "切换到工作"
+
+msgid "Stay in Plan"
+msgstr "保持规划"
+
+msgid "Reason: %s"
+msgstr "原因：%s"
+
+msgid "Work mode enabled"
+msgstr "已启用工作模式"
+
+msgid "Continuing this task in Work mode. Changes still require approval."
+msgstr "在工作模式下继续此任务。修改仍需批准。"
+
+msgid "Remaining in Plan mode"
+msgstr "保持规划模式"
+
+msgid "Orca will finish this turn without making project changes."
+msgstr "Orca 将结束本轮回复，不修改项目。"
+
+msgid "Mode switch cancelled"
+msgstr "模式切换已取消"
+
+msgid "Mode switch unavailable"
+msgstr "无法切换模式"
+
+msgid "Orca remains in Plan mode."
+msgstr "Orca 保持规划模式。"
+
+msgid "Switching to Work mode..."
+msgstr "正在切换到工作模式…"
+
+msgid "Staying in Plan mode..."
+msgstr "保持规划模式…"
+
+msgid "Expand Diff"
+msgstr "展开差异"
+
+msgid "Open File"
+msgstr "打开文件"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Reject"
+msgstr "拒绝"
+
+msgid "Revert"
+msgstr "还原"
+
+msgid "Check recovery"
+msgstr "检查恢复状态"
+
+msgid "Modified  %s"
+msgstr "已修改  %s"
+
+msgid "Validated: %s"
+msgstr "已验证：%s"
+
+msgid "Passed"
+msgstr "通过"
+
+msgid "Revert rechecks current file state."
+msgstr "还原前会重新检查当前文件状态。"
+
+msgid "Revert is available in idle Work mode."
+msgstr "工作模式空闲时可还原。"
+
+msgid "Review Changes · %s"
+msgstr "审核修改 · %s"
+
+msgid "Previous"
+msgstr "原内容"
+
+msgid "Proposed"
+msgstr "拟议内容"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Project Settings"
+msgstr "项目设置"
+
+msgid "Project File"
+msgstr "项目文件"
+
+msgid "Project Main Scene"
+msgstr "项目主场景"
+
+msgid "Scene"
+msgstr "场景"
+
+msgid "Not configured"
+msgstr "未配置"
+
+msgid "REVIEW"
+msgstr "待审核"
+
+msgid "%d action"
+msgstr "%d 个操作"
+
+msgid "%d actions"
+msgstr "%d 个操作"
+
+msgid "%d setting"
+msgstr "%d 个设置"
+
+msgid "%d settings"
+msgstr "%d 个设置"
+
+msgid "Change"
+msgstr "修改"
+
+msgid "Scene Change"
+msgstr "场景修改"
+
+msgid "TRUST REVIEW"
+msgstr "信任审核"
+
+msgid "Trust and Prepare"
+msgstr "信任并准备"
+
+msgid "Authorize Script Attach"
+msgstr "授权附加脚本"
+
+msgid "Authorize Script Detach"
+msgstr "授权移除脚本"
+
+msgid "Create Scene"
+msgstr "创建场景"
+
+msgid "Set Scene Property"
+msgstr "设置场景属性"
+
+msgid "Rename Scene Node"
+msgstr "重命名场景节点"
+
+msgid "Reparent Scene Node"
+msgstr "更改场景节点父级"
+
+msgid "Add Scene Node"
+msgstr "添加场景节点"
+
+msgid "Remove Scene Node"
+msgstr "移除场景节点"
+
+msgid "Attach Scene Script"
+msgstr "附加场景脚本"
+
+msgid "Detach Scene Script"
+msgstr "移除场景脚本"
+
+msgid "Instantiate Child Scene"
+msgstr "实例化子场景"
+
+msgid "Connect Scene Signal"
+msgstr "连接场景信号"
+
+msgid "Disconnect Scene Signal"
+msgstr "断开场景信号"
+
+msgid "Attach"
+msgstr "附加"
+
+msgid "Detach"
+msgstr "移除"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Disconnect"
+msgstr "断开"
+
+msgid "Get started with Orca"
+msgstr "开始使用 Orca"
+
+msgid "Connect a model to continue"
+msgstr "连接模型以继续"
+
+msgid "Choose a model to continue"
+msgstr "选择模型以继续"
+
+msgid "Restoring your connection"
+msgstr "正在恢复连接"
+
+msgid "Close connection setup"
+msgstr "关闭连接设置"
+
+msgid "Sign in / Sign up with Orca"
+msgstr "登录 / 注册 Orca"
+
+msgid "Use models through your Orca account."
+msgstr "通过 Orca 账户使用模型。"
+
+msgid "Bring your own API key"
+msgstr "使用自己的 API 密钥"
+
+msgid "Connect your preferred provider—or use local models."
+msgstr "连接您选择的提供商，或使用本地模型。"
+
+msgid "Choose a model"
+msgstr "选择模型"
+
+msgid "Open model selection in Provider Settings."
+msgstr "在提供商设置中打开模型选择。"
+
+msgid "Set up later"
+msgstr "稍后设置"
+
+msgid "Choose how you’d like to connect."
+msgstr "选择连接方式。"
+
+msgid "Your draft is kept while you connect."
+msgstr "连接期间会保留您的草稿。"
+
+msgid "Use Orca models"
+msgstr "使用 Orca 模型"
+
+msgid "Continue Orca sign-in"
+msgstr "继续登录 Orca"
+
+msgid "Choose a model included in your account."
+msgstr "选择您账户包含的模型。"
+
+msgid "Finish connecting your account in the browser."
+msgstr "在浏览器中完成账户连接。"
+
+msgid "Sign in to Orca or connect your own provider. Your draft is ready when you are."
+msgstr "登录 Orca 或连接您自己的提供商。草稿会保留，准备好后即可发送。"
+
+msgid "Choose an available model included in your Orca account. Your draft has been kept."
+msgstr "选择 Orca 账户中可用的模型。您的草稿已保留。"
+
+msgid "Choose a model in Provider Settings. Your draft has been kept."
+msgstr "在提供商设置中选择模型。您的草稿已保留。"
+
+msgid "Restoring your Orca connection… Your draft has been kept."
+msgstr "正在恢复 Orca 连接…您的草稿已保留。"
+
+msgid "Plugin updates"
+msgstr "插件更新"
+
+msgid "Orca %s is available"
+msgstr "Orca %s 已发布"
+
+msgid "Update & Restart"
+msgstr "更新并重启"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "What’s new"
+msgstr "更新内容"
+
+msgid "Open official release notes in your browser"
+msgstr "在浏览器中打开官方版本说明"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Check automatically (daily)"
+msgstr "每日自动检查"
+
+msgid "Restore previous addon & restart"
+msgstr "恢复上一版本插件并重启"
+
+msgid "Restore the verified rollback copy for this project"
+msgstr "恢复此项目已验证的回滚副本"
+
+msgid "Update Orca"
+msgstr "更新 Orca"
+
+msgid "Restore Orca"
+msgstr "恢复 Orca"
+
+msgid "Restore & Restart"
+msgstr "恢复并重启"
+
+msgid "Restore the verified previous Orca addon and restart Godot?"
+msgstr "恢复已验证的上一版本 Orca 插件并重启 Godot 吗？"
+
+msgid "Download and install Orca %s in this project, then restart Godot?\n\nThe previous addon will be retained for rollback."
+msgstr "在此项目下载并安装 Orca %s，然后重启 Godot 吗？\n\n上一版本插件会保留以便回滚。"
+
+msgid "\n\nSave your editor work first and close other editors of this project. Active Orca work and unsaved scripts/scenes must be finished before installation."
+msgstr "\n\n请先保存编辑器中的工作，并关闭此项目的其他编辑器。安装前必须结束 Orca 当前任务并保存脚本和场景。"
+
+msgid "You have the latest stable Orca release."
+msgstr "您已安装最新稳定版 Orca。"
+
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
+
+msgid "Update check cancelled."
+msgstr "更新检查已取消。"
+
+msgid "Update cancelled."
+msgstr "更新已取消。"
+
+msgid "Attach images"
+msgstr "附加图像"
+
+msgid "Attach images — Orca"
+msgstr "附加图像 — Orca"
+
+msgid "Image preview"
+msgstr "图像预览"
+
+msgid "Drop images here"
+msgstr "将图像拖放到此处"
+
+msgid "PNG, JPEG, or WebP · up to four images\nAttachments stay outside your project files."
+msgstr "PNG、JPEG 或 WebP · 最多四张图像\n附件不会写入项目文件。"
+
+msgid "Browse…"
+msgstr "浏览…"
+
+msgid "%d / 4 images attached"
+msgstr "已附加 %d / 4 张图像"
+
+msgid "Remove image"
+msgstr "移除图像"
+
+msgid " · resized"
+msgstr " · 已调整尺寸"
+
+msgid "Remove script reference"
+msgstr "移除脚本引用"
+
+msgid "Drop images to attach"
+msgstr "拖放图像以附加"
+
+msgid "Drop scripts to attach"
+msgstr "拖放脚本以附加"
+
+msgid "This saved conversation is view-only."
+msgstr "此已保存会话仅供查看。"
+
+msgid "This model does not support image input."
+msgstr "此模型不支持图像输入。"
+
+msgid "Image support is unconfirmed. Configure it in Provider settings."
+msgstr "图像支持尚未确认。请在提供商设置中配置。"
+
+msgid "Four images attached. Remove an image to add another."
+msgstr "已附加四张图像。请先移除一张才能继续添加。"
+
+msgid "%s supports image input. Opens a separate drop/Browse window. Paste screenshots or drag project images onto the input. Dropping desktop files on the main editor imports them; use the attachment window instead."
+msgstr "%s 支持图像输入。点击打开独立的拖放/浏览窗口。可在输入框粘贴截图或拖放项目图像。桌面文件拖放到主编辑器会触发导入，请使用附件窗口。"
+
+msgid "Drop PNG, JPEG, or WebP still-image files only."
+msgstr "仅可拖放 PNG、JPEG 或 WebP 静态图像文件。"
+
+msgid "Only local image files can be attached."
+msgstr "仅可附加本地图像文件。"
+
+msgid "Attach at most four images per message."
+msgstr "每条消息最多附加四张图像。"
+
+msgid "Attach at most four project scripts."
+msgstr "最多附加四个项目脚本。"
+
+msgid "Attach at most four scripts per message."
+msgstr "每条消息最多附加四个脚本。"
+
+msgid "This conversation is not accepting attachments."
+msgstr "此会话当前不接受附件。"
+
+msgid "This conversation is not accepting script references."
+msgstr "此会话当前不接受脚本引用。"
+
+msgid "Could not prepare image."
+msgstr "无法准备图像。"
+
+msgid "Could not read clipboard image."
+msgstr "无法读取剪贴板图像。"
+
+msgid "Could not prepare script references."
+msgstr "无法准备脚本引用。"
+
+msgid "Invalid script reference."
+msgstr "无效脚本引用。"
+
+msgid "The referenced script could not be opened."
+msgstr "无法打开引用的脚本。"
+
+msgid "Submission was not accepted. Your draft has been kept."
+msgstr "提交未被接受。您的草稿已保留。"
+
+msgid "This saved session is view-only"
+msgstr "此已保存会话仅供查看"
+
+msgid "This interrupted or truncated session is view-only. Start a new chat to continue."
+msgstr "此中断或截断的会话仅供查看。请新建聊天以继续。"
+
+msgid "Describe unfinished work from the recovery checkpoint..."
+msgstr "描述恢复检查点中尚未完成的工作…"
+
+msgid "Start a new chat to continue after this interrupted tool turn"
+msgstr "此轮工具调用已中断，请新建聊天以继续"
+
+msgid "Response stopped."
+msgstr "回复已停止。"
+
+msgid "Recovery Ready"
+msgstr "恢复信息已就绪"
+
+msgid "Recovery storage"
+msgstr "恢复存储"
+
+msgid "System Error"
+msgstr "系统错误"
+
+msgid "Storage Warning"
+msgstr "存储警告"
+
+msgid "Could not clear the active conversation checkpoint."
+msgstr "无法清除当前会话检查点。"
+
+msgid "Could not save the script-change checkpoint."
+msgstr "无法保存脚本修改检查点。"
+
+msgid "Some local session files could not be removed."
+msgstr "无法移除部分本地会话文件。"
+
+msgid "Restored script-change checkpoint. Changes are never replayed. Revert rechecks current disk and editor state."
+msgstr "已恢复脚本修改检查点。不会重新执行修改。还原前会重新检查磁盘和编辑器状态。"
+
+msgid "Completed successfully."
+msgstr "已成功完成。"
+
+msgid "Completed with cleanup required."
+msgstr "已完成，需要清理。"
+
+msgid "Recovery required. See the associated change record."
+msgstr "需要恢复检查。请查看对应的修改记录。"
+
+msgid "Tool did not complete."
+msgstr "工具未完成。"
+
+msgid "Tool was cancelled."
+msgstr "工具已取消。"
+
+msgid "Task checklist update failed."
+msgstr "任务清单更新失败。"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unknown error"
+msgstr "未知错误"
+
+msgid "Session context usage"
+msgstr "会话上下文用量"
+
+msgid "Session cost"
+msgstr "会话费用"
+
+msgid "Context %s"
+msgstr "上下文 %s"
+
+msgid "Context --"
+msgstr "上下文 --"
+
+msgid "Context 0"
+msgstr "上下文 0"
+
+msgid "Cost $%.4f"
+msgstr "费用 $%.4f"
+
+msgid "Cost $0.0000"
+msgstr "费用 $0.0000"
+
+msgid "Cost --"
+msgstr "费用 --"
+
+msgid "Request ~%s"
+msgstr "请求 ~%s"
+
+msgid "Latest completed request (provider-reported): %s%s\nSession input: %s\nSession output: %s\nCached input: %s\nUsage reporting: %s"
+msgstr "最近完成的请求（提供商报告）：%s%s\n会话输入：%s\n会话输出：%s\n缓存输入：%s\n用量报告：%s"
+
+msgid "Session cost: %s\nModel: %s\nBillable tokens reported: %s\nCost source: %s."
+msgstr "会话费用：%s\n模型：%s\n已报告的计费令牌：%s\n费用来源：%s。"
+
+msgid "Input Map  %s"
+msgstr "输入映射  %s"
+
+msgid "Open Scene"
+msgstr "打开场景"
+
+msgid "Warning: %s"
+msgstr "警告：%s"
+
+msgid "Target  %s\nNode    %s\nScript  %s\n\nThis first approval permits Godot to compile, load, and instantiate the reviewed script after an immediate hash recheck while preparing and revalidating a candidate. It does not modify the scene. Godot cannot lock the file against external replacement during loading."
+msgstr "目标  %s\n节点  %s\n脚本  %s\n\n首次批准允许 Godot 在立即重新检查哈希后，编译、加载和实例化已审核脚本，以准备和重新验证候选场景。此步骤不修改场景。Godot 无法在加载时锁定文件以防止外部替换。"
+
+msgid "Target    %s\nNode      %s (%s)\nPrevious  %s\nProposed  %s\nBase      %s"
+msgstr "目标    %s\n节点    %s（%s）\n原值    %s\n拟议值  %s\n基类    %s"
+
+msgid "Target  %s\nParent  %s\nNode    %s \"%s\"\nResult  %s nodes"
+msgstr "目标    %s\n父节点  %s\n节点    %s “%s”\n结果    %s 个节点"
+
+msgid "Target    %s\nNode      %s\nProperty  %s\nPrevious  %s\nProposed  %s"
+msgstr "目标    %s\n节点    %s\n属性    %s\n原值    %s\n拟议值  %s"
+
+msgid "Target    %s\nPrevious  %s\nProposed  %s"
+msgstr "目标    %s\n原值    %s\n拟议值  %s"
+
+msgid "Target  %s\nRemove  %s \"%s\"\nResult  %s nodes"
+msgstr "目标  %s\n移除  %s “%s”\n结果  %s 个节点"
+
+msgid "Target    %s\nNode      %s\nPrevious  %s\nProposed  %s"
+msgstr "目标    %s\n节点    %s\n原值    %s\n拟议值  %s"
+
+msgid "Target  %s\nParent  %s\nScene   %s\nNode    %s"
+msgstr "目标    %s\n父节点  %s\n场景    %s\n节点    %s"
+
+msgid "Target  %s\nSignal  %s.%s\nMethod  %s.%s\nFlags   %s"
+msgstr "目标  %s\n信号  %s.%s\n方法  %s.%s\n标志  %s"
+
+msgid "Target  %s\nRoot    %s \"%s\""
+msgstr "目标    %s\n根节点  %s “%s”"
+
+msgid "ADD"
+msgstr "添加"
+
+msgid "REMOVE"
+msgstr "移除"
+
+msgid "UPDATE"
+msgstr "更新"
+
+msgid "  Previous: %s\n"
+msgstr "  原值：%s\n"
+
+msgid "  Proposed: %s\n"
+msgstr "  拟议值：%s\n"
+
+msgid "Current model: gpt-4o\nClick to configure"
+msgstr "当前模型：gpt-4o\n点击配置"
+
+msgid "complete"
+msgstr "完整"
+
+msgid "partial or unavailable"
+msgstr "部分或不可用"
+
+msgid "estimated from public model pricing"
+msgstr "根据公开模型价格估算"
+
+msgid "reported by the provider"
+msgstr "由提供商报告"
+
+msgid "prepared"
+msgstr "已准备"
+
+msgid "blocked"
+msgstr "受阻"
+
+msgid "active"
+msgstr "活动中"
+
+msgid "\n\nLocal request estimate: %d tokens (%s).\nSafe input budget: %d of %d tokens.\nReserved output: %d; future tool result: %d.\nIncludes request instructions, tool schemas/results, image reserves and private continuation when applicable. This estimate is separate from provider-reported usage and billing reservations."
+msgstr "\n\n本地请求估算：%d 个令牌（%s）。\n安全输入预算：%d / %d 个令牌。\n预留输出：%d；后续工具结果：%d。\n包含请求指令、工具定义和结果、图像预留额度，以及适用时的私有续接状态。此估算与提供商报告的用量和计费预留额度分别计算。"
+
+msgid "Sign in to use Orca-hosted models."
+msgstr "登录以使用 Orca 托管模型。"
+
+msgid "Secure credential storage is unavailable. Enable your OS credential vault."
+msgstr "安全凭据存储不可用。请启用操作系统凭据库。"
+
+msgid "Orca Cloud could not start sign-in. Check your connection and try again."
+msgstr "Orca Cloud 无法开始登录。请检查连接并重试。"
+
+msgid "Sign in or sign up in your browser, then approve this editor."
+msgstr "在浏览器中登录或注册，然后批准此编辑器连接。"
+
+msgid "The account service returned invalid credentials. Start sign-in again."
+msgstr "账户服务返回了无效凭据。请重新登录。"
+
+msgid "The OS credential vault could not be opened. Unlock it and sign in again."
+msgstr "无法打开操作系统凭据库。请解锁后重新登录。"
+
+msgid "Your connection could not be saved securely. Unlock the OS vault and try again."
+msgstr "无法安全保存连接。请解锁操作系统凭据库并重试。"
+
+msgid "Sign-in was declined or interrupted. Start a new connection."
+msgstr "登录被拒绝或中断。请重新连接。"
+
+msgid "The pairing code expired. Sign in again to get a new code."
+msgstr "配对码已过期。请重新登录以获取新码。"
+
+msgid "Sign-in cancelled."
+msgstr "登录已取消。"
+
+msgid "Refresh your account connection before the next request."
+msgstr "请在下次请求前刷新账户连接。"
+
+msgid "Account information could not be refreshed. Reconnect if your session was revoked."
+msgstr "无法刷新账户信息。如果会话已撤销，请重新连接。"
+
+msgid "The account service returned invalid account information."
+msgstr "账户服务返回了无效账户信息。"
+
+msgid "Your account is connected. Hosted models are ready to use."
+msgstr "账户已连接。托管模型已可使用。"
+
+msgid "Signing out…"
+msgstr "正在退出登录…"
+
+msgid "Signed out locally. Check Orca Console to revoke the editor session if the backend or OS vault was unavailable."
+msgstr "已在本地退出。如果后端或操作系统凭据库不可用，请在 Orca 控制台撤销编辑器会话。"
+
+msgid "The backend is offline. Your saved connection is retained; use Refresh account when it is available."
+msgstr "后端离线。已保留您的连接；恢复可用后请刷新账户。"
+
+msgid "Your saved connection could not be restored. Check the backend and OS vault, then sign in again if needed."
+msgstr "无法恢复已保存的连接。请检查后端和操作系统凭据库，必要时重新登录。"
+
+msgid "Updates come from official Orca GitHub Releases."
+msgstr "更新来自 Orca 官方 GitHub 版本发布。"
+
+msgid "Orca %s is available."
+msgstr "Orca %s 已发布。"
+
+msgid "Downloading Orca %s…"
+msgstr "正在下载 Orca %s…"
+
+msgid "Update installed. Your previous addon is retained for rollback."
+msgstr "更新已安装。已保留上一版本插件以便回滚。"
+
+msgid "The previous addon was restored."
+msgstr "已恢复上一版本插件。"
+
+msgid "The previous update stopped."
+msgstr "上次更新已停止。"
+
+msgid "Checking GitHub Releases…"
+msgstr "正在检查 GitHub 版本发布…"
+
+msgid "Could not check for updates."
+msgstr "无法检查更新。"
+
+msgid "Unsupported release metadata."
+msgstr "不支持的版本元数据。"
+
+msgid "Checking installed addon files…"
+msgstr "正在检查已安装的插件文件…"
+
+msgid "Verifying and staging the release…"
+msgstr "正在验证并暂存版本…"
+
+msgid "Verified. Preparing the editor restart…"
+msgstr "验证完成。正在准备重启编辑器…"
+
+msgid "Closing Godot; the verified updater will reopen this project."
+msgstr "正在关闭 Godot；已验证的更新程序将重新打开此项目。"
+
+msgid "GDScript is valid."
+msgstr "GDScript 有效。"
+
+msgid "No GDScript validation required."
+msgstr "无需验证 GDScript。"
+
+msgid "Parsed and verified project.godot Input Map state."
+msgstr "已解析并验证 project.godot 的输入映射状态。"
+
+msgid "Loaded the saved target as a PackedScene and verified project.godot."
+msgstr "已将保存的目标加载为 PackedScene，并验证 project.godot。"
+
+msgid "Validated allowlisted typed settings and parsed the candidate project.godot."
+msgstr "已验证允许的类型化设置，并解析候选 project.godot。"
+
+msgid "Packed, saved, and reloaded the complete proposed scene as a PackedScene."
+msgstr "已将完整拟议场景打包、保存并重新加载为 PackedScene。"
+
+msgid "Trusted script loaded; packed, saved, and reloaded the complete proposed scene."
+msgstr "已加载受信任脚本，并打包、保存和重新加载完整拟议场景。"
+
+msgid "Hash-bound intent validated without loading the scene or compiling the script. Approval may execute script initialization while constructing and revalidating the candidate."
+msgstr "已验证绑定哈希的意图，未加载场景或编译脚本。批准后，在构建和重新验证候选场景时可能执行脚本初始化。"
+
+msgid "Viewport width"
+msgstr "视口宽度"
+
+msgid "Viewport height"
+msgstr "视口高度"
+
+msgid "Window width override"
+msgstr "窗口宽度覆盖值"
+
+msgid "Window height override"
+msgstr "窗口高度覆盖值"
+
+msgid "Stretch mode"
+msgstr "拉伸模式"
+
+msgid "Stretch aspect"
+msgstr "拉伸宽高比"
+
+msgid "API Key (optional)"
+msgstr "API 密钥（可选）"
+
+msgid "OpenAI API Key"
+msgstr "OpenAI API 密钥"
+
+msgid "Gemini API Key"
+msgstr "Gemini API 密钥"
+
+msgid "OpenRouter API Key"
+msgstr "OpenRouter API 密钥"
+
+msgid "DeepSeek API Key"
+msgstr "DeepSeek API 密钥"
+
+msgid "Azure API Key"
+msgstr "Azure API 密钥"
+
+msgid "xAI API Key"
+msgstr "xAI API 密钥"
+
+msgid "OpenAI-compatible"
+msgstr "兼容 OpenAI"
+
+msgid "Local OpenAI-compatible"
+msgstr "本地兼容 OpenAI"
+
+msgid "\n\nKeeps the scene open and preserves normal Godot Undo. Applies the reviewed native property in the editor only; save the scene before running it."
+msgstr "\n\n保持场景打开并保留 Godot 的正常撤销功能。仅在编辑器中应用已审阅的原生属性；运行前请保存场景。"
+
+msgid "\nDerived   %s: %s → %s"
+msgstr "\n派生属性  %s: %s → %s"
+
+msgid "\nRequested %s\nThe proposed value uses Godot's native numeric precision."
+msgstr "\n请求值    %s\n提议值使用 Godot 的原生数值精度。"
+
+msgid "\nSource    %s (%s)"
+msgstr "\n来源      %s (%s)"
+
+msgid "MCP CONNECTIONS"
+msgstr "MCP 连接"
+
+msgid "Connect local MCP tools, including your open Blender."
+msgstr "连接本地 MCP 工具，包括已打开的 Blender。"
+
+msgid "New MCP connection…"
+msgstr "新建 MCP 连接…"
+
+msgid "Reconnect local tools using setup saved on this computer. Each project has its own connection."
+msgstr "使用此计算机上保存的配置重新连接本地工具。每个项目拥有独立的连接。"
+
+msgid "For your open Blender, connect its MCP server here. The asset workspace below starts a dedicated background Blender."
+msgstr "如需连接已打开的 Blender，请在此连接其 MCP 服务器。下方的资产工作区会启动专用的后台 Blender。"
+
+msgid "This project"
+msgstr "当前项目"
+
+msgid "Saved on this computer"
+msgstr "保存在此计算机上"
+
+msgid "Connect saved setup…"
+msgstr "连接已保存的配置…"
+
+msgid "Connect to open Blender…"
+msgstr "连接已打开的 Blender…"
+
+msgid "Edit connection setup"
+msgstr "编辑连接配置"
+
+msgid "Forget saved setup"
+msgstr "删除可复用配置"
+
+msgid "Reuse setup from another project…"
+msgstr "复用其他项目的配置…"
+
+msgid "Use in this project…"
+msgstr "在当前项目中使用…"
+
+msgid "Save setup for other projects"
+msgstr "保存配置供其他项目使用"
+
+msgid "Reusable setup stores the executable, arguments and inspection profile locally. It does not start a server or approve external reads. Project copies remain independent."
+msgstr "可复用配置在本地保存可执行文件、参数和检查配置。保存不会启动服务器或批准外部读取。每个项目的副本保持独立。"
+
+msgid "MCP connections support reviewed text resources and Blender scene/status inspection. Use the dedicated asset workspace for game-asset creation."
+msgstr "MCP 连接支持经过批准的文本资源读取及 Blender 场景与状态检查。创建游戏资产请使用专用资产工作区。"
+
+msgid "No connection saved in this project"
+msgstr "此项目尚未保存连接"
+
+msgid "No reusable setup saved yet"
+msgstr "尚未保存可复用配置"
+
+msgid "Save the project configuration first. Reusable setup supports up to sixteen connections; changed settings require reopening Extensions."
+msgstr "请先保存项目配置。最多支持十六个可复用连接；设置变更后请重新打开扩展页面。"
+
+msgid "Setup saved for other projects on this computer. Each project still needs Connect confirmation."
+msgstr "配置已保存，可供此计算机上的其他项目使用。每个项目仍需确认连接。"
+
+msgid "Saved setup changed. Reopen Extensions and try again."
+msgstr "已保存的配置发生变化。请重新打开扩展页面后重试。"
+
+msgid "No saved setup was found in other projects within the local discovery limit."
+msgstr "在本地查找范围内，未发现其他项目中保存的配置。"
+
+msgid "Could not reuse setup. It changed or this project already has four connections."
+msgstr "无法复用配置：配置已变更，或此项目已有四个连接。"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Start dedicated asset workspace"
+msgstr "启动专用资产工作区"
+
+msgid "The Blender asset connector is missing or unreadable. Reinstall the complete Orca plugin, including addons/orca/blender/."
+msgstr "Blender 资产连接器缺失或无法读取。请重新安装完整的 Orca 插件，包括 addons/orca/blender/。"
+
+msgid "CONNECTORS"
+msgstr "连接器"
+
+msgid "Connectors"
+msgstr "连接器"
+
+msgid "Configure once. Enable the apps you want Orca to use."
+msgstr "只需配置一次，即可启用想让 Orca 使用的应用。"
+
+msgid "Add your Blender MCP server or another local connector to get started."
+msgstr "添加 Blender MCP 服务器或其他本地连接器即可开始。"
+
+msgid "Add connector…"
+msgstr "添加连接器…"
+
+msgid "Asset tools…"
+msgstr "资产工具…"
+
+msgid "Back to connectors"
+msgstr "返回连接器"
+
+msgid "Connector options"
+msgstr "连接器选项"
+
+msgid "Configure…"
+msgstr "配置…"
+
+msgid "Connection details"
+msgstr "连接详情"
+
+msgid "Remove connector"
+msgstr "删除连接器"
+
+msgid "Configure connector"
+msgstr "配置连接器"
+
+msgid "Connector type"
+msgstr "连接器类型"
+
+msgid "Custom MCP"
+msgstr "自定义 MCP"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "MCP server program"
+msgstr "MCP 服务器程序"
+
+msgid "Choose an installed MCP server"
+msgstr "选择已安装的 MCP 服务器"
+
+msgid "Choose MCP server"
+msgstr "选择 MCP 服务器"
+
+msgid "This is the MCP server program, not the Blender executable."
+msgstr "这是 MCP 服务器程序，而不是 Blender 可执行文件。"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Setup is saved on this computer. Enable starts this local program with your account's file and network access. External reads ask separately."
+msgstr "配置保存在此计算机上。启用后，本地程序将以当前账户的文件和网络权限运行。外部读取会另行请求批准。"
+
+msgid "Choose a name and an absolute MCP server path. Advanced arguments must be a JSON array."
+msgstr "请填写名称和 MCP 服务器的绝对路径。高级参数必须为 JSON 数组。"
+
+msgid "Setup changed or could not be saved. Reopen Configure and check the connector limit."
+msgstr "配置已变更或无法保存。请重新打开配置窗口并检查连接器数量上限。"
+
+msgid "Connector setup changed. Reopen its options."
+msgstr "连接器配置已变更。请重新打开其选项。"
+
+msgid "Could not enable connector."
+msgstr "无法启用连接器。"
+
+msgid "Disable the connector before removing it, or reopen Connectors if setup changed."
+msgstr "删除前请先禁用连接器；若配置已变更，请重新打开连接器页面。"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Disable"
+msgstr "禁用"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Needs attention"
+msgstr "需要处理"
+
+msgid "Connection failed"
+msgstr "连接失败"
+
+msgid "Scene and data-block inspection"
+msgstr "场景与数据块检查"
+
+msgid "Scene and add-on inspection"
+msgstr "场景与插件检查"
+
+msgid "Data-block inspection"
+msgstr "数据块检查"
+
+msgid "Add-on inspection"
+msgstr "插件检查"
+
+msgid "Scene inspection"
+msgstr "场景检查"
+
+msgid "No supported inspections found. Check the connector type in Configure."
+msgstr "未发现支持的检查功能。请在配置窗口中检查连接器类型。"
+
+msgid "Saved connector setup could not be loaded. Existing preferences were preserved."
+msgstr "无法加载已保存的连接器配置。现有偏好设置已保留。"
+
+msgid "Disable another connector first. Up to four connections can run in this editor."
+msgstr "请先禁用其他连接器。此编辑器最多可同时运行四个连接。"
+
+msgid "Blender"
+msgstr "Blender"
+
+msgid "Blender Lab"
+msgstr "Blender Lab"
+
+msgid "Optional connections for inspection and reference."
+msgstr "用于检查和获取参考信息的可选连接。"
+
+msgid "No connectors configured."
+msgstr "尚未配置连接器。"
+
+msgid "MCP connected — inspection"
+msgstr "MCP 已连接 — 检查功能"
+
+msgid "Inspect your open Blender session. Create assets with Blender Asset Studio above."
+msgstr "检查已打开的 Blender 会话。使用上方的 Blender 资产工作室创建资产。"
+
+msgid "Create 3D game assets with Blender 5.2+. Orca includes the workspace connector."
+msgstr "使用 Blender 5.2 或更高版本创建 3D 游戏资产。Orca 已包含工作区连接器。"
+
+msgid "No Blender Lab add-on or MCP server installation needed."
+msgstr "无需安装 Blender Lab 插件或 MCP 服务器。"
+
+msgid "Download Blender"
+msgstr "下载 Blender"
+
+msgid "Manage workspace…"
+msgstr "管理工作区…"
+
+msgid "Check for Blender"
+msgstr "查找 Blender"
+
+msgid "Start workspace"
+msgstr "启动工作区"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Back to chat"
+msgstr "返回聊天"
+
+msgid "Start asset workspace"
+msgstr "启动资产工作区"
+
+msgid "Try disconnect again"
+msgstr "重试断开连接"
+
+msgid "Blender workspace setup is unavailable."
+msgstr "Blender 工作区设置不可用。"
+
+msgid "Choose a Blender installation."
+msgstr "选择 Blender 安装。"
+
+msgid "Blender was not found. Choose an installation or download Blender, then check again."
+msgstr "未找到 Blender。请选择安装位置，或下载 Blender 后重新查找。"
+
+msgid "Select the Blender installation to use."
+msgstr "选择要使用的 Blender 安装。"
+
+msgid "Choose an installed Blender executable."
+msgstr "请选择已安装的 Blender 可执行文件。"
+
+msgid "Orca will start the selected Blender in the background with its shipped connector and a dedicated asset workspace. Your open Blender files are preserved."
+msgstr "Orca 将在后台启动所选 Blender，并使用自带连接器和专用资产工作区。已打开的 Blender 文件将保持不变。"
+
+msgid "Return to Work chat and describe your asset. Try: Create a low-poly gold coin and preview it."
+msgstr "返回工作模式聊天并描述资产。例如：创建一枚低多边形金币并预览。"
+
+msgid "Workspace ready"
+msgstr "工作区已就绪"
+
+msgid "Blender workspace startup was cancelled. Start again when ready."
+msgstr "Blender 工作区启动已取消。准备好后可重新启动。"
+
+msgid "Choose a model with enabled Agent tools in Provider Settings to create Blender assets."
+msgstr "要创建 Blender 资产，请在提供商设置中选择已启用智能体工具的模型。"
+
+msgid "This Orca Cloud model does not offer Blender asset tools. Choose another model or refresh Models."
+msgstr "此 Orca Cloud 模型不提供 Blender 资产工具。请选择其他模型或刷新模型列表。"
+
+msgid "Switch to Work mode in chat to create Blender assets."
+msgstr "请在聊天中切换到工作模式以创建 Blender 资产。"
+
+msgid "Inspect your open Blender session. For asset creation, use Blender Asset Studio on Extensions."
+msgstr "检查已打开的 Blender 会话。要创建资产，请使用扩展页面中的 Blender 资产工作室。"
+
+msgid "1. Install and enable the official MCP add-on in Blender.\n2. Install the separate official MCP server.\n3. Open Blender and start the listener in Preferences → Add-ons → MCP.\n4. Choose the server program below, Save, then Enable."
+msgstr "1. 在 Blender 中安装并启用官方 MCP 插件。\n2. 单独安装官方 MCP 服务器。\n3. 打开 Blender，在偏好设置 → 插件 → MCP 中启动监听。\n4. 在下方选择服务器程序，保存后启用。"
+
+msgid "Blender Lab installation guide"
+msgstr "Blender Lab 安装指南"
+
+msgid "3D ASSET CREATION"
+msgstr "3D 资源创作"
+
+msgid "Blender Asset Studio · Revision %d\nPreview and export include the whole workspace. Which asset do you want to work on?"
+msgstr "Blender 资产工作室 · 修订版 %d\n预览和导出都包含整个工作区。你想处理哪个资产？"
+
+msgid "Continue this workspace"
+msgstr "继续使用当前工作区"
+
+msgid "Start a separate asset…"
+msgstr "新建独立资产…"
+
+msgid "Chat without Asset Studio"
+msgstr "不使用资产工作室，直接聊天"
+
+msgid "Start Blender with an empty asset workspace? The previous workspace and its saved revisions stay on disk. Return to chat to send your draft."
+msgstr "使用空白资产工作区启动 Blender？原工作区及其已保存的修订版将保留在磁盘上。返回聊天即可发送草稿。"
+
+msgid "Preview · Entire workspace · Revision %d"
+msgstr "预览 · 整个工作区 · 修订版 %d"
+
+msgid "Export · Entire workspace · Revision %d"
+msgstr "导出 · 整个工作区 · 修订版 %d"
+
+msgid "Preview · Selected objects · Revision %d"
+msgstr "预览 · 所选对象 · 修订版 %d"
+
+msgid "Export · Selected objects · Revision %d"
+msgstr "导出 · 所选对象 · 修订版 %d"
+
+msgid "Command rejected before sending to Blender."
+msgstr "命令在发送给 Blender 前已被拒绝。"
+
+msgid "Command rejected locally; Auto apply remains enabled."
+msgstr "命令已在本地被拒绝；自动应用仍然启用。"
+
+msgid "Inspect and resume"
+msgstr "检查并恢复"
+
+msgid "Inspect the live scene before resuming Auto apply."
+msgstr "恢复自动应用前，请先检查实时场景。"
+
+msgid "Resume Auto apply"
+msgstr "恢复自动应用"
+
+msgid "Resume automatic operations through %s?\n\nDocument: %s\nScene: %s\nPaused: %s\n\nThis decision approves a fresh inspection of the current live scene, then resumes help, editing, preview and export for this session. Failed operations are not replayed. Edits retain validation and recovery copies. Godot import and placement still require review. Stop, conflicts or execution failures pause automation; New Session, Plan, reconnect and reload clear it."
+msgstr "通过 %s 恢复自动操作？\n\n文档：%s\n场景：%s\n暂停原因：%s\n\n此决定批准重新检查当前实时场景，然后恢复本会话的帮助、编辑、预览和导出。失败的操作不会重放。编辑仍需验证并保留恢复副本。Godot 导入和放置仍需审核。停止、冲突或执行失败会暂停自动化；新会话、计划模式、重新连接和重新加载会清除权限。"
+
+msgid "Resume live Auto apply"
+msgstr "恢复实时自动应用"
+
+msgid "Resume live Auto apply…"
+msgstr "恢复实时自动应用…"
+
+msgid "Resume workspace Auto apply"
+msgstr "恢复工作区自动应用"
+
+msgid "Resume workspace Auto apply…"
+msgstr "恢复工作区自动应用…"
+
+msgid "Live Blender Auto apply paused: %s"
+msgstr "Blender 实时自动应用已暂停：%s"
+
+msgid "Workspace Auto apply paused: %s"
+msgstr "工作区自动应用已暂停：%s"
+
+msgid "Auto apply paused"
+msgstr "自动应用已暂停"
+
+msgid "Auto apply · Blender paused"
+msgstr "自动应用 · Blender 已暂停"
+
+msgid "Script Auto apply is enabled."
+msgstr "脚本自动应用已启用。"
+
+msgid "Project scripts still require review."
+msgstr "项目脚本仍需审核。"
+
+msgid "Blender Asset Studio"
+msgstr "Blender 资源工作室"
+
+msgid "Create, preview, and export 3D game assets from chat."
+msgstr "通过聊天创建、预览并导出 3D 游戏资源。"
+
+msgid "Setup unavailable"
+msgstr "设置不可用"
+
+msgid "Connect Blender"
+msgstr "连接 Blender"
+
+msgid "Ready to start"
+msgstr "可以开始"
+
+msgid "Uses Blender 5.2+ installed on your computer."
+msgstr "使用电脑上安装的 Blender 5.2 或更高版本。"
+
+msgid "Blender is running in the background."
+msgstr "Blender 正在后台运行。"
+
+msgid "Starting asset workspace"
+msgstr "正在启动资源工作区"
+
+msgid "Return to Work chat and describe your next asset."
+msgstr "返回工作模式聊天，描述你的下一个资源。"
+
+msgid "Runs Blender in the background. No add-on or separate connector setup needed."
+msgstr "在后台运行 Blender，无需插件或单独配置连接器。"
+
+msgid "Bring your creative tools into Orca."
+msgstr "将你的创作工具接入 Orca。"
+
+msgid "Optional connections"
+msgstr "可选连接"
+
+msgid "Inspect an open Blender session or connect other tools. Not needed to create assets."
+msgstr "检查已打开的 Blender 会话或连接其他工具。创建资源无需这些连接。"
+
+msgid "Add connection…"
+msgstr "添加连接…"
+
+msgid "%d connected for inspection · Optional for asset creation"
+msgstr "%d 个检查连接已连接 · 创建资源时可选"
+
+msgid "Live Blender · Inspection only"
+msgstr "已打开的 Blender · 仅检查"
+
+msgid "MCP · Inspection only"
+msgstr "MCP · 仅检查"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "Connected for inspection"
+msgstr "已连接，可检查"
+
+msgid "Read objects and scene details from Blender you have open. This connection does not create or edit assets."
+msgstr "读取已打开的 Blender 中的对象和场景详情。此连接不会创建或编辑资源。"
+
+msgid "Connect to Blender you have open for inspection only. To create assets, start Blender Asset Studio on Extensions."
+msgstr "连接已打开的 Blender，仅用于检查。要创建资源，请在扩展页面启动 Blender 资源工作室。"
+
+msgid "1. Install and enable the official MCP add-on in Blender.\n2. Install the separate official MCP server.\n3. Open Blender and start the listener in Preferences → Add-ons → MCP.\n4. Choose the server program below, Save, then Connect."
+msgstr "1. 在 Blender 中安装并启用官方 MCP 插件。\n2. 单独安装官方 MCP 服务器。\n3. 打开 Blender，在偏好设置 → 插件 → MCP 中启动监听器。\n4. 在下方选择服务器程序，保存后点击连接。"
+
+msgid "Setup is saved on this computer. Connect starts this local program with your account's file and network access. External reads ask separately."
+msgstr "设置保存在此电脑上。点击连接会启动本地程序，并使用你账户的文件和网络权限。外部读取需单独批准。"
+
+msgid "Create and preview 3D assets from chat."
+msgstr "通过聊天创建并预览 3D 资源。"
+
+msgid "No Blender add-on or MCP setup needed."
+msgstr "无需配置 Blender 插件或 MCP。"
+
+msgid "%d connected for inspection"
+msgstr "%d 个检查连接已连接"
+
+msgid "Inspect objects and scene details in your open Blender session."
+msgstr "检查已打开的 Blender 会话中的对象和场景详情。"
+
+msgid "Only Blender 5.2+ is required."
+msgstr "只需 Blender 5.2 或更高版本。"
+
+msgid "Orca includes the workspace connector. No Blender add-on or separate MCP installation is needed."
+msgstr "Orca 已包含工作区连接器，无需安装 Blender 插件或单独安装 MCP。"
+
+msgid "Enable live authoring…"
+msgstr "启用实时创作…"
+
+msgid "Disable live authoring"
+msgstr "停用实时创作"
+
+msgid "Enable live Blender authoring?"
+msgstr "启用 Blender 实时创作？"
+
+msgid "Enable authoring"
+msgstr "启用创作"
+
+msgid "Undo last Orca live edit"
+msgstr "撤销 Orca 上一次实时编辑"
+
+msgid "Show live recovery copies"
+msgstr "显示实时编辑恢复副本"
+
+msgid "Attach live asset texture…"
+msgstr "附加实时资产纹理…"
+
+msgid "Attach live asset texture"
+msgstr "附加实时资产纹理"
+
+msgid "Revert live asset import"
+msgstr "还原实时资产导入"
+
+msgid "Live Blender · Create & edit"
+msgstr "实时 Blender · 创建与编辑"
+
+msgid "Connected for creation and editing"
+msgstr "已连接，可创建与编辑"
+
+msgid "Preparing live authoring…"
+msgstr "正在准备实时创作…"
+
+msgid "Live authoring needs attention"
+msgstr "实时创作需要处理"
+
+msgid "%d connected · %d with live authoring"
+msgstr "%d 个已连接 · %d 个支持实时创作"
+
+msgid "Create, edit, preview and export assets in your open Blender scene."
+msgstr "在已打开的 Blender 场景中创建、编辑、预览和导出资产。"
+
+msgid "Work with an open Blender session or connect other tools. Asset Studio can create assets independently."
+msgstr "使用已打开的 Blender 会话，或连接其他工具。资产工作室可以独立创建资产。"
+
+msgid "Connect to your open Blender session. Official Blender Lab also supports optional reviewed live authoring. Asset Studio creates assets with only Blender installed."
+msgstr "连接已打开的 Blender 会话。官方 Blender Lab 还支持可选的经审核实时创作。资产工作室只需安装 Blender 即可创建资产。"
+
+msgid "Enable reviewed asset creation and editing through %s in the current Blender scene?\n\nOrca installs its verified helper and replaces earlier Orca authoring sessions in this Blender instance. Edits keep private recovery copies; the original document stays open and unsaved. Every operation asks for approval; Auto apply does not cover this session. Linked libraries, embedded scripts and drivers require a separate workflow."
+msgstr "通过 %s 在当前 Blender 场景中启用经审核的资产创建与编辑？\n\nOrca 会安装经过验证的辅助工具，并替换此 Blender 实例中之前的 Orca 创作会话。编辑会保留私有恢复副本，原始文档保持打开且不会自动保存。每项操作都需要批准，自动应用权限不涵盖此会话。链接库、嵌入脚本和驱动器需要单独的工作流程。"
+
+msgid "Review live Blender operation"
+msgstr "审核 Blender 实时操作"
+
+msgid "Approve this exact operation in your open Blender scene. Edits retain a recovery copy and remain unsaved in Blender. Project import and placement require their own review."
+msgstr "批准在已打开的 Blender 场景中执行此确切操作。编辑会保留恢复副本，且不会在 Blender 中自动保存。项目导入和场景放置需要分别审核。"
+
+msgid "Preview/export uses a private saved copy in one bounded background Blender worker. Your open document is preserved. Only the reviewed objects and their included rig/parents are handed off."
+msgstr "预览和导出使用一个受限的后台 Blender 进程处理私有保存副本，保留您已打开的文档。只移交经审核的对象及已包含的骨架和父对象。"
+
+msgid "Applied in Blender · Save pending"
+msgstr "已在 Blender 中应用 · 待保存"
+
+msgid "Live Blender authoring"
+msgstr "Blender 实时创作"
+
+msgid "Auto apply live session…"
+msgstr "自动应用到此实时会话…"
+
+msgid "Live Blender operation"
+msgstr "Blender 实时操作"
+
+msgid "Auto applied in Blender · Save pending"
+msgstr "已自动应用到 Blender · 待保存"
+
+msgid "Allow automatic live Blender operations"
+msgstr "允许自动执行 Blender 实时操作"
+
+msgid "Allow live operations"
+msgstr "允许实时操作"
+
+msgid " Live Blender Auto apply is enabled for the confirmed session only; import and placement still require review."
+msgstr " Blender 实时自动应用仅在已确认的会话中启用；导入和放置仍需审核。"
+
+msgid "Enable asset creation and editing through %s in the current Blender scene?\n\nOrca installs its verified helper and replaces earlier Orca authoring sessions in this Blender instance. Edits keep private recovery copies; the original document stays open without automatic save or reload.\n\nOperations require review unless you separately enable Auto apply for this live session. Godot import and scene placement always require review. Linked libraries, embedded scripts and drivers require a separate workflow."
+msgstr "通过 %s 在当前 Blender 场景中启用资产创建与编辑？\n\nOrca 会安装经过验证的辅助工具，并替换此 Blender 实例中之前的 Orca 创作会话。编辑会保留私有恢复副本；原始文档保持打开，不会自动保存或重新加载。\n\n操作需要审核，除非您为此实时会话单独启用自动应用。导入 Godot 和场景放置始终需要审核。链接库、嵌入脚本和驱动器需要单独的工作流程。"
+
+msgid "Allow Orca to inspect, create, edit, preview and export automatically through %s?\n\nDocument: %s\nScene: %s\n\nThis permission is only for this live session. Edits still validate the current scene and create recovery copies. Conflicts, failures or Stop pause automation. New Session, Plan, reconnect and reload clear it.\n\nGodot import and placement always require review. This does not authorize script edits, other Blender sessions or arbitrary Python. Click the green edit icon beside ORCA to revoke Auto apply."
+msgstr "允许 Orca 通过 %s 自动检查、创建、编辑、预览和导出？\n\n文档：%s\n场景：%s\n\n此权限仅适用于此实时会话。编辑仍会验证当前场景并创建恢复副本。冲突、失败或停止操作会暂停自动化；新建会话、切换到规划模式、重新连接或重新加载会清除此权限。\n\n导入 Godot 和场景放置始终需要审核。此权限不涵盖脚本编辑、其他 Blender 会话或任意 Python 代码。点击 ORCA 旁的绿色编辑图标可撤销自动应用权限。"
+
+msgid "Validated the saved native transform and instance provenance without loading scenes or scripts."
+msgstr "已验证保存的原生变换及实例来源，未加载场景或脚本。"

@@ -1,0 +1,36 @@
+{
+	"items": {
+		"crowbar": {
+			"display_name": "Crowbar",
+			"description": "Tool. Drop it onto a trash pile to pry out scrap.",
+			"shape": ["X", "X", "X"],
+			"color": "#8a8f98",
+			"tags": ["tool"],
+			"price": 5
+		},
+		"trash_pile": {
+			"display_name": "Trash Pile",
+			"description": "Junk heap. Something useful may be inside.",
+			"shape": ["XX", "XX"],
+			"color": "#6e5a3c",
+			"tags": ["junk"],
+			"price": 0
+		},
+		"scrap": {
+			"display_name": "Scrap Metal",
+			"description": "Salvaged metal. Can be sold or reused.",
+			"shape": ["X"],
+			"color": "#b9c2cc",
+			"tags": ["scrap", "resource"],
+			"price": 2
+		},
+		"ore": {
+			"display_name": "Ore",
+			"description": "Raw ore. The only thing a laser accepts.",
+			"shape": ["X"],
+			"color": "#9c6b3f",
+			"tags": ["ore", "resource"],
+			"price": 1
+		}
+	}
+}

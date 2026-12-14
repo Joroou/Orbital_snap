@@ -1,0 +1,2665 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Model Studio region"
+msgstr "Model Studio 지역"
+
+msgid "Workspace ID"
+msgstr "작업 공간 ID"
+
+msgid "From Model Studio's workspace API Host"
+msgstr "Model Studio 작업 공간의 API Host"
+
+msgid "Custom endpoint"
+msgstr "사용자 지정 엔드포인트"
+
+msgid "Singapore"
+msgstr "싱가포르"
+
+msgid "US (Virginia)"
+msgstr "미국(버지니아)"
+
+msgid "China (Beijing)"
+msgstr "중국(베이징)"
+
+msgid "China (Hong Kong)"
+msgstr "중국(홍콩)"
+
+msgid "Germany (Frankfurt)"
+msgstr "독일(프랑크푸르트)"
+
+msgid "Japan (Tokyo)"
+msgstr "일본(도쿄)"
+
+msgid "Model Studio API Key"
+msgstr "Model Studio API 키"
+
+msgid "Anthropic API Key"
+msgstr "Anthropic API 키"
+
+msgid "Use a Model Studio API key from the same region. Workspace-specific endpoints are recommended. Qwen chat website access is separate."
+msgstr "같은 지역의 Model Studio API 키를 사용하세요. 작업 공간 전용 엔드포인트를 권장합니다. Qwen 웹 채팅 이용 권한과는 별개입니다."
+
+msgid "Use an Anthropic API key. API billing is separate from Claude subscriptions. Orca uses the native Messages API."
+msgstr "Anthropic API 키를 사용하세요. API 요금은 Claude 구독과 별개입니다. Orca는 기본 Messages API를 사용합니다."
+
+msgid "Enter a workspace ID or paste its complete base URL."
+msgstr "작업 공간 ID를 입력하거나 전체 기본 URL을 붙여넣으세요."
+
+msgid "On and Off control thinking on supported Qwen models. Provider default follows the model's default. Workspace and custom profiles need a matching check after changes."
+msgstr "지원되는 Qwen 모델의 사고 기능을 켜거나 끕니다. 공급자 기본값은 모델의 기본 설정을 따릅니다. 작업 공간 및 사용자 지정 프로필을 변경하면 해당 설정의 호환성을 확인해야 합니다."
+
+msgid "Official regional endpoint."
+msgstr "공식 지역 엔드포인트입니다."
+
+msgid "Enter an API key to use Agent tools."
+msgstr "에이전트 도구를 사용하려면 API 키를 입력하세요."
+
+msgid "Agent tools ready for this supported official profile."
+msgstr "지원되는 이 공식 프로필에서 에이전트 도구를 사용할 수 있습니다."
+
+msgid "Agent tools are off for this official profile."
+msgstr "이 공식 프로필의 에이전트 도구가 꺼져 있습니다."
+
+msgid "Thinking options depend on the selected Claude model. Signed thinking is private and retained only during the active tool turn."
+msgstr "사고 옵션은 선택한 Claude 모델에 따라 다릅니다. 서명된 사고는 비공개이며 진행 중인 도구 턴에서만 유지됩니다."
+
+msgid "On"
+msgstr "켜기"
+
+msgid "Off"
+msgstr "끄기"
+
+msgid "Include Blender workspace operations"
+msgstr "Blender 작업 공간 작업 포함"
+
+msgid "Allow workspace help, inspection, modeling, previews and exports automatically. Project import and scene placement still require approval."
+msgstr "작업 공간의 도움말, 검사, 모델링, 미리 보기와 내보내기를 자동으로 실행합니다. 프로젝트 가져오기와 씬 배치는 여전히 승인이 필요합니다."
+
+msgid "Allow automatic Blender operations"
+msgstr "Blender 자동 작업 허용"
+
+msgid "Orca can inspect, model, preview and export assets automatically in your connected dedicated Blender workspace in Work mode. Edits are validated and saved as immutable recovery revisions.\n\nProject imports and scene placement still require their exact approval. This permission covers only Orca's fixed workspace commands. It does not start Blender or authorize arbitrary code or other MCP servers.\n\nRemember for this project enables this scope in future Work conversations and editor restarts. Plan stays read-only. Click the green edit icon beside ORCA to revoke automation and clear the remembered defaults."
+msgstr "작업 모드에서 Orca가 연결된 전용 Blender 작업 공간의 에셋을 자동으로 검사, 모델링, 미리 보기 및 내보내기할 수 있습니다. 변경은 검증되고 변경 불가능한 복구 리비전으로 저장됩니다.\n\n프로젝트 가져오기와 씬 배치는 각각의 명시적 승인이 필요합니다. 이 권한은 Orca의 고정 작업 공간 명령만 포함하며 Blender 시작, 임의 코드 또는 다른 MCP 서버를 허용하지 않습니다.\n\n이 프로젝트에 기억하면 이후 작업 대화와 에디터 재시작에서도 이 범위를 사용합니다. 계획 모드는 읽기 전용입니다. ORCA 옆의 녹색 편집 아이콘을 클릭하면 자동화를 취소하고 기억한 기본값을 지웁니다."
+
+msgid "Automate dedicated workspace modeling, inspection, previews and exports after confirmation. Project import and scene placement still require review."
+msgstr "확인 후 전용 작업 공간의 모델링, 검사, 미리 보기와 내보내기를 자동화합니다. 프로젝트 가져오기와 씬 배치는 여전히 검토가 필요합니다."
+
+msgid "Review operations (default)"
+msgstr "작업 검토 (기본값)"
+
+msgid "Blender workspace operation"
+msgstr "Blender 작업 공간 작업"
+
+msgid "Auto apply workspace…"
+msgstr "작업 공간 자동 적용…"
+
+msgid "Running automatically…"
+msgstr "자동 실행 중…"
+
+msgid "Auto applied"
+msgstr "자동 적용됨"
+
+msgid "Blender operation completed"
+msgstr "Blender 작업 완료"
+
+msgid "Blender operation did not complete"
+msgstr "Blender 작업이 완료되지 않았습니다"
+
+msgid "Frame"
+msgstr "전체 보기"
+
+msgid "Reset"
+msgstr "초기화"
+
+msgid "Expand"
+msgstr "확대"
+
+msgid "Blender 3D preview"
+msgstr "Blender 3D 미리 보기"
+
+msgid "Drag to orbit · Shift-drag or middle-drag to pan · Scroll to zoom"
+msgstr "드래그로 회전 · Shift 또는 가운데 버튼 드래그로 이동 · 스크롤로 확대/축소"
+
+msgid "3D preview unavailable. The rendered image remains available."
+msgstr "3D 미리 보기를 사용할 수 없습니다. 렌더링 이미지는 계속 볼 수 있습니다."
+
+msgid "3D preview released to save memory. The rendered image remains available."
+msgstr "메모리 절약을 위해 3D 미리 보기를 해제했습니다. 렌더링 이미지는 계속 볼 수 있습니다."
+
+msgid " Blender workspace Auto apply is enabled."
+msgstr " Blender 작업 공간 자동 적용이 활성화되었습니다."
+
+msgid " Blender workspace operations still require review."
+msgstr " Blender 작업 공간 작업은 여전히 검토가 필요합니다."
+
+msgid "BLENDER ASSET STUDIO"
+msgstr "BLENDER 에셋 스튜디오"
+
+msgid "Create game assets in a dedicated Blender workspace. Setup uses Blender's built-in Python; no commands, JSON or separate Python installation are needed."
+msgstr "전용 Blender 작업 공간에서 게임 에셋을 만듭니다. Blender 내장 Python을 사용하므로 명령어, JSON 또는 별도 Python 설치가 필요 없습니다."
+
+msgid "Set up Blender"
+msgstr "Blender 설정"
+
+msgid "Choose Blender…"
+msgstr "Blender 선택…"
+
+msgid "Choose Blender"
+msgstr "Blender 선택"
+
+msgid "Connect asset workspace"
+msgstr "에셋 작업 공간 연결"
+
+msgid "Disconnect workspace"
+msgstr "작업 공간 연결 해제"
+
+msgid "New asset workspace"
+msgstr "새 에셋 작업 공간"
+
+msgid "Open asset in Blender"
+msgstr "Blender에서 에셋 열기"
+
+msgid "Attach asset texture…"
+msgstr "에셋 텍스처 첨부…"
+
+msgid "Choose asset texture"
+msgstr "에셋 텍스처 선택"
+
+msgid "Restore previous asset revision"
+msgstr "이전 에셋 버전 복원"
+
+msgid "Revert last asset import"
+msgstr "마지막 에셋 가져오기 되돌리기"
+
+msgid "Attach preview to chat"
+msgstr "미리보기를 채팅에 첨부"
+
+msgid "Blender workspace"
+msgstr "Blender 작업 공간"
+
+msgid "Start the selected Blender installation with Orca's shipped asset connector? It uses an isolated startup and writes only dedicated asset revisions. Your open Blender files are preserved."
+msgstr "Orca에 포함된 에셋 커넥터로 선택한 Blender를 시작할까요? 독립 시작 환경에서 전용 에셋 버전만 저장하며 열린 Blender 파일은 유지합니다."
+
+msgid "Restore the previous asset revision as a new workspace revision? Project imports are unchanged."
+msgstr "이전 에셋 버전을 새 작업 공간 버전으로 복원할까요? 프로젝트의 가져온 에셋은 유지됩니다."
+
+msgid "Revert the last imported asset only if its project bytes and recovery checkpoint still match?"
+msgstr "프로젝트 파일과 복구 체크포인트가 일치할 때만 마지막으로 가져온 에셋을 되돌릴까요?"
+
+msgid "Advanced MCP connections"
+msgstr "고급 MCP 연결"
+
+msgid "Review Blender workspace operation"
+msgstr "Blender 작업 공간 작업 검토"
+
+msgid "Approve this exact operation in the dedicated asset workspace. Project imports have their own reviewed destination and recovery checkpoint."
+msgstr "전용 에셋 작업 공간의 이 작업을 승인하세요. 프로젝트 가져오기에는 별도로 검토한 대상과 복구 체크포인트가 있습니다."
+
+msgid "Apply operation"
+msgstr "작업 적용"
+
+msgid "Allow operation"
+msgstr "작업 허용"
+
+msgid "Applied in editor · Save pending"
+msgstr "편집기에 적용됨 · 저장 대기"
+
+msgid "Start from saved Blender file…"
+msgstr "저장된 Blender 파일로 시작…"
+
+msgid "Choose Blender template"
+msgstr "Blender 템플릿 선택"
+
+msgid "Technical review details"
+msgstr "기술 검토 상세 정보"
+
+msgid "Use the selected saved Blender file as a trusted asset template? Blender loads a private copy with automatic scripts disabled. Linked libraries, embedded scripts and drivers are unsupported. The original file is preserved."
+msgstr "선택한 저장 파일을 신뢰하는 에셋 템플릿으로 사용할까요? 자동 스크립트를 끄고 비공개 복사본을 불러옵니다. 연결된 라이브러리, 내장 스크립트 및 드라이버는 지원하지 않습니다. 원본은 유지됩니다."
+
+msgid "Blender asset workspace"
+msgstr "Blender 에셋 작업 공간"
+
+msgid "Choose Blender to prepare the asset workspace."
+msgstr "Blender를 선택해 에셋 작업 공간을 준비하세요."
+
+msgid "Connected to the Blender asset workspace."
+msgstr "Blender 에셋 작업 공간에 연결되었습니다."
+
+msgid "Asset workspace actions"
+msgstr "에셋 작업 공간 작업"
+
+msgid "Get Blender"
+msgstr "Blender 다운로드"
+
+msgid "Extensions"
+msgstr "확장 기능"
+
+msgid "Available inspections"
+msgstr "사용 가능한 검사"
+
+msgid "Connection needs attention"
+msgstr "연결 확인이 필요합니다"
+
+msgid "Connect local MCP servers for reviewed external inspection."
+msgstr "로컬 MCP 서버에 연결하여 검토 후 외부 정보를 검사합니다."
+
+msgid "EXTENSIONS"
+msgstr "확장 기능"
+
+msgid "MCP Connections"
+msgstr "MCP 연결"
+
+msgid "Connect local tools to Orca. This first release supports listed text resources and Blender scene/status inspection. Modeling, rigging and asset import need the next Blender workflow."
+msgstr "로컬 도구를 Orca에 연결합니다. 첫 버전은 목록의 텍스트 리소스와 Blender 씬·상태 검사를 지원합니다. 모델링, 리깅, 에셋 가져오기는 다음 Blender 작업 흐름에서 지원할 예정입니다."
+
+msgid "Connection name"
+msgstr "연결 이름"
+
+msgid "Executable (absolute path)"
+msgstr "실행 파일(절대 경로)"
+
+msgid "Arguments (JSON array)"
+msgstr "인수(JSON 배열)"
+
+msgid "Inspection profile"
+msgstr "검사 프로필"
+
+msgid "Listed text resources"
+msgstr "목록의 텍스트 리소스"
+
+msgid "Blender — Community"
+msgstr "Blender — 커뮤니티"
+
+msgid "Blender Lab — Official"
+msgstr "Blender Lab — 공식"
+
+msgid "Discovered tools are metadata. Only the listed operations can be requested."
+msgstr "발견된 도구는 메타데이터입니다. 나열된 작업만 요청할 수 있습니다."
+
+msgid "For Blender Lab, install its official MCP add-on and standalone server. Open Blender, start the add-on listener, and choose Blender Lab — Official. The executable above is the MCP server, not Blender."
+msgstr "Blender Lab을 사용하려면 공식 MCP 애드온과 독립 서버를 설치하세요. Blender를 열고 애드온의 수신 서비스를 시작한 다음 Blender Lab — 공식을 선택하세요. 위의 실행 파일은 Blender가 아니라 MCP 서버입니다."
+
+msgid "Blender inspection"
+msgstr "Blender 검사"
+
+msgid "Use a trusted, installed MCP stdio server. The executable runs with your user account's access. Orca does not install packages or start saved connections automatically. Keep credentials out of arguments."
+msgstr "설치된 신뢰할 수 있는 MCP stdio 서버를 사용하세요. 실행 파일은 사용자 계정 권한으로 작동합니다. Orca는 패키지를 설치하거나 저장된 연결을 자동으로 시작하지 않습니다. 인수에 자격 증명을 넣지 마세요."
+
+msgid "Save connection"
+msgstr "연결 저장"
+
+msgid "Connect…"
+msgstr "연결…"
+
+msgid "Remove connection"
+msgstr "연결 삭제"
+
+msgid "Disconnected"
+msgstr "연결 안 됨"
+
+msgid "Blender setup"
+msgstr "Blender 설정"
+
+msgid "Install a compatible MCP bridge and its Blender add-on, then open Blender and enable the add-on connection. Choose the bridge executable and its arguments above. Only the supported inspection operations are offered to Orca."
+msgstr "호환 MCP 브리지와 Blender 애드온을 설치하고 Blender에서 애드온 연결을 켜세요. 위에서 브리지 실행 파일과 인수를 선택하세요. 지원되는 검사 작업만 Orca에 제공됩니다."
+
+msgid "Connections are saved for this exact project on this computer. External reads require Work mode and an Allow read decision. Returned content is shared with the selected model. Cloud requires a server catalog advertising MCP inspection."
+msgstr "연결은 이 컴퓨터의 이 프로젝트 전용으로 저장됩니다. 외부 읽기에는 작업 모드와 읽기 허용 승인이 필요합니다. 반환된 내용은 선택한 모델에 공유됩니다. Cloud에는 MCP 검사 지원을 알리는 서버 카탈로그가 필요합니다."
+
+msgid "Connect MCP server?"
+msgstr "MCP 서버에 연결할까요?"
+
+msgid "Start this local program with your user account's access? It can access files and the network. Only connect a server you trust. This approval starts the connection; external reads have separate review."
+msgstr "이 로컬 프로그램을 사용자 계정 권한으로 시작할까요? 파일과 네트워크에 접근할 수 있습니다. 신뢰하는 서버만 연결하세요. 이 승인은 연결을 시작하며 외부 읽기는 별도로 검토합니다."
+
+msgid "New connection"
+msgstr "새 연결"
+
+msgid "Could not save. Check the name, absolute executable path and JSON argument array (up to four connections)."
+msgstr "저장하지 못했습니다. 이름, 실행 파일 절대 경로, JSON 인수 배열을 확인하세요(최대 4개 연결)."
+
+msgid "Save the configuration before connecting."
+msgstr "연결하기 전에 설정을 저장하세요."
+
+msgid "Connected · %d tools · %d resources"
+msgstr "연결됨 · 도구 %d개 · 리소스 %d개"
+
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgid "Allow external MCP read?"
+msgstr "외부 MCP 읽기를 허용할까요?"
+
+msgid "Send this inspection request to the connected server and share its returned text with the selected model?"
+msgstr "이 검사 요청을 연결된 서버에 보내고 반환된 텍스트를 선택한 모델과 공유할까요?"
+
+msgid "Allow read"
+msgstr "읽기 허용"
+
+msgid "MCP read finished"
+msgstr "MCP 읽기 완료"
+
+msgid "MCP read did not complete"
+msgstr "MCP 읽기 미완료"
+
+msgid "Inspect MCP connection"
+msgstr "MCP 연결 검사"
+
+msgid "If Orca has been useful to you, a GitHub star or an honest Godot Asset Library review would help other Godot developers discover the project. Thanks for supporting Orca!"
+msgstr "Orca가 도움이 되었다면 GitHub에 별을 남기거나 Godot 에셋 라이브러리에 솔직한 리뷰를 작성해 주세요. 다른 Godot 개발자들이 이 프로젝트를 발견하는 데 도움이 됩니다. Orca를 응원해 주셔서 감사합니다!"
+
+msgid "Star on GitHub"
+msgstr "GitHub에 별 남기기"
+
+msgid "Resume remaining work"
+msgstr "남은 작업 계속하기"
+
+msgid "Apply in editor"
+msgstr "편집기에 적용"
+
+msgid "Validated the live native transform and saved instance provenance without loading scenes or scripts."
+msgstr "씬이나 스크립트를 로드하지 않고 현재 네이티브 변환과 저장된 인스턴스의 원본 정보를 검증했습니다."
+
+msgid "\nBaseline  Current editor state, including unsaved edits. Earlier edits are preserved; consecutive transforms do not require saving."
+msgstr "\n기준  저장하지 않은 편집을 포함한 현재 에디터 상태입니다. 기존 편집은 유지되며 연속 변환 사이에 저장할 필요가 없습니다."
+
+msgid "Revert rechecks the reviewed editor state and Undo history."
+msgstr "되돌리기 전에 검토한 에디터 상태와 실행 취소 기록을 다시 확인합니다."
+
+msgid "Revert in editor"
+msgstr "편집기에서 되돌리기"
+
+msgid "APPLIED IN EDITOR · SAVE PENDING"
+msgstr "편집기에 적용됨 · 저장 대기"
+
+msgid "SAVED · NOT VERIFIED"
+msgstr "저장됨 · 미검증"
+
+msgid "SAVE OBSERVED · NOT VERIFIED"
+msgstr "저장 관찰됨 · 미검증"
+
+msgid "UNDONE IN EDITOR"
+msgstr "편집기에서 실행 취소됨"
+
+msgid "REVERTED IN EDITOR · SAVE PENDING"
+msgstr "편집기에서 되돌림 · 저장 대기"
+
+msgid "EDITOR STATE CHANGED"
+msgstr "편집기 상태 변경됨"
+
+msgid "\n\nKeeps the scene open and preserves normal Godot Undo. Applies in the editor only; save the scene before running it. Script trust also covers live attachment, property restoration and revalidation."
+msgstr "\n\n씬을 열린 상태로 유지하며 Godot의 일반 실행 취소 기록을 보존합니다. 편집기에만 적용되므로 실행하기 전에 씬을 저장하세요. 스크립트 신뢰 승인에는 편집기 내 연결, 속성 복원 및 재검증도 포함됩니다."
+
+msgid "Continue the unfinished tasks in the current checklist. Re-inspect the current project state before acting. Do not repeat completed actions. Reassess blocked tasks and use the current mode and normal edit permissions."
+msgstr "현재 체크리스트의 미완료 작업을 계속하세요. 작업 전에 프로젝트의 현재 상태를 다시 확인하고 완료된 작업은 반복하지 마세요. 막힌 작업을 다시 평가하고 현재 모드와 일반 편집 권한을 따르세요."
+
+msgid "Finding Orca useful?"
+msgstr "Orca가 도움이 되었나요?"
+
+msgid "A GitHub star or an honest Godot Asset Library review helps other Godot developers discover the project. Thanks for supporting Orca!"
+msgstr "GitHub에 별을 남기거나 Godot 에셋 라이브러리에 솔직한 리뷰를 작성하면 다른 Godot 개발자들이 이 프로젝트를 발견하는 데 도움이 됩니다. Orca를 응원해 주셔서 감사합니다!"
+
+msgid "Dismiss support reminder"
+msgstr "응원 안내 닫기"
+
+msgid "Leave a review"
+msgstr "리뷰 작성"
+
+msgid "Not now"
+msgstr "나중에"
+
+msgid "Don't ask again"
+msgstr "다시 묻지 않기"
+
+msgid "Open Orca's GitHub repository in your browser"
+msgstr "브라우저에서 Orca의 GitHub 저장소 열기"
+
+msgid "Open Orca's Godot Asset Library page in your browser"
+msgstr "브라우저에서 Orca의 Godot 에셋 라이브러리 페이지 열기"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "GENERAL SETTINGS"
+msgstr "일반 설정"
+
+msgid "Changes Orca's interface only. Replies follow your message language, using this language when unclear."
+msgstr "Orca의 인터페이스만 변경합니다. 답변은 메시지의 언어를 따르며, 언어가 불분명하면 이 언어를 사용합니다."
+
+msgid "Provider"
+msgstr "제공업체"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Account"
+msgstr "계정"
+
+msgid "About"
+msgstr "Orca 정보"
+
+msgid "API CONFIGURATION"
+msgstr "API 설정"
+
+msgid "API Provider"
+msgstr "API 제공업체"
+
+msgid "API Key"
+msgstr "API 키"
+
+msgid "Optional API Key"
+msgstr "API 키(선택 사항)"
+
+msgid "Enter API key"
+msgstr "API 키 입력"
+
+msgid "Optional for local servers"
+msgstr "로컬 서버에서는 선택 사항"
+
+msgid "Show"
+msgstr "표시"
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Get an API key"
+msgstr "API 키 받기"
+
+msgid "Stored in Godot Editor Settings and used only for requests to the selected provider."
+msgstr "Godot 에디터 설정에 저장되며, 선택한 제공업체에 보내는 요청에만 사용됩니다."
+
+msgid "Base URL"
+msgstr "기본 URL"
+
+msgid "Responses (reasoning + tools)"
+msgstr "Responses(추론 + 도구)"
+
+msgid "Reasoning Continuation"
+msgstr "추론 이어가기"
+
+msgid "Standard"
+msgstr "표준"
+
+msgid "DeepSeek reasoning"
+msgstr "DeepSeek 추론"
+
+msgid "For Azure DeepSeek deployments, preserve private reasoning through Chat or Responses tool follow-ups and remove one leaked leading </think> delimiter. Works with custom deployment names."
+msgstr "Azure DeepSeek 배포에서는 Chat 또는 Responses의 후속 도구 요청에서도 비공개 추론을 유지하고, 앞부분에 노출된 </think> 구분자 하나를 제거합니다. 사용자 지정 배포 이름도 지원합니다."
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Search available models..."
+msgstr "사용 가능한 모델 검색…"
+
+msgid "Refresh"
+msgstr "새로고침"
+
+msgid "Model ID"
+msgstr "모델 ID"
+
+msgid "Exact deployment name"
+msgstr "정확한 배포 이름"
+
+msgid "Enable unconfirmed image input"
+msgstr "미확인 이미지 입력 활성화"
+
+msgid "Use only if this exact endpoint and model accept image_url content. This does not enable Agent tools or verify vision quality."
+msgstr "이 엔드포인트와 모델이 image_url 콘텐츠를 지원하는 경우에만 사용하세요. 에이전트 도구를 활성화하거나 이미지 인식 품질을 검증하지는 않습니다."
+
+msgid "Reasoning Effort"
+msgstr "추론 수준"
+
+msgid "Provider default"
+msgstr "제공업체 기본값"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Minimal"
+msgstr "최소"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "Medium"
+msgstr "중간"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Xhigh"
+msgstr "매우 높음"
+
+msgid "Max"
+msgstr "최대"
+
+msgid "Higher effort can improve difficult planning and debugging, but may use more tokens."
+msgstr "추론 수준을 높이면 복잡한 계획과 디버깅의 품질이 향상될 수 있지만, 더 많은 토큰을 사용할 수 있습니다."
+
+msgid "Supported levels depend on your deployment. Provider default does not disable reasoning. For GPT reasoning with tools, prefer Responses; use None on Chat only if the deployment supports it."
+msgstr "지원 수준은 배포에 따라 다릅니다. 제공업체 기본값은 추론을 비활성화하지 않습니다. GPT 추론과 도구를 함께 사용하려면 Responses를 권장합니다. Chat에서 '없음'은 배포가 지원하는 경우에만 사용하세요."
+
+msgid "Use the resource's /openai/v1 base URL and exact deployment name. Responses supports reasoning with Orca function tools; requests use store=false. Select DeepSeek reasoning continuation for DeepSeek deployments."
+msgstr "리소스의 /openai/v1 기본 URL과 정확한 배포 이름을 사용하세요. Responses는 Orca 함수 도구와 추론을 함께 지원하며, 요청에 store=false를 사용합니다. DeepSeek 배포에서는 DeepSeek 추론 이어가기를 선택하세요."
+
+msgid "For GPT reasoning with tools, prefer Responses. Chat without reasoning requires a deployment that supports None. Select DeepSeek reasoning continuation for DeepSeek deployments."
+msgstr "GPT 추론과 도구를 함께 사용하려면 Responses를 권장합니다. 추론 없는 Chat에는 '없음'을 지원하는 배포가 필요합니다. DeepSeek 배포에서는 DeepSeek 추론 이어가기를 선택하세요."
+
+msgid "Request Timeouts"
+msgstr "요청 시간 제한"
+
+msgid "Use custom timeouts"
+msgstr "시간 제한 직접 설정"
+
+msgid "Override Orca's built-in response waits for this provider. Turning this off preserves your custom values."
+msgstr "이 제공업체의 기본 응답 대기 시간을 변경합니다. 비활성화해도 설정한 값은 유지됩니다."
+
+msgid "Using Orca's default timeouts.\nHeaders: 30 s · Inactivity: 60 s"
+msgstr "Orca 기본 시간 제한 사용 중.\n헤더: 30초 · 무응답: 60초"
+
+msgid "Original timing: 30 seconds to connect, 30 seconds for response headers, 60 seconds without body data, and 45 seconds for an Agent compatibility check. Each full request is capped at 10 minutes."
+msgstr "기본 시간: 연결 30초, 응답 헤더 30초, 본문 데이터가 없는 시간 60초, 에이전트 호환성 검사 45초입니다. 전체 요청의 최대 시간은 10분입니다."
+
+msgid "Response start"
+msgstr "응답 시작"
+
+msgid "Stream inactivity"
+msgstr "스트림 무응답"
+
+msgid "Maximum wait for headers and initial response data, including model loading. Accepts 10–600 seconds."
+msgstr "모델 로딩을 포함한 헤더와 첫 응답 데이터의 최대 대기 시간입니다. 10~600초로 설정할 수 있습니다."
+
+msgid "Maximum pause after response data begins. Reasoning and keep-alive bytes count as activity. Accepts 10–600 seconds."
+msgstr "응답 데이터 수신이 시작된 후 허용하는 최대 무응답 시간입니다. 추론 및 연결 유지 데이터도 활동으로 계산됩니다. 10~600초로 설정할 수 있습니다."
+
+msgid "Allow extra time for model loading and slow generation."
+msgstr "모델 로딩과 느린 생성에 더 긴 대기 시간을 허용합니다."
+
+msgid "Control how long Orca waits for this provider."
+msgstr "이 제공업체의 대기 시간을 설정합니다."
+
+msgid "Saved per provider · 10–600 s\n10-minute limit · Stop available"
+msgstr "제공업체별 저장 · 10~600초\n최대 10분 · 중지 가능"
+
+msgid "10-minute request limit.\nStop remains available."
+msgstr "요청 시간은 최대 10분입니다.\n언제든 중지할 수 있습니다."
+
+msgid "Agent Compatibility"
+msgstr "에이전트 호환성"
+
+msgid "Test & Enable Agent tools"
+msgstr "도구 검사 및 활성화"
+
+msgid "Run the project-free compatibility check and enable Agent tools for this exact profile only if it passes."
+msgstr "프로젝트 데이터 없이 호환성을 검사하고, 통과한 경우에만 이 프로필의 에이전트 도구를 활성화합니다."
+
+msgid "Enable Agent tools"
+msgstr "에이전트 도구 활성화"
+
+msgid "Enable Agent tools for this exact endpoint and model"
+msgstr "이 엔드포인트와 모델의 도구 활성화"
+
+msgid "This project-free check enables Agent tools when it passes. Agent tools may send project context and perform normal Plan/Work operations; edit permissions are controlled separately in the dock."
+msgstr "프로젝트 데이터 없이 수행하는 이 검사를 통과하면 에이전트 도구가 활성화됩니다. 도구는 프로젝트 컨텍스트를 전송하고 일반적인 계획/작업 모드의 작업을 수행할 수 있습니다. 편집 권한은 도크에서 별도로 관리합니다."
+
+msgid "Agent tools enabled for this exact profile."
+msgstr "이 프로필의 에이전트 도구가 활성화되었습니다."
+
+msgid "Compatibility passed. Agent tools are off."
+msgstr "호환성 검사를 통과했습니다. 도구는 비활성화 상태입니다."
+
+msgid "Run the compatibility probe."
+msgstr "호환성 검사를 실행하세요."
+
+msgid "Run Test & Enable Agent tools for this profile."
+msgstr "이 프로필의 도구 검사 및 활성화를 실행하세요."
+
+msgid "Profile changed. Run Test & Enable Agent tools again."
+msgstr "프로필이 변경되었습니다. 도구 검사 및 활성화를 다시 실행하세요."
+
+msgid "Profile changed during the check. Run Test & Enable Agent tools again."
+msgstr "검사 중 프로필이 변경되었습니다. 도구 검사 및 활성화를 다시 실행하세요."
+
+msgid "Compatibility passed, but Agent tools could not be enabled. Run the check again."
+msgstr "호환성 검사를 통과했지만 도구를 활성화하지 못했습니다. 다시 검사하세요."
+
+msgid "Compatibility check failed: %s"
+msgstr "호환성 검사 실패: %s"
+
+msgid "Testing Agent compatibility, step %d of 2..."
+msgstr "에이전트 호환성 검사 중, %d / 2단계…"
+
+msgid "Script edits"
+msgstr "스크립트 편집"
+
+msgid "Review edits"
+msgstr "변경 검토"
+
+msgid "Review edits (default)"
+msgstr "변경 검토(기본값)"
+
+msgid "Auto apply"
+msgstr "자동 적용"
+
+msgid "Auto apply for this project"
+msgstr "이 프로젝트에 자동 적용"
+
+msgid "Default script edits for this project"
+msgstr "이 프로젝트의 기본 스크립트 편집"
+
+msgid "Default script-edit behavior for this project on this computer. Auto apply requires explicit confirmation."
+msgstr "이 컴퓨터에서 이 프로젝트에 사용할 기본 스크립트 편집 방식입니다. 자동 적용에는 명시적인 확인이 필요합니다."
+
+msgid "Remember Auto apply for new Work conversations and editor restarts in this project. Plan stays read-only. Scene/configuration changes still require review. Clicking the green edit icon beside ORCA turns it off and clears the remembered choice."
+msgstr "이 프로젝트의 새로운 작업 모드 대화와 에디터 재시작 후에도 자동 적용을 사용합니다. 계획 모드는 읽기 전용입니다. 씬/설정 변경은 여전히 검토가 필요합니다. ORCA 옆의 녹색 편집 아이콘을 클릭하면 자동 적용이 꺼지고 저장한 선택도 해제됩니다."
+
+msgid "Allow automatic script edits"
+msgstr "스크립트 자동 편집 허용"
+
+msgid "Orca can create and edit eligible project .gd scripts automatically in Work mode. Every edit is validated, shown in the feed, and checkpointed before writing.\n\nScene/configuration changes and script-execution trust still require approval. Unsaved files and conflicts remain protected.\n\nWithout remembering, permission is for this session only. Remembering enables Auto apply for new Work conversations and editor restarts in this project. Plan stays read-only.\n\nClick the green edit icon beside ORCA in the header to revoke permission and clear any remembered default."
+msgstr "Orca가 작업 모드에서 대상 프로젝트 .gd 스크립트를 자동으로 만들고 편집할 수 있습니다. 모든 변경은 검증되어 대화에 표시되며, 쓰기 전에 체크포인트가 저장됩니다.\n\n씬/설정 변경과 스크립트 실행 신뢰 확인에는 여전히 승인이 필요합니다. 저장하지 않은 파일과 충돌도 보호됩니다.\n\n선택을 저장하지 않으면 권한은 이 세션에만 적용됩니다. 저장하면 이 프로젝트의 새로운 작업 모드 대화와 에디터 재시작 후에도 자동 적용을 사용합니다. 계획 모드는 읽기 전용입니다.\n\n헤더의 ORCA 옆 녹색 편집 아이콘을 클릭하면 권한과 저장된 기본값을 해제할 수 있습니다."
+
+msgid "Remember for this project"
+msgstr "이 프로젝트에 선택 저장"
+
+msgid "Use Auto apply by default for this project"
+msgstr "이 프로젝트에서 자동 적용을 기본값으로 사용"
+
+msgid "Use Auto apply by default for this project. This is saved locally, outside project files and conversation history."
+msgstr "이 프로젝트에서 자동 적용을 기본값으로 사용합니다. 프로젝트 파일과 대화 기록 외부에 로컬로 저장됩니다."
+
+msgid "Allow edits"
+msgstr "편집 허용"
+
+msgid "Script edit permission"
+msgstr "스크립트 편집 권한"
+
+msgid "Script edit permission: %s"
+msgstr "스크립트 편집 권한: %s"
+
+msgid "Remembered for this project: new Work conversations and editor restarts use Auto apply."
+msgstr "이 프로젝트에 선택 저장됨: 새로운 작업 모드 대화와 에디터 재시작 후에도 자동 적용을 사용합니다."
+
+msgid "Auto apply is enabled for this session only."
+msgstr "자동 적용은 이 세션에서만 활성화됩니다."
+
+msgid " Click to revoke before the next write and clear the remembered default. Stop keeps completed edits; Revert is a separate action."
+msgstr " 클릭하면 다음 쓰기 전에 권한과 저장된 기본값이 해제됩니다. 중지해도 완료된 변경은 유지되며, 되돌리기는 별도 작업입니다."
+
+msgid "Review edits is active. Click in idle Work or while reviewing a project script to allow session Auto apply, optionally remembered for this project. Scene/configuration proposals still require approval."
+msgstr "변경 검토가 활성화되어 있습니다. 작업 모드 대기 중 또는 프로젝트 스크립트 검토 중에 클릭하면 세션의 자동 적용을 허용할 수 있으며, 이 프로젝트에 선택을 저장할 수도 있습니다. 씬/설정 제안에는 여전히 승인이 필요합니다."
+
+msgid " The project default remains saved; Auto apply is paused here or unavailable in this mode/session."
+msgstr " 프로젝트 기본값은 저장되어 있습니다. 자동 적용이 일시 중지되었거나 이 모드/세션에서는 사용할 수 없습니다."
+
+msgid "The project preference could not be saved. No automatic edit permission was granted."
+msgstr "프로젝트 설정을 저장하지 못했습니다. 자동 편집 권한은 부여되지 않았습니다."
+
+msgid "Auto apply is off for this session, but its project default could not be saved."
+msgstr "이 세션의 자동 적용은 꺼졌지만, 프로젝트 기본값을 저장하지 못했습니다."
+
+msgid "ORCA ACCOUNT"
+msgstr "ORCA 계정"
+
+msgid "Sign in to access models provided by Orca."
+msgstr "Orca에서 제공하는 모델을 사용하려면 로그인하세요."
+
+msgid "Sign in / Sign up"
+msgstr "로그인 / 가입"
+
+msgid "Open browser again"
+msgstr "브라우저 다시 열기"
+
+msgid "Cancel connection"
+msgstr "연결 취소"
+
+msgid "Choose model"
+msgstr "모델 선택"
+
+msgid "Refresh account"
+msgstr "계정 새로고침"
+
+msgid "Open Orca Console"
+msgstr "Orca Console 열기"
+
+msgid "Sign out"
+msgstr "로그아웃"
+
+msgid "Your connection is remembered in your OS credential vault. Account passwords and model-provider keys stay outside the plugin."
+msgstr "연결 정보는 OS 자격 증명 저장소에 보관됩니다. 계정 비밀번호와 모델 제공업체 키는 플러그인에 저장되지 않습니다."
+
+msgid "Account service is unavailable."
+msgstr "계정 서비스를 사용할 수 없습니다."
+
+msgid "Pairing code: %s"
+msgstr "연결 코드: %s"
+
+msgid "Plan: %s\nAvailable usage: %s\nReserved: %s"
+msgstr "요금제: %s\n사용 가능 잔량: %s\n예약됨: %s"
+
+msgid "unavailable"
+msgstr "사용 불가"
+
+msgid "Signed out."
+msgstr "로그아웃되었습니다."
+
+msgid "Preparing connection…"
+msgstr "연결 준비 중…"
+
+msgid "Restoring your Orca connection…"
+msgstr "Orca 연결 복원 중…"
+
+msgid "Connected."
+msgstr "연결되었습니다."
+
+msgid "Version %s"
+msgstr "버전 %s"
+
+msgid "A safety-first AI development assistant for the Godot editor."
+msgstr "안전을 우선하는 Godot 에디터용 AI 개발 도우미."
+
+msgid "Explore project context, prepare Godot-aware changes, and run bounded checks without leaving the editor."
+msgstr "에디터 안에서 프로젝트 상황을 살펴보고, Godot에 맞는 변경을 준비하며, 범위를 제한한 검사를 실행할 수 있습니다."
+
+msgid "RESOURCES"
+msgstr "자료"
+
+msgid "Documentation"
+msgstr "문서"
+
+msgid "Guides and getting started"
+msgstr "가이드 및 시작하기"
+
+msgid "Orca website"
+msgstr "Orca 웹사이트"
+
+msgid "News and product updates"
+msgstr "소식 및 제품 업데이트"
+
+msgid "COMMUNITY & DEVELOPMENT"
+msgstr "커뮤니티 및 개발"
+
+msgid "Source code and releases"
+msgstr "소스 코드 및 릴리스"
+
+msgid "Report an issue"
+msgstr "문제 신고"
+
+msgid "Bugs and troubleshooting"
+msgstr "버그 및 문제 해결"
+
+msgid "Ideas & feature requests"
+msgstr "아이디어 및 기능 요청"
+
+msgid "Discuss improvements with the community"
+msgstr "커뮤니티와 개선 사항 논의"
+
+msgid "%s\n%s\n%s\nOpens in your browser"
+msgstr "%s\n%s\n%s\n브라우저에서 열립니다"
+
+msgid "REVIEW-FIRST"
+msgstr "검토 우선"
+
+msgid "Plan mode is read-only. Work defaults to Review edits. You can allow bounded automatic script edits for one session or explicitly remember Auto apply for this project; scene/configuration changes retain approval."
+msgstr "계획 모드는 읽기 전용입니다. 작업 모드는 변경 검토가 기본값입니다. 세션마다 제한된 스크립트 자동 편집을 허용하거나, 이 프로젝트에 자동 적용 선택을 명시적으로 저장할 수 있습니다. 씬/설정 변경에는 여전히 승인이 필요합니다."
+
+msgid "COMPATIBILITY"
+msgstr "호환성"
+
+msgid "SUPPORT"
+msgstr "지원"
+
+msgid "Copies a strict-allowlist report with Orca/Godot versions and coarse provider/request state. It excludes credentials, endpoint addresses, project data, conversations, model output, logs, and file changes."
+msgstr "Orca/Godot 버전과 제공업체/요청의 개략적인 상태를 포함한, 허용된 항목만의 보고서를 복사합니다. 자격 증명, 엔드포인트 주소, 프로젝트 데이터, 대화, 모델 출력, 로그, 파일 변경은 제외합니다."
+
+msgid "Copy Privacy-Safe Diagnostic Report"
+msgstr "개인정보 제외 진단 복사"
+
+msgid "Copied diagnostic report."
+msgstr "진단 보고서를 복사했습니다."
+
+msgid "LICENSE"
+msgstr "라이선스"
+
+msgid "MIT License\nCopyright (c) 2026 Minghang Chamling"
+msgstr "MIT 라이선스\nCopyright (c) 2026 Minghang Chamling"
+
+msgid "Select Refresh to load models from this endpoint."
+msgstr "새로고침을 눌러 이 엔드포인트의 모델을 불러오세요."
+
+msgid "Loading models..."
+msgstr "모델 불러오는 중…"
+
+msgid "Waiting to load models..."
+msgstr "모델 로딩 대기 중…"
+
+msgid "Enter an API key to load models."
+msgstr "모델을 불러오려면 API 키를 입력하세요."
+
+msgid "Enter the exact deployment name and run Test & Enable Agent tools."
+msgstr "정확한 배포 이름을 입력하고 도구 검사 및 활성화를 실행하세요."
+
+msgid "Enter a Model ID and run Test & Enable Agent tools."
+msgstr "모델 ID를 입력하고 도구 검사 및 활성화를 실행하세요."
+
+msgid "Connect in Account to load Orca models."
+msgstr "Orca 모델을 불러오려면 계정에서 연결하세요."
+
+msgid "Endpoint changed. Select Refresh to contact it."
+msgstr "엔드포인트가 변경되었습니다. 새로고침을 눌러 연결하세요."
+
+msgid "Using a manual Model ID. Select Refresh to restore discovered models."
+msgstr "직접 입력한 모델 ID를 사용 중입니다. 새로고침을 누르면 검색된 모델로 돌아갑니다."
+
+msgid "Using an exact deployment name. Run Test & Enable Agent tools."
+msgstr "정확한 배포 이름을 사용 중입니다. 도구 검사 및 활성화를 실행하세요."
+
+msgid "Using a manual Model ID. Run Test & Enable Agent tools."
+msgstr "직접 입력한 모델 ID를 사용 중입니다. 도구 검사 및 활성화를 실행하세요."
+
+msgid "Loaded %d models%s.%s"
+msgstr "%d개 모델을 불러왔습니다%s.%s"
+
+msgid " from cache"
+msgstr "(캐시에서)"
+
+msgid " Known embedding models are hidden; enter a Model ID manually to override discovery."
+msgstr " 알려진 임베딩 모델은 숨겨집니다. 모델 ID를 직접 입력하면 검색 결과보다 우선합니다."
+
+msgid "%s — subscription required"
+msgstr "%s — 구독 필요"
+
+msgid "No matching models."
+msgstr "일치하는 모델이 없습니다."
+
+msgid "Context: %s"
+msgstr "컨텍스트: %s"
+
+msgid "Input: $%.2f/M"
+msgstr "입력: $%.2f/M"
+
+msgid "Output: $%.2f/M"
+msgstr "출력: $%.2f/M"
+
+msgid "Could not save this provider profile. Check the endpoint and API settings."
+msgstr "제공업체 프로필을 저장하지 못했습니다. 엔드포인트와 API 설정을 확인하세요."
+
+msgid "Invalid endpoint."
+msgstr "잘못된 엔드포인트입니다."
+
+msgid "Invalid endpoint: %s"
+msgstr "잘못된 엔드포인트: %s"
+
+msgid "Loopback endpoint. Requests stay addressed to this machine."
+msgstr "루프백 엔드포인트입니다. 요청은 이 컴퓨터로 전송됩니다."
+
+msgid "Lan"
+msgstr "LAN"
+
+msgid "Remote"
+msgstr "원격"
+
+msgid "%s endpoint%s %s"
+msgstr "%s 엔드포인트%s %s"
+
+msgid " HTTP is unencrypted."
+msgstr " HTTP는 암호화되지 않습니다."
+
+msgid "Trusted for this exact origin."
+msgstr "이 정확한 접속 주소는 신뢰되었습니다."
+
+msgid "Confirmation is required before sending data."
+msgstr "데이터를 보내기 전에 확인이 필요합니다."
+
+msgid "Trust AI Endpoint"
+msgstr "AI 엔드포인트 신뢰"
+
+msgid "Allow Orca to send this profile's credentials, prompts, and project context to %s? This confirmation is stored for this exact scheme, host, and port.%s"
+msgstr "Orca가 이 프로필의 자격 증명, 프롬프트, 프로젝트 컨텍스트를 %s에 보내도록 허용할까요? 이 확인은 해당 스킴, 호스트, 포트의 정확한 조합에 대해 저장됩니다.%s"
+
+msgid " This connection is HTTP and is not encrypted."
+msgstr " 이 연결은 HTTP이며 암호화되지 않습니다."
+
+msgid "Endpoint changed before confirmation. Review it again."
+msgstr "확인 전에 엔드포인트가 변경되었습니다. 다시 검토하세요."
+
+msgid "Work with Orca"
+msgstr "Orca와 개발하기"
+
+msgid "Plan, create, and debug your Godot project without leaving the editor."
+msgstr "에디터 안에서 Godot 프로젝트를 계획하고, 만들고, 디버깅하세요."
+
+msgid "Plan is read-only. Work can run the game and propose reviewed changes."
+msgstr "계획 모드는 읽기 전용입니다. 작업 모드는 게임을 실행하고 검토할 변경을 제안할 수 있습니다."
+
+msgid "New session"
+msgstr "새 세션"
+
+msgid "Conversation history"
+msgstr "대화 기록"
+
+msgid "Orca settings"
+msgstr "Orca 설정"
+
+msgid "Describe what you want to build or fix..."
+msgstr "만들거나 수정할 내용을 입력하세요…"
+
+msgid "Choose an agent mode"
+msgstr "에이전트 모드 선택"
+
+msgid "Choose Plan for analysis or Work for reviewed changes."
+msgstr "분석에는 계획 모드, 검토할 변경에는 작업 모드를 선택하세요."
+
+msgid "Work"
+msgstr "작업"
+
+msgid "Plan"
+msgstr "계획"
+
+msgid "Inspect, run, and propose reviewed edits"
+msgstr "조사, 실행 및 변경 제안"
+
+msgid "Analyze without changing files"
+msgstr "파일 변경 없이 분석"
+
+msgid "Work mode: Explore, run the game, and propose reviewed project changes"
+msgstr "작업 모드: 조사, 게임 실행 및 검토할 프로젝트 변경 제안"
+
+msgid "Plan mode: Analyze and design without changing files"
+msgstr "계획 모드: 파일 변경 없이 분석 및 설계"
+
+msgid "\nTab to switch modes in the prompt box"
+msgstr "\n입력란에서 Tab을 눌러 모드 전환"
+
+msgid "No model"
+msgstr "모델 미선택"
+
+msgid "Current model: %s\nClick to configure"
+msgstr "현재 모델: %s\n클릭하여 설정"
+
+msgid "Send message"
+msgstr "메시지 보내기"
+
+msgid "Stop response (draft text is kept)"
+msgstr "응답 중지(초안 유지)"
+
+msgid "Thinking"
+msgstr "생각 중"
+
+msgid "Preparing response"
+msgstr "응답 준비 중"
+
+msgid "Observing game"
+msgstr "게임 관찰 중"
+
+msgid "Assessing results"
+msgstr "결과 평가 중"
+
+msgid "Finalizing safely"
+msgstr "안전하게 마무리 중"
+
+msgid "User"
+msgstr "사용자"
+
+msgid "Orca (incomplete)"
+msgstr "Orca(미완료)"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Copy code"
+msgstr "코드 복사"
+
+msgid "Code"
+msgstr "코드"
+
+msgid "Start New Session"
+msgstr "새 세션 시작"
+
+msgid "Save this conversation to History and start a new session?\n\nApplied file changes will remain."
+msgstr "이 대화를 기록에 저장하고 새 세션을 시작할까요?\n\n적용된 파일 변경은 유지됩니다."
+
+msgid "HISTORY"
+msgstr "기록"
+
+msgid "History"
+msgstr "기록"
+
+msgid "New Chat"
+msgstr "새 대화"
+
+msgid "Save the current session and start a new conversation"
+msgstr "현재 세션을 저장하고 새 대화 시작"
+
+msgid "Conversations are stored locally for this project."
+msgstr "대화는 이 프로젝트에 대해 로컬로 저장됩니다."
+
+msgid "Up to 50 recent sessions"
+msgstr "최근 세션 최대 50개"
+
+msgid "Delete All"
+msgstr "모두 삭제"
+
+msgid "No saved conversations yet."
+msgstr "아직 저장된 대화가 없습니다."
+
+msgid " · %d changed"
+msgstr " · %d개 파일 변경"
+
+msgid " · View only"
+msgstr " · 보기 전용"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Current"
+msgstr "현재"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Delete Conversation"
+msgstr "대화 삭제"
+
+msgid "Delete \"%s\"? This cannot be undone."
+msgstr "'%s'을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+
+msgid "Delete All Conversations"
+msgstr "모든 대화 삭제"
+
+msgid "Delete all saved Orca conversations for this project? This cannot be undone."
+msgstr "이 프로젝트의 저장된 Orca 대화를 모두 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+
+msgid "Tasks %d/%d"
+msgstr "할 일 %d/%d"
+
+msgid "Pending"
+msgstr "대기"
+
+msgid "In progress"
+msgstr "진행 중"
+
+msgid "Completed"
+msgstr "완료"
+
+msgid "Blocked"
+msgstr "차단됨"
+
+msgid "Cancelled"
+msgstr "취소됨"
+
+msgid "Project activity"
+msgstr "프로젝트 활동"
+
+msgid "Read file"
+msgstr "파일 읽기"
+
+msgid "Read files"
+msgstr "파일 읽기"
+
+msgid "List directory"
+msgstr "폴더 목록 보기"
+
+msgid "List directories"
+msgstr "폴더 목록 보기"
+
+msgid "Search project"
+msgstr "프로젝트 검색"
+
+msgid "Inspect scene"
+msgstr "씬 조사"
+
+msgid "Inspect animation"
+msgstr "애니메이션 조사"
+
+msgid "%d result(s)%s"
+msgstr "결과 %d개%s"
+
+msgid " · Incomplete"
+msgstr " · 일부만 표시"
+
+msgid "Inspect scenes"
+msgstr "씬 조사"
+
+msgid "Inspect live scene"
+msgstr "편집 중인 씬 조사"
+
+msgid "Inspect project settings"
+msgstr "프로젝트 설정 조사"
+
+msgid "Read project skill"
+msgstr "프로젝트 스킬 읽기"
+
+msgid "Read project skills"
+msgstr "프로젝트 스킬 읽기"
+
+msgid "Inspect Godot API"
+msgstr "Godot API 조사"
+
+msgid "Read GDScript function"
+msgstr "GDScript 함수 읽기"
+
+msgid "Read GDScript functions"
+msgstr "GDScript 함수 읽기"
+
+msgid "Discover dependencies"
+msgstr "의존성 조사"
+
+msgid "Find project symbols"
+msgstr "프로젝트 심볼 검색"
+
+msgid "Find reference candidates"
+msgstr "참조 후보 검색"
+
+msgid "Inspect editor context"
+msgstr "에디터 상황 조사"
+
+msgid "Read game status and diagnostics"
+msgstr "게임 상태 및 진단 읽기"
+
+msgid "Observe game run"
+msgstr "게임 실행 관찰"
+
+msgid "Verify game criterion"
+msgstr "게임 검증 조건 확인"
+
+msgid "Run current scene"
+msgstr "현재 씬 실행"
+
+msgid "Run main scene"
+msgstr "메인 씬 실행"
+
+msgid "Stop Orca game"
+msgstr "Orca가 실행한 게임 중지"
+
+msgid "Update task checklist"
+msgstr "할 일 목록 업데이트"
+
+msgid "Work mode decision"
+msgstr "작업 모드 전환 결정"
+
+msgid "Prepare file patch"
+msgstr "파일 패치 준비"
+
+msgid "Prepare Input Map changes"
+msgstr "입력 맵 변경 준비"
+
+msgid "Prepare main scene change"
+msgstr "메인 씬 변경 준비"
+
+msgid "Prepare Project Settings changes"
+msgstr "프로젝트 설정 변경 준비"
+
+msgid "Prepare scene changes"
+msgstr "씬 변경 준비"
+
+msgid "Selected nodes"
+msgstr "선택한 노드"
+
+msgid "Scene hierarchy"
+msgstr "씬 계층"
+
+msgid "Open Docs"
+msgstr "문서 열기"
+
+msgid "RUNNING"
+msgstr "실행 중"
+
+msgid "Running"
+msgstr "실행 중"
+
+msgid "Failed"
+msgstr "실패"
+
+msgid "Applying"
+msgstr "적용 중"
+
+msgid "Applied"
+msgstr "적용됨"
+
+msgid "Rejected"
+msgstr "거부됨"
+
+msgid "Reverted"
+msgstr "되돌림"
+
+msgid "Interrupted"
+msgstr "중단됨"
+
+msgid "Stopped"
+msgstr "중지됨"
+
+msgid "Review"
+msgstr "검토"
+
+msgid "Conflict"
+msgstr "충돌"
+
+msgid "Recovery"
+msgstr "복구 확인"
+
+msgid "Save pending"
+msgstr "저장 필요"
+
+msgid "Unsaved"
+msgstr "저장 안 됨"
+
+msgid "Save observed; not verified."
+msgstr "저장이 감지되었지만 검증되지 않았습니다."
+
+msgid "Saved"
+msgstr "저장됨"
+
+msgid "Save observed"
+msgstr "저장 감지"
+
+msgid "Undone"
+msgstr "실행 취소됨"
+
+msgid "Changed"
+msgstr "변경됨"
+
+msgid "Script trust review."
+msgstr "스크립트 실행 신뢰를 검토하세요."
+
+msgid "Check recovery before further changes."
+msgstr "추가 변경 전에 복구 상태를 확인하세요."
+
+msgid "Revert failed."
+msgstr "되돌리기에 실패했습니다."
+
+msgid "Recovery conflict; check recovery."
+msgstr "복구 충돌이 있습니다. 복구 상태를 확인하세요."
+
+msgid "Check recovery after applying."
+msgstr "적용 후 복구 상태를 확인하세요."
+
+msgid "Check recovery after reverting."
+msgstr "되돌린 후 복구 상태를 확인하세요."
+
+msgid "Applied in editor; save the scene before running."
+msgstr "에디터에서 적용되었습니다. 실행 전에 씬을 저장하세요."
+
+msgid "Not verified."
+msgstr "검증되지 않았습니다."
+
+msgid "Undone in editor."
+msgstr "에디터에서 실행 취소되었습니다."
+
+msgid "Reverted in editor; save the scene before running."
+msgstr "에디터에서 되돌렸습니다. 실행 전에 씬을 저장하세요."
+
+msgid "Editor state changed."
+msgstr "에디터 상태가 변경되었습니다."
+
+msgid "Modified · %s"
+msgstr "수정됨 · %s"
+
+msgid "Duration: %s"
+msgstr "소요 시간: %s"
+
+msgid "Total tool time: %s"
+msgstr "총 도구 시간: %s"
+
+msgid "DONE"
+msgstr "완료"
+
+msgid "COMPLETED"
+msgstr "완료"
+
+msgid "FAILED"
+msgstr "실패"
+
+msgid "INTERRUPTED"
+msgstr "중단됨"
+
+msgid "CANCELLED"
+msgstr "취소됨"
+
+msgid "REJECTED"
+msgstr "거부됨"
+
+msgid "APPLYING"
+msgstr "적용 중"
+
+msgid "APPLIED"
+msgstr "적용됨"
+
+msgid "APPLIED RECOVERY"
+msgstr "적용됨 · 복구 확인 필요"
+
+msgid "REVERTED"
+msgstr "되돌림"
+
+msgid "REVERT FAILED"
+msgstr "되돌리기 실패"
+
+msgid "RECOVERY CONFLICT"
+msgstr "복구 충돌"
+
+msgid "APPLY RECOVERY REQUIRED"
+msgstr "적용 후 복구 확인 필요"
+
+msgid "REVERT RECOVERY REQUIRED"
+msgstr "되돌린 후 복구 확인 필요"
+
+msgid "%d call · %s"
+msgstr "%d회 호출 · %s"
+
+msgid "%d calls · %s"
+msgstr "%d회 호출 · %s"
+
+msgid "Switch to Work mode?"
+msgstr "작업 모드로 전환할까요?"
+
+msgid "Orca needs Work mode to continue this task. Switching modes does not approve any file change."
+msgstr "이 작업을 계속하려면 작업 모드가 필요합니다. 모드 전환은 파일 변경의 승인이 아닙니다."
+
+msgid "Switch to Work"
+msgstr "작업으로 전환"
+
+msgid "Stay in Plan"
+msgstr "계획 유지"
+
+msgid "Reason: %s"
+msgstr "이유: %s"
+
+msgid "Work mode enabled"
+msgstr "작업 모드 활성화됨"
+
+msgid "Continuing this task in Work mode. Changes still require approval."
+msgstr "작업 모드에서 계속합니다. 변경에는 여전히 승인이 필요합니다."
+
+msgid "Remaining in Plan mode"
+msgstr "계획 모드 유지"
+
+msgid "Orca will finish this turn without making project changes."
+msgstr "프로젝트를 변경하지 않고 이 턴을 마칩니다."
+
+msgid "Mode switch cancelled"
+msgstr "모드 전환 취소됨"
+
+msgid "Mode switch unavailable"
+msgstr "모드 전환 불가"
+
+msgid "Orca remains in Plan mode."
+msgstr "Orca는 계획 모드를 유지합니다."
+
+msgid "Switching to Work mode..."
+msgstr "작업 모드로 전환 중…"
+
+msgid "Staying in Plan mode..."
+msgstr "계획 모드 유지 중…"
+
+msgid "Expand Diff"
+msgstr "차이 확대"
+
+msgid "Open File"
+msgstr "파일 열기"
+
+msgid "Apply"
+msgstr "적용"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Revert"
+msgstr "되돌리기"
+
+msgid "Check recovery"
+msgstr "복구 상태 확인"
+
+msgid "Modified  %s"
+msgstr "수정됨  %s"
+
+msgid "Validated: %s"
+msgstr "검증: %s"
+
+msgid "Passed"
+msgstr "통과"
+
+msgid "Revert rechecks current file state."
+msgstr "되돌리기 전에 현재 파일 상태를 다시 확인합니다."
+
+msgid "Revert is available in idle Work mode."
+msgstr "작업 모드의 대기 상태에서 되돌릴 수 있습니다."
+
+msgid "Review Changes · %s"
+msgstr "변경 검토 · %s"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Proposed"
+msgstr "제안"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Project Settings"
+msgstr "프로젝트 설정"
+
+msgid "Project File"
+msgstr "프로젝트 파일"
+
+msgid "Project Main Scene"
+msgstr "프로젝트 메인 씬"
+
+msgid "Scene"
+msgstr "씬"
+
+msgid "Not configured"
+msgstr "미설정"
+
+msgid "REVIEW"
+msgstr "검토"
+
+msgid "%d action"
+msgstr "%d개 액션"
+
+msgid "%d actions"
+msgstr "%d개 액션"
+
+msgid "%d setting"
+msgstr "%d개 설정"
+
+msgid "%d settings"
+msgstr "%d개 설정"
+
+msgid "Change"
+msgstr "변경"
+
+msgid "Scene Change"
+msgstr "씬 변경"
+
+msgid "TRUST REVIEW"
+msgstr "신뢰 검토"
+
+msgid "Trust and Prepare"
+msgstr "신뢰 및 준비"
+
+msgid "Authorize Script Attach"
+msgstr "스크립트 연결 승인"
+
+msgid "Authorize Script Detach"
+msgstr "스크립트 분리 승인"
+
+msgid "Create Scene"
+msgstr "씬 만들기"
+
+msgid "Set Scene Property"
+msgstr "씬 속성 설정"
+
+msgid "Rename Scene Node"
+msgstr "씬 노드 이름 변경"
+
+msgid "Reparent Scene Node"
+msgstr "씬 노드 부모 변경"
+
+msgid "Add Scene Node"
+msgstr "씬 노드 추가"
+
+msgid "Remove Scene Node"
+msgstr "씬 노드 제거"
+
+msgid "Attach Scene Script"
+msgstr "씬 스크립트 연결"
+
+msgid "Detach Scene Script"
+msgstr "씬 스크립트 분리"
+
+msgid "Instantiate Child Scene"
+msgstr "자식 씬 인스턴스화"
+
+msgid "Connect Scene Signal"
+msgstr "씬 시그널 연결"
+
+msgid "Disconnect Scene Signal"
+msgstr "씬 시그널 연결 해제"
+
+msgid "Attach"
+msgstr "연결"
+
+msgid "Detach"
+msgstr "분리"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Disconnect"
+msgstr "연결 해제"
+
+msgid "Get started with Orca"
+msgstr "Orca 시작하기"
+
+msgid "Connect a model to continue"
+msgstr "모델에 연결하여 계속하기"
+
+msgid "Choose a model to continue"
+msgstr "모델을 선택하여 계속하기"
+
+msgid "Restoring your connection"
+msgstr "연결 복원 중"
+
+msgid "Close connection setup"
+msgstr "연결 설정 닫기"
+
+msgid "Sign in / Sign up with Orca"
+msgstr "Orca 로그인 / 가입"
+
+msgid "Use models through your Orca account."
+msgstr "Orca 계정으로 모델을 사용하세요."
+
+msgid "Bring your own API key"
+msgstr "내 API 키 사용"
+
+msgid "Connect your preferred provider—or use local models."
+msgstr "원하는 제공업체에 연결하거나 로컬 모델을 사용하세요."
+
+msgid "Choose a model"
+msgstr "모델 선택"
+
+msgid "Open model selection in Provider Settings."
+msgstr "제공업체 설정에서 모델 선택을 엽니다."
+
+msgid "Set up later"
+msgstr "나중에 설정"
+
+msgid "Choose how you’d like to connect."
+msgstr "연결 방법을 선택하세요."
+
+msgid "Your draft is kept while you connect."
+msgstr "연결하는 동안 초안은 유지됩니다."
+
+msgid "Use Orca models"
+msgstr "Orca 모델 사용"
+
+msgid "Continue Orca sign-in"
+msgstr "Orca 로그인 계속하기"
+
+msgid "Choose a model included in your account."
+msgstr "계정에 포함된 모델을 선택하세요."
+
+msgid "Finish connecting your account in the browser."
+msgstr "브라우저에서 계정 연결을 완료하세요."
+
+msgid "Sign in to Orca or connect your own provider. Your draft is ready when you are."
+msgstr "Orca에 로그인하거나 사용 중인 제공업체에 연결하세요. 준비가 끝나면 기존 초안을 사용할 수 있습니다."
+
+msgid "Choose an available model included in your Orca account. Your draft has been kept."
+msgstr "Orca 계정에 포함된 사용 가능한 모델을 선택하세요. 초안은 유지되었습니다."
+
+msgid "Choose a model in Provider Settings. Your draft has been kept."
+msgstr "제공업체 설정에서 모델을 선택하세요. 초안은 유지되었습니다."
+
+msgid "Restoring your Orca connection… Your draft has been kept."
+msgstr "Orca 연결 복원 중… 초안은 유지되었습니다."
+
+msgid "Plugin updates"
+msgstr "플러그인 업데이트"
+
+msgid "Orca %s is available"
+msgstr "Orca %s 사용 가능"
+
+msgid "Update & Restart"
+msgstr "업데이트 및 재시작"
+
+msgid "Check for updates"
+msgstr "업데이트 확인"
+
+msgid "What’s new"
+msgstr "새로운 기능"
+
+msgid "Open official release notes in your browser"
+msgstr "브라우저에서 공식 릴리스 노트 열기"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Later"
+msgstr "나중에"
+
+msgid "Check automatically (daily)"
+msgstr "매일 자동 확인"
+
+msgid "Restore previous addon & restart"
+msgstr "이전 애드온 복원 및 재시작"
+
+msgid "Restore the verified rollback copy for this project"
+msgstr "이 프로젝트의 검증된 백업 복원"
+
+msgid "Update Orca"
+msgstr "Orca 업데이트"
+
+msgid "Restore Orca"
+msgstr "Orca 복원"
+
+msgid "Restore & Restart"
+msgstr "복원 및 재시작"
+
+msgid "Restore the verified previous Orca addon and restart Godot?"
+msgstr "검증된 이전 Orca 애드온을 복원하고 Godot를 재시작할까요?"
+
+msgid "Download and install Orca %s in this project, then restart Godot?\n\nThe previous addon will be retained for rollback."
+msgstr "이 프로젝트에 Orca %s을(를) 다운로드하여 설치하고 Godot를 재시작할까요?\n\n이전 애드온은 복원을 위해 유지됩니다."
+
+msgid "\n\nSave your editor work first and close other editors of this project. Active Orca work and unsaved scripts/scenes must be finished before installation."
+msgstr "\n\n먼저 편집 내용을 저장하고 이 프로젝트를 연 다른 에디터를 닫으세요. 설치 전에 진행 중인 Orca 작업을 마치고 스크립트/씬을 저장해야 합니다."
+
+msgid "You have the latest stable Orca release."
+msgstr "최신 안정 버전의 Orca를 사용 중입니다."
+
+msgid "Checking for updates…"
+msgstr "업데이트 확인 중…"
+
+msgid "Update check cancelled."
+msgstr "업데이트 확인이 취소되었습니다."
+
+msgid "Update cancelled."
+msgstr "업데이트가 취소되었습니다."
+
+msgid "Attach images"
+msgstr "이미지 첨부"
+
+msgid "Attach images — Orca"
+msgstr "이미지 첨부 — Orca"
+
+msgid "Image preview"
+msgstr "이미지 미리보기"
+
+msgid "Drop images here"
+msgstr "여기에 이미지 놓기"
+
+msgid "PNG, JPEG, or WebP · up to four images\nAttachments stay outside your project files."
+msgstr "PNG, JPEG, WebP · 최대 4개 이미지\n첨부 이미지는 프로젝트 파일에 저장되지 않습니다."
+
+msgid "Browse…"
+msgstr "찾아보기…"
+
+msgid "%d / 4 images attached"
+msgstr "%d / 4개 이미지 첨부됨"
+
+msgid "Remove image"
+msgstr "이미지 제거"
+
+msgid " · resized"
+msgstr " · 크기 조정됨"
+
+msgid "Remove script reference"
+msgstr "스크립트 참조 제거"
+
+msgid "Drop images to attach"
+msgstr "이미지를 놓아 첨부"
+
+msgid "Drop scripts to attach"
+msgstr "스크립트를 놓아 첨부"
+
+msgid "This saved conversation is view-only."
+msgstr "이 저장된 대화는 보기 전용입니다."
+
+msgid "This model does not support image input."
+msgstr "이 모델은 이미지 입력을 지원하지 않습니다."
+
+msgid "Image support is unconfirmed. Configure it in Provider settings."
+msgstr "이미지 지원이 확인되지 않았습니다. 제공업체 설정에서 지정하세요."
+
+msgid "Four images attached. Remove an image to add another."
+msgstr "이미지 4개가 첨부되었습니다. 추가하려면 이미지 하나를 제거하세요."
+
+msgid "%s supports image input. Opens a separate drop/Browse window. Paste screenshots or drag project images onto the input. Dropping desktop files on the main editor imports them; use the attachment window instead."
+msgstr "%s 모델은 이미지 입력을 지원합니다. 드롭/찾아보기용 별도 창을 엽니다. 스크린샷을 붙여넣거나 프로젝트 이미지를 입력란으로 끌어오세요. 데스크톱 파일을 메인 에디터에 놓으면 가져오기 처리되므로, 첨부 창을 사용하세요."
+
+msgid "Drop PNG, JPEG, or WebP still-image files only."
+msgstr "PNG, JPEG, WebP 정지 이미지 파일만 놓으세요."
+
+msgid "Only local image files can be attached."
+msgstr "로컬 이미지 파일만 첨부할 수 있습니다."
+
+msgid "Attach at most four images per message."
+msgstr "메시지마다 이미지를 최대 4개 첨부할 수 있습니다."
+
+msgid "Attach at most four project scripts."
+msgstr "프로젝트 스크립트를 최대 4개 첨부할 수 있습니다."
+
+msgid "Attach at most four scripts per message."
+msgstr "메시지마다 스크립트를 최대 4개 첨부할 수 있습니다."
+
+msgid "This conversation is not accepting attachments."
+msgstr "이 대화에서는 첨부를 받지 않습니다."
+
+msgid "This conversation is not accepting script references."
+msgstr "이 대화에서는 스크립트 참조를 받지 않습니다."
+
+msgid "Could not prepare image."
+msgstr "이미지를 준비하지 못했습니다."
+
+msgid "Could not read clipboard image."
+msgstr "클립보드 이미지를 읽지 못했습니다."
+
+msgid "Could not prepare script references."
+msgstr "스크립트 참조를 준비하지 못했습니다."
+
+msgid "Invalid script reference."
+msgstr "잘못된 스크립트 참조입니다."
+
+msgid "The referenced script could not be opened."
+msgstr "참조된 스크립트를 열지 못했습니다."
+
+msgid "Submission was not accepted. Your draft has been kept."
+msgstr "전송이 수락되지 않았습니다. 초안은 유지되었습니다."
+
+msgid "This saved session is view-only"
+msgstr "이 저장된 세션은 보기 전용입니다"
+
+msgid "This interrupted or truncated session is view-only. Start a new chat to continue."
+msgstr "이 중단되거나 일부가 누락된 세션은 보기 전용입니다. 계속하려면 새 대화를 시작하세요."
+
+msgid "Describe unfinished work from the recovery checkpoint..."
+msgstr "복구 체크포인트의 미완료 작업을 입력하세요…"
+
+msgid "Start a new chat to continue after this interrupted tool turn"
+msgstr "중단된 도구 턴 이후 계속하려면 새 대화를 시작하세요"
+
+msgid "Response stopped."
+msgstr "응답이 중지되었습니다."
+
+msgid "Recovery Ready"
+msgstr "복구 준비 완료"
+
+msgid "Recovery storage"
+msgstr "복구 저장소"
+
+msgid "System Error"
+msgstr "시스템 오류"
+
+msgid "Storage Warning"
+msgstr "저장소 경고"
+
+msgid "Could not clear the active conversation checkpoint."
+msgstr "현재 대화의 체크포인트를 삭제하지 못했습니다."
+
+msgid "Could not save the script-change checkpoint."
+msgstr "스크립트 변경 체크포인트를 저장하지 못했습니다."
+
+msgid "Some local session files could not be removed."
+msgstr "일부 로컬 세션 파일을 제거하지 못했습니다."
+
+msgid "Restored script-change checkpoint. Changes are never replayed. Revert rechecks current disk and editor state."
+msgstr "스크립트 변경 체크포인트를 복원했습니다. 변경은 다시 실행되지 않습니다. 되돌리기 전에 현재 디스크와 에디터 상태를 다시 확인합니다."
+
+msgid "Completed successfully."
+msgstr "성공적으로 완료되었습니다."
+
+msgid "Completed with cleanup required."
+msgstr "완료되었지만 정리 작업이 필요합니다."
+
+msgid "Recovery required. See the associated change record."
+msgstr "복구가 필요합니다. 관련 변경 기록을 확인하세요."
+
+msgid "Tool did not complete."
+msgstr "도구가 완료되지 않았습니다."
+
+msgid "Tool was cancelled."
+msgstr "도구가 취소되었습니다."
+
+msgid "Task checklist update failed."
+msgstr "할 일 목록 업데이트에 실패했습니다."
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Unknown error"
+msgstr "알 수 없는 오류"
+
+msgid "Session context usage"
+msgstr "세션 컨텍스트 사용량"
+
+msgid "Session cost"
+msgstr "세션 비용"
+
+msgid "Context %s"
+msgstr "컨텍스트 %s"
+
+msgid "Context --"
+msgstr "컨텍스트 --"
+
+msgid "Context 0"
+msgstr "컨텍스트 0"
+
+msgid "Cost $%.4f"
+msgstr "비용 $%.4f"
+
+msgid "Cost $0.0000"
+msgstr "비용 $0.0000"
+
+msgid "Cost --"
+msgstr "비용 --"
+
+msgid "Request ~%s"
+msgstr "요청 ~%s"
+
+msgid "Latest completed request (provider-reported): %s%s\nSession input: %s\nSession output: %s\nCached input: %s\nUsage reporting: %s"
+msgstr "최근 완료된 요청(제공업체 보고): %s%s\n세션 입력: %s\n세션 출력: %s\n캐시 입력: %s\n사용량 보고: %s"
+
+msgid "Session cost: %s\nModel: %s\nBillable tokens reported: %s\nCost source: %s."
+msgstr "세션 비용: %s\n모델: %s\n보고된 과금 대상 토큰: %s\n비용 정보 출처: %s."
+
+msgid "Input Map  %s"
+msgstr "입력 맵  %s"
+
+msgid "Open Scene"
+msgstr "씬 열기"
+
+msgid "Warning: %s"
+msgstr "경고: %s"
+
+msgid "Target  %s\nNode    %s\nScript  %s\n\nThis first approval permits Godot to compile, load, and instantiate the reviewed script after an immediate hash recheck while preparing and revalidating a candidate. It does not modify the scene. Godot cannot lock the file against external replacement during loading."
+msgstr "대상        %s\n노드        %s\n스크립트    %s\n\n이 첫 번째 승인은 후보를 준비하고 재검증할 때, 직전 해시 확인 후 Godot가 검토된 스크립트를 컴파일하고, 불러오고, 인스턴스화하도록 허용합니다. 씬은 변경하지 않습니다. Godot는 로딩 중 외부의 파일 교체를 막도록 파일을 잠글 수 없습니다."
+
+msgid "Target    %s\nNode      %s (%s)\nPrevious  %s\nProposed  %s\nBase      %s"
+msgstr "대상    %s\n노드    %s (%s)\n이전    %s\n제안    %s\n기준    %s"
+
+msgid "Target  %s\nParent  %s\nNode    %s \"%s\"\nResult  %s nodes"
+msgstr "대상    %s\n부모    %s\n노드    %s '%s'\n결과    노드 %s개"
+
+msgid "Target    %s\nNode      %s\nProperty  %s\nPrevious  %s\nProposed  %s"
+msgstr "대상    %s\n노드    %s\n속성    %s\n이전    %s\n제안    %s"
+
+msgid "Target    %s\nPrevious  %s\nProposed  %s"
+msgstr "대상    %s\n이전    %s\n제안    %s"
+
+msgid "Target  %s\nRemove  %s \"%s\"\nResult  %s nodes"
+msgstr "대상    %s\n제거    %s '%s'\n결과    노드 %s개"
+
+msgid "Target    %s\nNode      %s\nPrevious  %s\nProposed  %s"
+msgstr "대상    %s\n노드    %s\n이전    %s\n제안    %s"
+
+msgid "Target  %s\nParent  %s\nScene   %s\nNode    %s"
+msgstr "대상    %s\n부모    %s\n씬      %s\n노드    %s"
+
+msgid "Target  %s\nSignal  %s.%s\nMethod  %s.%s\nFlags   %s"
+msgstr "대상      %s\n시그널    %s.%s\n메서드    %s.%s\n플래그    %s"
+
+msgid "Target  %s\nRoot    %s \"%s\""
+msgstr "대상    %s\n루트    %s '%s'"
+
+msgid "ADD"
+msgstr "추가"
+
+msgid "REMOVE"
+msgstr "제거"
+
+msgid "UPDATE"
+msgstr "수정"
+
+msgid "  Previous: %s\n"
+msgstr "  이전: %s\n"
+
+msgid "  Proposed: %s\n"
+msgstr "  제안: %s\n"
+
+msgid "Current model: gpt-4o\nClick to configure"
+msgstr "현재 모델: gpt-4o\n클릭하여 설정"
+
+msgid "complete"
+msgstr "완전함"
+
+msgid "partial or unavailable"
+msgstr "일부만 제공 또는 사용 불가"
+
+msgid "estimated from public model pricing"
+msgstr "공개 모델 요금에서 추정"
+
+msgid "reported by the provider"
+msgstr "제공업체 보고"
+
+msgid "prepared"
+msgstr "준비됨"
+
+msgid "blocked"
+msgstr "차단됨"
+
+msgid "active"
+msgstr "진행 중"
+
+msgid "\n\nLocal request estimate: %d tokens (%s).\nSafe input budget: %d of %d tokens.\nReserved output: %d; future tool result: %d.\nIncludes request instructions, tool schemas/results, image reserves and private continuation when applicable. This estimate is separate from provider-reported usage and billing reservations."
+msgstr "\n\n로컬 요청 추정: %d토큰(%s).\n안전한 입력 예산: %d / %d토큰.\n출력 예약: %d; 후속 도구 결과: %d.\n요청 지침, 도구 스키마/결과, 이미지 예약량 및 해당하는 경우 비공개 이어가기 정보를 포함합니다. 이 추정은 제공업체 보고 사용량 및 과금 예약량과 별개입니다."
+
+msgid "Sign in to use Orca-hosted models."
+msgstr "Orca 호스팅 모델을 사용하려면 로그인하세요."
+
+msgid "Secure credential storage is unavailable. Enable your OS credential vault."
+msgstr "안전한 자격 증명 저장소를 사용할 수 없습니다. OS 자격 증명 저장소를 활성화하세요."
+
+msgid "Orca Cloud could not start sign-in. Check your connection and try again."
+msgstr "Orca Cloud 로그인을 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요."
+
+msgid "Sign in or sign up in your browser, then approve this editor."
+msgstr "브라우저에서 로그인하거나 가입한 후 이 에디터를 승인하세요."
+
+msgid "The account service returned invalid credentials. Start sign-in again."
+msgstr "계정 서비스가 잘못된 자격 증명을 반환했습니다. 로그인을 다시 시작하세요."
+
+msgid "The OS credential vault could not be opened. Unlock it and sign in again."
+msgstr "OS 자격 증명 저장소를 열지 못했습니다. 잠금을 해제하고 다시 로그인하세요."
+
+msgid "Your connection could not be saved securely. Unlock the OS vault and try again."
+msgstr "연결 정보를 안전하게 저장하지 못했습니다. OS 저장소의 잠금을 해제하고 다시 시도하세요."
+
+msgid "Sign-in was declined or interrupted. Start a new connection."
+msgstr "로그인이 거부되거나 중단되었습니다. 새 연결을 시작하세요."
+
+msgid "The pairing code expired. Sign in again to get a new code."
+msgstr "연결 코드가 만료되었습니다. 다시 로그인하여 새 코드를 받으세요."
+
+msgid "Sign-in cancelled."
+msgstr "로그인이 취소되었습니다."
+
+msgid "Refresh your account connection before the next request."
+msgstr "다음 요청 전에 계정 연결을 새로고침하세요."
+
+msgid "Account information could not be refreshed. Reconnect if your session was revoked."
+msgstr "계정 정보를 새로고침하지 못했습니다. 세션이 해제된 경우 다시 연결하세요."
+
+msgid "The account service returned invalid account information."
+msgstr "계정 서비스가 잘못된 계정 정보를 반환했습니다."
+
+msgid "Your account is connected. Hosted models are ready to use."
+msgstr "계정이 연결되었습니다. 호스팅 모델을 사용할 수 있습니다."
+
+msgid "Signing out…"
+msgstr "로그아웃 중…"
+
+msgid "Signed out locally. Check Orca Console to revoke the editor session if the backend or OS vault was unavailable."
+msgstr "로컬에서 로그아웃되었습니다. 백엔드 또는 OS 저장소를 사용할 수 없었다면 Orca Console에서 에디터 세션을 해제하세요."
+
+msgid "The backend is offline. Your saved connection is retained; use Refresh account when it is available."
+msgstr "백엔드가 오프라인입니다. 저장된 연결 정보는 유지됩니다. 사용 가능해지면 계정 새로고침을 실행하세요."
+
+msgid "Your saved connection could not be restored. Check the backend and OS vault, then sign in again if needed."
+msgstr "저장된 연결을 복원하지 못했습니다. 백엔드와 OS 저장소를 확인하고 필요하면 다시 로그인하세요."
+
+msgid "Updates come from official Orca GitHub Releases."
+msgstr "업데이트는 공식 Orca GitHub Releases에서 가져옵니다."
+
+msgid "Orca %s is available."
+msgstr "Orca %s을(를) 사용할 수 있습니다."
+
+msgid "Downloading Orca %s…"
+msgstr "Orca %s 다운로드 중…"
+
+msgid "Update installed. Your previous addon is retained for rollback."
+msgstr "업데이트가 설치되었습니다. 이전 애드온은 복원을 위해 유지됩니다."
+
+msgid "The previous addon was restored."
+msgstr "이전 애드온이 복원되었습니다."
+
+msgid "The previous update stopped."
+msgstr "이전 업데이트가 중지되었습니다."
+
+msgid "Checking GitHub Releases…"
+msgstr "GitHub Releases 확인 중…"
+
+msgid "Could not check for updates."
+msgstr "업데이트를 확인하지 못했습니다."
+
+msgid "Unsupported release metadata."
+msgstr "지원하지 않는 릴리스 메타데이터입니다."
+
+msgid "Checking installed addon files…"
+msgstr "설치된 애드온 파일 확인 중…"
+
+msgid "Verifying and staging the release…"
+msgstr "릴리스 검증 및 준비 중…"
+
+msgid "Verified. Preparing the editor restart…"
+msgstr "검증되었습니다. 에디터 재시작 준비 중…"
+
+msgid "Closing Godot; the verified updater will reopen this project."
+msgstr "Godot를 종료합니다. 검증된 업데이트 도구가 이 프로젝트를 다시 엽니다."
+
+msgid "GDScript is valid."
+msgstr "GDScript가 유효합니다."
+
+msgid "No GDScript validation required."
+msgstr "GDScript 검증이 필요하지 않습니다."
+
+msgid "Parsed and verified project.godot Input Map state."
+msgstr "project.godot 입력 맵 상태를 분석하고 검증했습니다."
+
+msgid "Loaded the saved target as a PackedScene and verified project.godot."
+msgstr "저장된 대상을 PackedScene으로 불러오고 project.godot를 검증했습니다."
+
+msgid "Validated allowlisted typed settings and parsed the candidate project.godot."
+msgstr "허용된 타입 지정 설정을 검증하고 후보 project.godot를 분석했습니다."
+
+msgid "Packed, saved, and reloaded the complete proposed scene as a PackedScene."
+msgstr "제안된 전체 씬을 PackedScene으로 패킹하고, 저장하고, 다시 불러왔습니다."
+
+msgid "Trusted script loaded; packed, saved, and reloaded the complete proposed scene."
+msgstr "신뢰된 스크립트를 불러왔으며, 제안된 전체 씬을 패킹하고, 저장하고, 다시 불러왔습니다."
+
+msgid "Hash-bound intent validated without loading the scene or compiling the script. Approval may execute script initialization while constructing and revalidating the candidate."
+msgstr "씬을 불러오거나 스크립트를 컴파일하지 않고 해시에 연결된 의도를 검증했습니다. 승인하면 후보를 구성하고 재검증하는 동안 스크립트 초기화가 실행될 수 있습니다."
+
+msgid "Viewport width"
+msgstr "뷰포트 너비"
+
+msgid "Viewport height"
+msgstr "뷰포트 높이"
+
+msgid "Window width override"
+msgstr "창 너비 재정의"
+
+msgid "Window height override"
+msgstr "창 높이 재정의"
+
+msgid "Stretch mode"
+msgstr "늘이기 모드"
+
+msgid "Stretch aspect"
+msgstr "늘이기 화면 비율"
+
+msgid "API Key (optional)"
+msgstr "API 키(선택 사항)"
+
+msgid "OpenAI API Key"
+msgstr "OpenAI API 키"
+
+msgid "Gemini API Key"
+msgstr "Gemini API 키"
+
+msgid "OpenRouter API Key"
+msgstr "OpenRouter API 키"
+
+msgid "DeepSeek API Key"
+msgstr "DeepSeek API 키"
+
+msgid "Azure API Key"
+msgstr "Azure API 키"
+
+msgid "xAI API Key"
+msgstr "xAI API 키"
+
+msgid "OpenAI-compatible"
+msgstr "OpenAI 호환"
+
+msgid "Local OpenAI-compatible"
+msgstr "로컬 OpenAI 호환"
+
+msgid "\n\nKeeps the scene open and preserves normal Godot Undo. Applies the reviewed native property in the editor only; save the scene before running it."
+msgstr "\n\n씬을 열어 둔 채 Godot의 일반 실행 취소를 유지합니다. 검토한 네이티브 속성은 에디터에서만 적용됩니다. 실행 전에 씬을 저장하세요."
+
+msgid "\nDerived   %s: %s → %s"
+msgstr "\n파생 값   %s: %s → %s"
+
+msgid "\nRequested %s\nThe proposed value uses Godot's native numeric precision."
+msgstr "\n요청 값   %s\n제안 값에는 Godot의 네이티브 숫자 정밀도가 사용됩니다."
+
+msgid "\nSource    %s (%s)"
+msgstr "\n출처      %s (%s)"
+
+msgid "MCP CONNECTIONS"
+msgstr "MCP 연결"
+
+msgid "Connect local MCP tools, including your open Blender."
+msgstr "열린 Blender를 포함한 로컬 MCP 도구에 연결하세요."
+
+msgid "New MCP connection…"
+msgstr "새 MCP 연결…"
+
+msgid "Reconnect local tools using setup saved on this computer. Each project has its own connection."
+msgstr "이 컴퓨터에 저장된 설정으로 로컬 도구에 다시 연결합니다. 각 프로젝트의 연결은 독립적입니다."
+
+msgid "For your open Blender, connect its MCP server here. The asset workspace below starts a dedicated background Blender."
+msgstr "이미 열린 Blender는 여기에서 MCP 서버에 연결하세요. 아래 에셋 작업 공간은 전용 Blender를 백그라운드로 시작합니다."
+
+msgid "This project"
+msgstr "현재 프로젝트"
+
+msgid "Saved on this computer"
+msgstr "이 컴퓨터에 저장됨"
+
+msgid "Connect saved setup…"
+msgstr "저장된 설정으로 연결…"
+
+msgid "Connect to open Blender…"
+msgstr "열린 Blender에 연결…"
+
+msgid "Edit connection setup"
+msgstr "연결 설정 편집"
+
+msgid "Forget saved setup"
+msgstr "저장된 설정 삭제"
+
+msgid "Reuse setup from another project…"
+msgstr "다른 프로젝트 설정 재사용…"
+
+msgid "Use in this project…"
+msgstr "이 프로젝트에서 사용…"
+
+msgid "Save setup for other projects"
+msgstr "다른 프로젝트용 설정 저장"
+
+msgid "Reusable setup stores the executable, arguments and inspection profile locally. It does not start a server or approve external reads. Project copies remain independent."
+msgstr "재사용 설정은 실행 파일, 인수와 검사 프로필을 로컬에 저장합니다. 서버를 시작하거나 외부 읽기를 승인하지 않습니다. 프로젝트별 복사본은 독립적으로 유지됩니다."
+
+msgid "MCP connections support reviewed text resources and Blender scene/status inspection. Use the dedicated asset workspace for game-asset creation."
+msgstr "MCP 연결은 승인된 텍스트 리소스 읽기와 Blender 씬·상태 검사를 지원합니다. 게임 에셋 제작에는 전용 작업 공간을 사용하세요."
+
+msgid "No connection saved in this project"
+msgstr "이 프로젝트에 저장된 연결이 없습니다"
+
+msgid "No reusable setup saved yet"
+msgstr "아직 저장된 재사용 설정이 없습니다"
+
+msgid "Save the project configuration first. Reusable setup supports up to sixteen connections; changed settings require reopening Extensions."
+msgstr "먼저 프로젝트 설정을 저장하세요. 재사용 연결은 최대 16개입니다. 설정이 변경되면 확장을 다시 여세요."
+
+msgid "Setup saved for other projects on this computer. Each project still needs Connect confirmation."
+msgstr "이 컴퓨터의 다른 프로젝트용 설정을 저장했습니다. 각 프로젝트에서 연결 확인이 필요합니다."
+
+msgid "Saved setup changed. Reopen Extensions and try again."
+msgstr "저장된 설정이 변경되었습니다. 확장을 다시 열고 시도하세요."
+
+msgid "No saved setup was found in other projects within the local discovery limit."
+msgstr "로컬 검색 범위 내에서 다른 프로젝트에 저장된 설정을 찾지 못했습니다."
+
+msgid "Could not reuse setup. It changed or this project already has four connections."
+msgstr "설정을 재사용할 수 없습니다. 설정이 변경되었거나 이 프로젝트에 이미 연결이 4개 있습니다."
+
+msgid "Project"
+msgstr "프로젝트"
+
+msgid "Start dedicated asset workspace"
+msgstr "전용 에셋 작업 공간 시작"
+
+msgid "The Blender asset connector is missing or unreadable. Reinstall the complete Orca plugin, including addons/orca/blender/."
+msgstr "Blender 에셋 커넥터가 없거나 읽을 수 없습니다. addons/orca/blender/를 포함한 전체 Orca 플러그인을 다시 설치하세요."
+
+msgid "CONNECTORS"
+msgstr "커넥터"
+
+msgid "Connectors"
+msgstr "커넥터"
+
+msgid "Configure once. Enable the apps you want Orca to use."
+msgstr "한 번 설정하고 Orca에서 사용할 앱을 활성화하세요."
+
+msgid "Add your Blender MCP server or another local connector to get started."
+msgstr "Blender MCP 서버나 다른 로컬 커넥터를 추가해 시작하세요."
+
+msgid "Add connector…"
+msgstr "커넥터 추가…"
+
+msgid "Asset tools…"
+msgstr "에셋 도구…"
+
+msgid "Back to connectors"
+msgstr "커넥터로 돌아가기"
+
+msgid "Connector options"
+msgstr "커넥터 옵션"
+
+msgid "Configure…"
+msgstr "설정…"
+
+msgid "Connection details"
+msgstr "연결 상세 정보"
+
+msgid "Remove connector"
+msgstr "커넥터 삭제"
+
+msgid "Configure connector"
+msgstr "커넥터 설정"
+
+msgid "Connector type"
+msgstr "커넥터 유형"
+
+msgid "Custom MCP"
+msgstr "사용자 지정 MCP"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "MCP server program"
+msgstr "MCP 서버 프로그램"
+
+msgid "Choose an installed MCP server"
+msgstr "설치된 MCP 서버 선택"
+
+msgid "Choose MCP server"
+msgstr "MCP 서버 선택"
+
+msgid "This is the MCP server program, not the Blender executable."
+msgstr "Blender 실행 파일이 아닌 MCP 서버 프로그램입니다."
+
+msgid "Advanced"
+msgstr "고급"
+
+msgid "Setup is saved on this computer. Enable starts this local program with your account's file and network access. External reads ask separately."
+msgstr "설정은 이 컴퓨터에 저장됩니다. 활성화하면 계정의 파일·네트워크 권한으로 로컬 프로그램이 시작됩니다. 외부 읽기는 별도로 승인해야 합니다."
+
+msgid "Choose a name and an absolute MCP server path. Advanced arguments must be a JSON array."
+msgstr "이름과 MCP 서버의 절대 경로를 지정하세요. 고급 인수는 JSON 배열이어야 합니다."
+
+msgid "Setup changed or could not be saved. Reopen Configure and check the connector limit."
+msgstr "설정이 변경되었거나 저장할 수 없습니다. 설정을 다시 열고 커넥터 수 제한을 확인하세요."
+
+msgid "Connector setup changed. Reopen its options."
+msgstr "커넥터 설정이 변경되었습니다. 옵션을 다시 여세요."
+
+msgid "Could not enable connector."
+msgstr "커넥터를 활성화할 수 없습니다."
+
+msgid "Disable the connector before removing it, or reopen Connectors if setup changed."
+msgstr "삭제 전에 커넥터를 비활성화하세요. 설정이 변경되었다면 커넥터를 다시 여세요."
+
+msgid "Enable"
+msgstr "활성화"
+
+msgid "Disable"
+msgstr "비활성화"
+
+msgid "Disabled"
+msgstr "비활성 상태"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Needs attention"
+msgstr "확인 필요"
+
+msgid "Connection failed"
+msgstr "연결 실패"
+
+msgid "Scene and data-block inspection"
+msgstr "씬 및 데이터 블록 검사"
+
+msgid "Scene and add-on inspection"
+msgstr "씬 및 애드온 검사"
+
+msgid "Data-block inspection"
+msgstr "데이터 블록 검사"
+
+msgid "Add-on inspection"
+msgstr "애드온 검사"
+
+msgid "Scene inspection"
+msgstr "씬 검사"
+
+msgid "No supported inspections found. Check the connector type in Configure."
+msgstr "지원되는 검사 기능이 없습니다. 설정에서 커넥터 유형을 확인하세요."
+
+msgid "Saved connector setup could not be loaded. Existing preferences were preserved."
+msgstr "저장된 커넥터 설정을 불러올 수 없습니다. 기존 설정은 보존되었습니다."
+
+msgid "Disable another connector first. Up to four connections can run in this editor."
+msgstr "먼저 다른 커넥터를 비활성화하세요. 이 편집기에서 최대 4개 연결을 실행할 수 있습니다."
+
+msgid "Blender"
+msgstr "Blender"
+
+msgid "Blender Lab"
+msgstr "Blender Lab"
+
+msgid "Optional connections for inspection and reference."
+msgstr "검사와 참고에 사용하는 선택적 연결입니다."
+
+msgid "No connectors configured."
+msgstr "설정된 커넥터가 없습니다."
+
+msgid "MCP connected — inspection"
+msgstr "MCP 연결됨 — 검사용"
+
+msgid "Inspect your open Blender session. Create assets with Blender Asset Studio above."
+msgstr "열려 있는 Blender 세션을 검사합니다. 에셋은 위의 Blender 에셋 스튜디오에서 만드세요."
+
+msgid "Create 3D game assets with Blender 5.2+. Orca includes the workspace connector."
+msgstr "Blender 5.2 이상으로 3D 게임 에셋을 만드세요. Orca에 작업 공간 커넥터가 포함되어 있습니다."
+
+msgid "No Blender Lab add-on or MCP server installation needed."
+msgstr "Blender Lab 애드온이나 MCP 서버를 설치할 필요가 없습니다."
+
+msgid "Download Blender"
+msgstr "Blender 다운로드"
+
+msgid "Manage workspace…"
+msgstr "작업 공간 관리…"
+
+msgid "Check for Blender"
+msgstr "Blender 찾기"
+
+msgid "Start workspace"
+msgstr "작업 공간 시작"
+
+msgid "Confirm"
+msgstr "확인"
+
+msgid "Back to chat"
+msgstr "채팅으로 돌아가기"
+
+msgid "Start asset workspace"
+msgstr "에셋 작업 공간 시작"
+
+msgid "Try disconnect again"
+msgstr "연결 해제 다시 시도"
+
+msgid "Blender workspace setup is unavailable."
+msgstr "Blender 작업 공간 설정을 사용할 수 없습니다."
+
+msgid "Choose a Blender installation."
+msgstr "Blender 설치를 선택하세요."
+
+msgid "Blender was not found. Choose an installation or download Blender, then check again."
+msgstr "Blender를 찾지 못했습니다. 설치 위치를 선택하거나 Blender를 다운로드한 뒤 다시 찾아보세요."
+
+msgid "Select the Blender installation to use."
+msgstr "사용할 Blender 설치를 선택하세요."
+
+msgid "Choose an installed Blender executable."
+msgstr "설치된 Blender 실행 파일을 선택하세요."
+
+msgid "Orca will start the selected Blender in the background with its shipped connector and a dedicated asset workspace. Your open Blender files are preserved."
+msgstr "Orca가 포함된 커넥터와 전용 에셋 작업 공간을 사용해 선택한 Blender를 백그라운드에서 시작합니다. 열려 있는 Blender 파일은 유지됩니다."
+
+msgid "Return to Work chat and describe your asset. Try: Create a low-poly gold coin and preview it."
+msgstr "작업 모드 채팅으로 돌아가 원하는 에셋을 설명하세요. 예: 로우 폴리 금화를 만들고 미리 보기를 보여줘."
+
+msgid "Workspace ready"
+msgstr "작업 공간 준비 완료"
+
+msgid "Blender workspace startup was cancelled. Start again when ready."
+msgstr "Blender 작업 공간 시작이 취소되었습니다. 준비가 되면 다시 시작하세요."
+
+msgid "Choose a model with enabled Agent tools in Provider Settings to create Blender assets."
+msgstr "Blender 에셋을 만들려면 제공자 설정에서 에이전트 도구가 활성화된 모델을 선택하세요."
+
+msgid "This Orca Cloud model does not offer Blender asset tools. Choose another model or refresh Models."
+msgstr "이 Orca Cloud 모델은 Blender 에셋 도구를 제공하지 않습니다. 다른 모델을 선택하거나 모델 목록을 새로 고치세요."
+
+msgid "Switch to Work mode in chat to create Blender assets."
+msgstr "Blender 에셋을 만들려면 채팅에서 작업 모드로 전환하세요."
+
+msgid "Inspect your open Blender session. For asset creation, use Blender Asset Studio on Extensions."
+msgstr "열려 있는 Blender 세션을 검사합니다. 에셋을 만들려면 확장 기능의 Blender 에셋 스튜디오를 사용하세요."
+
+msgid "1. Install and enable the official MCP add-on in Blender.\n2. Install the separate official MCP server.\n3. Open Blender and start the listener in Preferences → Add-ons → MCP.\n4. Choose the server program below, Save, then Enable."
+msgstr "1. Blender에서 공식 MCP 애드온을 설치하고 활성화하세요.\n2. 별도의 공식 MCP 서버를 설치하세요.\n3. Blender를 열고 환경설정 → 애드온 → MCP에서 리스너를 시작하세요.\n4. 아래에서 서버 프로그램을 선택하고 저장한 뒤 활성화하세요."
+
+msgid "Blender Lab installation guide"
+msgstr "Blender Lab 설치 안내"
+
+msgid "3D ASSET CREATION"
+msgstr "3D 에셋 제작"
+
+msgid "Blender Asset Studio · Revision %d\nPreview and export include the whole workspace. Which asset do you want to work on?"
+msgstr "Blender 에셋 스튜디오 · 리비전 %d\n미리보기와 내보내기에는 작업 공간 전체가 포함됩니다. 어떤 에셋으로 작업할까요?"
+
+msgid "Continue this workspace"
+msgstr "이 작업 공간에서 계속"
+
+msgid "Start a separate asset…"
+msgstr "별도 에셋 시작…"
+
+msgid "Chat without Asset Studio"
+msgstr "에셋 스튜디오 없이 채팅"
+
+msgid "Start Blender with an empty asset workspace? The previous workspace and its saved revisions stay on disk. Return to chat to send your draft."
+msgstr "빈 에셋 작업 공간으로 Blender를 시작할까요? 기존 작업 공간과 저장된 리비전은 디스크에 보존됩니다. 채팅으로 돌아가 초안을 전송하세요."
+
+msgid "Preview · Entire workspace · Revision %d"
+msgstr "미리보기 · 작업 공간 전체 · 리비전 %d"
+
+msgid "Export · Entire workspace · Revision %d"
+msgstr "내보내기 · 작업 공간 전체 · 리비전 %d"
+
+msgid "Preview · Selected objects · Revision %d"
+msgstr "미리보기 · 선택한 오브젝트 · 리비전 %d"
+
+msgid "Export · Selected objects · Revision %d"
+msgstr "내보내기 · 선택한 오브젝트 · 리비전 %d"
+
+msgid "Command rejected before sending to Blender."
+msgstr "Blender로 보내기 전에 명령을 거부했습니다."
+
+msgid "Command rejected locally; Auto apply remains enabled."
+msgstr "명령을 로컬에서 거부했습니다. 자동 적용은 계속 활성화되어 있습니다."
+
+msgid "Inspect and resume"
+msgstr "검사 후 재개"
+
+msgid "Inspect the live scene before resuming Auto apply."
+msgstr "자동 적용을 재개하기 전에 실시간 씬을 검사하세요."
+
+msgid "Resume Auto apply"
+msgstr "자동 적용 재개"
+
+msgid "Resume automatic operations through %s?\n\nDocument: %s\nScene: %s\nPaused: %s\n\nThis decision approves a fresh inspection of the current live scene, then resumes help, editing, preview and export for this session. Failed operations are not replayed. Edits retain validation and recovery copies. Godot import and placement still require review. Stop, conflicts or execution failures pause automation; New Session, Plan, reconnect and reload clear it."
+msgstr "%s을(를) 통한 자동 작업을 재개할까요?\n\n문서: %s\n씬: %s\n일시 중지 이유: %s\n\n이 결정은 현재 실시간 씬의 새 검사를 승인한 다음 이 세션의 도움말, 편집, 미리보기, 내보내기를 재개합니다. 실패한 작업은 다시 실행하지 않습니다. 편집 시 검증과 복구 사본은 유지됩니다. Godot 가져오기와 배치는 계속 검토가 필요합니다. 중지, 충돌, 실행 실패는 자동화를 일시 중지하고 새 세션, 계획 모드, 재연결, 다시 불러오기는 권한을 해제합니다."
+
+msgid "Resume live Auto apply"
+msgstr "실시간 자동 적용 재개"
+
+msgid "Resume live Auto apply…"
+msgstr "실시간 자동 적용 재개…"
+
+msgid "Resume workspace Auto apply"
+msgstr "작업 공간 자동 적용 재개"
+
+msgid "Resume workspace Auto apply…"
+msgstr "작업 공간 자동 적용 재개…"
+
+msgid "Live Blender Auto apply paused: %s"
+msgstr "Blender 실시간 자동 적용 일시 중지: %s"
+
+msgid "Workspace Auto apply paused: %s"
+msgstr "작업 공간 자동 적용 일시 중지: %s"
+
+msgid "Auto apply paused"
+msgstr "자동 적용 일시 중지"
+
+msgid "Auto apply · Blender paused"
+msgstr "자동 적용 · Blender 일시 중지"
+
+msgid "Script Auto apply is enabled."
+msgstr "스크립트 자동 적용이 활성화되어 있습니다."
+
+msgid "Project scripts still require review."
+msgstr "프로젝트 스크립트는 계속 검토가 필요합니다."
+
+msgid "Blender Asset Studio"
+msgstr "Blender 에셋 스튜디오"
+
+msgid "Create, preview, and export 3D game assets from chat."
+msgstr "채팅에서 3D 게임 에셋을 만들고, 미리 보고, 내보내세요."
+
+msgid "Setup unavailable"
+msgstr "설정을 사용할 수 없음"
+
+msgid "Connect Blender"
+msgstr "Blender 연결"
+
+msgid "Ready to start"
+msgstr "시작 준비 완료"
+
+msgid "Uses Blender 5.2+ installed on your computer."
+msgstr "컴퓨터에 설치된 Blender 5.2 이상을 사용합니다."
+
+msgid "Blender is running in the background."
+msgstr "Blender가 백그라운드에서 실행 중입니다."
+
+msgid "Starting asset workspace"
+msgstr "에셋 작업 공간 시작 중"
+
+msgid "Return to Work chat and describe your next asset."
+msgstr "작업 모드 채팅으로 돌아가 다음 에셋을 설명하세요."
+
+msgid "Runs Blender in the background. No add-on or separate connector setup needed."
+msgstr "Blender를 백그라운드에서 실행합니다. 애드온이나 별도 커넥터 설정이 필요하지 않습니다."
+
+msgid "Bring your creative tools into Orca."
+msgstr "창작 도구를 Orca에 연결하세요."
+
+msgid "Optional connections"
+msgstr "선택적 연결"
+
+msgid "Inspect an open Blender session or connect other tools. Not needed to create assets."
+msgstr "열려 있는 Blender 세션을 살펴보거나 다른 도구를 연결합니다. 에셋 제작에는 필요하지 않습니다."
+
+msgid "Add connection…"
+msgstr "연결 추가…"
+
+msgid "%d connected for inspection · Optional for asset creation"
+msgstr "검사용 연결 %d개 · 에셋 제작에는 선택 사항"
+
+msgid "Live Blender · Inspection only"
+msgstr "열려 있는 Blender · 검사 전용"
+
+msgid "MCP · Inspection only"
+msgstr "MCP · 검사 전용"
+
+msgid "Not connected"
+msgstr "연결되지 않음"
+
+msgid "Connected for inspection"
+msgstr "검사용으로 연결됨"
+
+msgid "Read objects and scene details from Blender you have open. This connection does not create or edit assets."
+msgstr "열려 있는 Blender에서 오브젝트와 씬 정보를 읽습니다. 이 연결로는 에셋을 만들거나 편집하지 않습니다."
+
+msgid "Connect to Blender you have open for inspection only. To create assets, start Blender Asset Studio on Extensions."
+msgstr "열려 있는 Blender에 검사 전용으로 연결합니다. 에셋을 만들려면 확장에서 Blender 에셋 스튜디오를 시작하세요."
+
+msgid "1. Install and enable the official MCP add-on in Blender.\n2. Install the separate official MCP server.\n3. Open Blender and start the listener in Preferences → Add-ons → MCP.\n4. Choose the server program below, Save, then Connect."
+msgstr "1. Blender에서 공식 MCP 애드온을 설치하고 활성화합니다.\n2. 별도의 공식 MCP 서버를 설치합니다.\n3. Blender를 열고 환경설정 → 애드온 → MCP에서 리스너를 시작합니다.\n4. 아래에서 서버 프로그램을 선택하고 저장한 다음 연결합니다."
+
+msgid "Setup is saved on this computer. Connect starts this local program with your account's file and network access. External reads ask separately."
+msgstr "설정은 이 컴퓨터에 저장됩니다. 연결하면 계정의 파일 및 네트워크 접근 권한으로 이 로컬 프로그램을 시작합니다. 외부 읽기는 별도로 승인을 요청합니다."
+
+msgid "Create and preview 3D assets from chat."
+msgstr "채팅에서 3D 에셋을 만들고 미리 보세요."
+
+msgid "No Blender add-on or MCP setup needed."
+msgstr "Blender 애드온이나 MCP 설정이 필요하지 않습니다."
+
+msgid "%d connected for inspection"
+msgstr "검사용 연결 %d개"
+
+msgid "Inspect objects and scene details in your open Blender session."
+msgstr "열려 있는 Blender 세션의 오브젝트와 씬 정보를 살펴봅니다."
+
+msgid "Only Blender 5.2+ is required."
+msgstr "Blender 5.2 이상만 필요합니다."
+
+msgid "Orca includes the workspace connector. No Blender add-on or separate MCP installation is needed."
+msgstr "Orca에 작업 공간 커넥터가 포함되어 있습니다. Blender 애드온이나 별도의 MCP 설치가 필요하지 않습니다."
+
+msgid "Enable live authoring…"
+msgstr "실시간 제작 활성화…"
+
+msgid "Disable live authoring"
+msgstr "실시간 제작 비활성화"
+
+msgid "Enable live Blender authoring?"
+msgstr "Blender 실시간 제작을 활성화할까요?"
+
+msgid "Enable authoring"
+msgstr "제작 활성화"
+
+msgid "Undo last Orca live edit"
+msgstr "Orca의 마지막 실시간 편집 실행 취소"
+
+msgid "Show live recovery copies"
+msgstr "실시간 편집 복구 사본 보기"
+
+msgid "Attach live asset texture…"
+msgstr "실시간 에셋 텍스처 첨부…"
+
+msgid "Attach live asset texture"
+msgstr "실시간 에셋 텍스처 첨부"
+
+msgid "Revert live asset import"
+msgstr "실시간 에셋 가져오기 되돌리기"
+
+msgid "Live Blender · Create & edit"
+msgstr "실시간 Blender · 생성 및 편집"
+
+msgid "Connected for creation and editing"
+msgstr "생성 및 편집용으로 연결됨"
+
+msgid "Preparing live authoring…"
+msgstr "실시간 제작 준비 중…"
+
+msgid "Live authoring needs attention"
+msgstr "실시간 제작 확인 필요"
+
+msgid "%d connected · %d with live authoring"
+msgstr "%d개 연결됨 · %d개 실시간 제작 활성화"
+
+msgid "Create, edit, preview and export assets in your open Blender scene."
+msgstr "열려 있는 Blender 씬에서 에셋을 생성, 편집, 미리보기 및 내보내기합니다."
+
+msgid "Work with an open Blender session or connect other tools. Asset Studio can create assets independently."
+msgstr "열려 있는 Blender 세션에서 작업하거나 다른 도구를 연결합니다. Asset Studio는 독립적으로 에셋을 생성할 수 있습니다."
+
+msgid "Connect to your open Blender session. Official Blender Lab also supports optional reviewed live authoring. Asset Studio creates assets with only Blender installed."
+msgstr "열려 있는 Blender 세션에 연결합니다. 공식 Blender Lab에서는 검토 후 실시간 제작을 선택적으로 활성화할 수 있습니다. Asset Studio는 Blender 설치만으로 에셋을 생성합니다."
+
+msgid "Enable reviewed asset creation and editing through %s in the current Blender scene?\n\nOrca installs its verified helper and replaces earlier Orca authoring sessions in this Blender instance. Edits keep private recovery copies; the original document stays open and unsaved. Every operation asks for approval; Auto apply does not cover this session. Linked libraries, embedded scripts and drivers require a separate workflow."
+msgstr "%s을(를) 통해 현재 Blender 씬에서 검토 후 에셋 생성 및 편집을 활성화할까요?\n\nOrca는 검증된 도우미를 설치하고 이 Blender 인스턴스의 이전 Orca 제작 세션을 대체합니다. 편집 전의 비공개 복구 사본을 보관하며 원본 문서는 열린 상태로 자동 저장하지 않습니다. 모든 작업에 승인이 필요하고 자동 적용 권한은 이 세션에 적용되지 않습니다. 링크된 라이브러리, 내장 스크립트 및 드라이버에는 별도의 작업 흐름이 필요합니다."
+
+msgid "Review live Blender operation"
+msgstr "Blender 실시간 작업 검토"
+
+msgid "Approve this exact operation in your open Blender scene. Edits retain a recovery copy and remain unsaved in Blender. Project import and placement require their own review."
+msgstr "열려 있는 Blender 씬에서 이 정확한 작업을 승인합니다. 편집 전의 복구 사본을 보관하고 Blender에서 자동 저장하지 않습니다. 프로젝트 가져오기와 씬 배치는 각각 검토가 필요합니다."
+
+msgid "Preview/export uses a private saved copy in one bounded background Blender worker. Your open document is preserved. Only the reviewed objects and their included rig/parents are handed off."
+msgstr "미리보기와 내보내기는 비공개 저장 사본을 제한된 백그라운드 Blender 프로세스에서 처리합니다. 열려 있는 문서는 보존되며 검토된 오브젝트와 포함된 리그 및 부모만 전달됩니다."
+
+msgid "Applied in Blender · Save pending"
+msgstr "Blender에 적용됨 · 저장 대기"
+
+msgid "Live Blender authoring"
+msgstr "Blender 실시간 제작"
+
+msgid "Auto apply live session…"
+msgstr "이 실시간 세션에 자동 적용…"
+
+msgid "Live Blender operation"
+msgstr "Blender 실시간 작업"
+
+msgid "Auto applied in Blender · Save pending"
+msgstr "Blender에 자동 적용됨 · 저장 대기"
+
+msgid "Allow automatic live Blender operations"
+msgstr "Blender 실시간 작업 자동 적용 허용"
+
+msgid "Allow live operations"
+msgstr "실시간 작업 허용"
+
+msgid " Live Blender Auto apply is enabled for the confirmed session only; import and placement still require review."
+msgstr " Blender 실시간 자동 적용은 확인된 세션에서만 활성화되며 가져오기와 배치는 계속 검토가 필요합니다."
+
+msgid "Enable asset creation and editing through %s in the current Blender scene?\n\nOrca installs its verified helper and replaces earlier Orca authoring sessions in this Blender instance. Edits keep private recovery copies; the original document stays open without automatic save or reload.\n\nOperations require review unless you separately enable Auto apply for this live session. Godot import and scene placement always require review. Linked libraries, embedded scripts and drivers require a separate workflow."
+msgstr "%s을(를) 통해 현재 Blender 씬에서 에셋 생성 및 편집을 활성화할까요?\n\nOrca는 검증된 도우미를 설치하고 이 Blender 인스턴스의 이전 Orca 제작 세션을 대체합니다. 편집 전의 비공개 복구 사본을 보관하며 원본 문서는 자동 저장이나 다시 불러오기 없이 열린 상태로 유지됩니다.\n\n이 실시간 세션에 자동 적용을 별도로 활성화하지 않으면 작업에 검토가 필요합니다. Godot 가져오기와 씬 배치는 항상 검토가 필요합니다. 링크된 라이브러리, 내장 스크립트 및 드라이버에는 별도의 작업 흐름이 필요합니다."
+
+msgid "Allow Orca to inspect, create, edit, preview and export automatically through %s?\n\nDocument: %s\nScene: %s\n\nThis permission is only for this live session. Edits still validate the current scene and create recovery copies. Conflicts, failures or Stop pause automation. New Session, Plan, reconnect and reload clear it.\n\nGodot import and placement always require review. This does not authorize script edits, other Blender sessions or arbitrary Python. Click the green edit icon beside ORCA to revoke Auto apply."
+msgstr "Orca가 %s을(를) 통해 검사, 생성, 편집, 미리보기 및 내보내기를 자동으로 수행하도록 허용할까요?\n\n문서: %s\n씬: %s\n\n이 권한은 현재 실시간 세션에서만 유효합니다. 편집할 때 현재 씬 검증과 복구 사본 생성은 계속됩니다. 충돌, 실패 또는 중지는 자동화를 일시 중지하며 새 세션, Plan, 재연결 및 다시 불러오기는 권한을 해제합니다.\n\nGodot 가져오기와 배치는 항상 검토가 필요합니다. 스크립트 편집, 다른 Blender 세션 또는 임의의 Python 실행은 허용하지 않습니다. ORCA 옆의 녹색 편집 아이콘으로 자동 적용을 해제할 수 있습니다."
+
+msgid "Validated the saved native transform and instance provenance without loading scenes or scripts."
+msgstr "씬이나 스크립트를 로드하지 않고 저장된 네이티브 변환과 인스턴스 출처를 검증했습니다."

@@ -1,0 +1,10 @@
+{
+	"recipes": [
+		{
+			"tool": "crowbar",
+			"target": "trash_pile",
+			"result": "scrap",
+			"result_count": 1
+		}
+	]
+}

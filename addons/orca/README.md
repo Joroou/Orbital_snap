@@ -1,0 +1,327 @@
+# Orca
+
+Orca is a safety-first AI development assistant integrated into the Godot editor.
+
+This checkout prepares **Orca 1.10.0 — Qwen, Claude & Blender Reliability** for
+Godot 4.7.2. Dedicated Qwen regional/workspace setup and native Anthropic Messages
+support automatic supported official-profile Agent readiness, with opt-out and
+exact checks for custom/workspace/overridden or unlisted configurations. Blender
+workspace selection, error feedback, Auto apply continuity/pause/resume and validated
+GLB light handoff improve asset workflows. **1.9.0 — Blender Asset Studio & Live
+Authoring** remains the latest published release.
+1.9.0 introduced guided Blender workspaces, reviewed asset creation/editing,
+interactive previews, GLB export/import/recovery and native scene placement.
+Optional official Blender Lab connections can separately enable live authoring
+in an already open document. Workspace and live Auto apply have distinct explicit
+scopes; Godot import and placement always require review.
+Plugin ZIPs are binary-free. On enable, Orca quietly downloads and verifies this
+platform's credential helper from the matching official GitHub Release if missing.
+Helpers are cached outside the project, with no install prompt or update notice.
+Early Cloud sign-in waits in the existing Account page; BYOK/local providers stay
+usable. The pre-version-bump
+[Tests run at `94329d3`](https://github.com/cold-atom/Orca/actions/runs/45620675694)
+passed Godot/provider/Blender checks and four-platform credential-helper packaging.
+Final 1.10.0 CI, exact ZIP/helper and live Qwen/Claude acceptance remain pending. Interactive
+live-authoring/Godot handoff is verified on Linux; Windows/macOS UI, clean-machine
+setup, real-model quality and Asset Store moderation remain separate. See the
+[1.10.0 candidate changelog](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#1100---unreleased),
+[1.9.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#190---2026-11-17)
+for the published release and the
+[1.8.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#180---2026-11-13)
+for earlier in-editor workflows. See the
+[1.7.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#170---2026-11-06)
+for languages and focused inspection, the
+[1.6.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#160---2026-11-05)
+for the published baseline, the
+[1.5.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#150---2026-11-02)
+for code navigation and the
+[1.4.0 changelog entry](https://github.com/cold-atom/Orca/blob/main/CHANGELOG.md#140---2026-10-29)
+for the earlier full feature list.
+
+## Install
+
+1. Copy `addons/orca/` into your Godot project's `addons/` directory.
+2. Open the project in Godot 4.7.2.
+3. Enable **Orca** in **Project > Project Settings > Plugins**.
+4. Open the Orca dock and connect an account or provider.
+
+### Blender setup
+
+Open **Settings → Extensions → Blender Asset Studio**, click **Set up Blender**,
+choose a detected Blender 5.2+ installation and confirm **Start workspace**.
+Once ready, return to Work chat to create an asset. Orca ships the connector and
+uses Blender's bundled Python; optional MCP connections are independent.
+
+Review asset operations or explicitly enable **Auto apply workspace…**, optionally
+remembered for this project. Preview cards offer orbit/pan/zoom, Frame/Reset and
+an expanded viewer. Export, then review Godot import and native Node3D placement.
+Placement uses native Undo and reports save pending rather than saving the scene.
+
+For an already open Blender document, configure/connect **Blender Lab — Official**
+under **Optional connections**, then choose **⋮ → Enable live authoring…**.
+Live edits preserve earlier unsaved work and create private recovery copies.
+**Auto apply live session…** is separate and memory-only; import/place retain review.
+Cloud models require the matching backend API vocabulary and catalog refresh.
+See the [Blender guide](https://github.com/cold-atom/Orca/blob/main/docs/BLENDER.md)
+and [Extensions guide](https://github.com/cold-atom/Orca/blob/main/docs/EXTENSIONS.md).
+
+### Connection setup overlay
+
+The original **Work with Orca** empty state stays intact. On a new unconfigured
+dock's first visible opening, a separate overlay offers **Sign in / Sign up with
+Orca** to start browser pairing or **Bring your own API key** for hosted/local
+Provider Settings. Close, Escape or **Set up later** dismisses it; it reappears
+when you press Send without setup. Account restoration settles before automatic
+display. The composer remains available, with text, selection and attachments kept.
+Missing models open the picker; configured local providers can work without keys.
+Finish setup with **Done**, then press **Send** when ready. Setup never sends your
+draft automatically. Existing configured users retain the normal chat empty state.
+
+## Focused Godot inspection (1.7.0)
+
+This source checkout adds exact-node/subtree saved-scene inspection, read-only
+animation library/track/keyframe reads, bounded compact directory listing,
+Inspector-target context and individually clickable text-search results. Original
+evidence stays unchanged across language selection. Extended Cloud tools require
+matching backend API rollout and a model-catalog refresh; older catalogs retain
+the original schemas. Animation reads never load scenes/scripts or play animations.
+These additions shipped in 1.7.0.
+
+## Interface languages (1.7.0)
+
+**Settings → System → Language** offers **English**, **简体中文**, **Español**,
+**日本語** and **한국어**.
+The choice is remembered locally across editor restarts/projects and refreshes
+Orca without clearing drafts, attachments, conversations or reviews. Translations
+are bundled and work offline. Godot's editor/project locale is independent.
+Replies follow explicit requests and the message language, using the selected
+interface language when unclear; the preference is held through each active turn.
+Original messages, code, model/path identities and raw evidence remain intact.
+See the
+[localization guide](https://github.com/cold-atom/Orca/blob/main/docs/LOCALIZATION.md).
+
+## Quiet community invitation (1.7.0)
+
+After sustained use, a small dismissible card may invite you to star Orca on
+GitHub or review it on the Godot Store. It waits for idle time and keeps the
+welcome/feed/composer layout intact. Links open only on click. Don't ask again
+or either support-link click retires it permanently; otherwise at most one later
+reminder can appear after sixty days and further use. Only bounded local usage
+counters are stored, without project/account identity, conversation data or telemetry.
+
+## Safety Model
+
+- Plan mode is read-only.
+- A Plan turn can ask once to switch to Work, but it waits for an explicit user decision and the switch does not approve a file change.
+- Work defaults to Review edits. Explicit Auto apply can authorize bounded project `.gd` patches for one session or be remembered locally for this project; other changes retain original-proposal approval.
+- File proposals use content hashes, validation, stale-state checks, and guarded revert data.
+- Project access, tool output, network inactivity, and Orca-owned game processes are bounded.
+- Root project instructions and skill catalog metadata are request-scoped guidance; skill bodies load only through the read-only `read_project_skill` tool.
+- Godot API reflection, focused GDScript function reads, and serialized dependency discovery are read-only in Plan and Work.
+- Provider failures after complete tool rounds are collapsed into sanitized recovery checkpoints, allowing the conversation to continue without replaying prior actions.
+
+Review recorded changes and use source control. Orca does not replace code review, backups, or project testing.
+
+## Auto Apply & Script Recovery (1.6.0)
+
+Click **Review edits** in an empty chat, or the small edit icon beside **ORCA** in an existing conversation, and confirm
+**Allow edits**, in idle Work or while reviewing an eligible script. Orca will
+apply validated project `.gd` patches automatically and continue, retaining
+inline red/green diff cards with Open File, Expand Diff and guarded Revert. Click
+the green edit icon beside **ORCA** to revoke before the next write, including during a request.
+The large floating chip disappears when Auto apply is enabled or the conversation
+starts; the compact header icon leaves response text and diffs unobstructed.
+
+Leave **Remember for this project** unchecked for one session, or check it to use
+Auto apply in future Work conversations and editor restarts for this project.
+**Settings → System → Script edits** exposes the same confirmed choice. Clicking
+the green header edit icon immediately revokes permission and clears the remembered default.
+The preference lives in local EditorSettings outside project files/history.
+
+Old runtime grants clear on New Session, History restoration, Plan selection and
+reload; only resumable Work sessions may reacquire the exact remembered default.
+Plan and view-only history remain read-only. Scripts in `addons/`, scene/configuration changes and
+script-execution trust keep explicit review. Dirty files, stale hashes and invalid
+source remain blocked. Each automatic source version is limited to 256 KiB / 8000
+lines; larger patches use review.
+
+Automatic edits require a durable previous/proposed-source checkpoint before
+writing. History can expand the recorded diff and explicitly revert after restart,
+provided current disk/editor state still matches. Interrupted records offer
+**Check recovery** and never replay a write. The journal is plaintext local data,
+bounded to 64 records / 4 MiB per conversation and deleted with that conversation.
+It does not enter model continuation/support reports or restore permission.
+Stop keeps completed edits; Revert is a separate idle-Work action.
+
+## Live Scene Context
+
+Ask about the selected nodes or current scene to inspect native UI layout, 2D/3D transforms, visibility/processing, parent Control/Container context, and script/resource identities. `inspect_editor_scene` works with unsaved changes in Plan and Work; specify scene or subtree scope for hierarchy reads. Detailed snapshots are bounded and requested on demand. Saved-state checks and reviewed project changes still apply; live snapshots never provide a patch hash. Restored tool activity is a historical summary rather than current editor state.
+
+### Current-scene property editing (1.8.0)
+
+In Work, ask Orca to change a Node2D position/rotation/scale/skew in the current
+scene, including existing unsaved edits, or Control anchors/offsets in a clean
+saved scene. Review the typed previous/proposed
+values and any derived anchor-preset transition, then choose **Apply in editor**.
+The scene stays open with native Undo/Redo; save it before running. **Revert in
+editor** adds a conflict-checked inverse action. Script Auto apply does not approve
+native properties. Node2D transforms accept existing saved-provenance local nodes
+and instance roots with non-@tool GDScript, resources and signals. Their live baseline
+preserves earlier edits and allows consecutive moves without saving between them.
+Revert restores the value immediately before Orca's move, including after a matching
+user save. Control layout retains clean scriptless/resource-free/connection-free and
+non-Container limits. New unsaved targets, @tool scenes and internal non-editable
+instance nodes need separate support.
+
+## Response Attribution
+
+Assistant cards show the full configured model ID on the left and the generating request's Plan/Work mode on the right. Footers use Orca's metadata styling, wrap long identifiers with complete tooltips, and restore from per-answer history. Settings changes do not relabel earlier answers; unknown legacy and locally generated reports have no fabricated model attribution.
+
+## Image Attachments
+
+- Choose a vision-capable model, click the image icon, and use Browse or drop PNG/JPEG/WebP still images into Orca's separate attachment window. Up to four images can be attached per message.
+- Paste copied screenshot/image pixels into the input with Ctrl/Cmd+V or context-menu Paste. Existing project images can also be dragged from Godot's FileSystem dock.
+- Thumbnails float above the input with Remove and larger-preview actions; submitted images restore with conversation history.
+- **Drop desktop files into the attachment window, not the main editor.** Godot imports desktop files dropped on its main window/dock into the selected project folder.
+- Image capability is model/endpoint-specific. Unconfirmed profiles offer an explicit setting under Provider; vision support does not enable Agent tools.
+- Sessions can switch between vision and text-only models. Earlier images become placeholders only in text-only request copies; original previews/history remain intact and images return to vision requests when retained in context. New drafts still require confirmed image input, and active tool turns retain one model/image policy.
+- Source images are bounded to 10 MiB and 16 megapixels, resized to at most 2048 pixels per side, and normalized to at most 1 MiB each. Documents, PDFs, animation, and automatic screenshots are not supported.
+
+## Project Code Navigation (1.5.0)
+
+`find_project_symbols` locates saved `.gd` classes, functions, signals, members,
+constants and named enums. `find_symbol_references` returns whole-identifier
+lexical use candidates excluding comments/strings. Both work in Plan and Work,
+report bounded excerpts/locations and offer clickable result rows. Dirty scripts
+are omitted with incomplete coverage; explicit dirty files require saving. There
+is no semantic/dynamic/scene-connection coverage, persistent index or patch hash.
+Cloud additionally requires the new authenticated catalog advertisement after
+backend deployment/refresh; old catalogs retain existing tools. These tools are
+included in published 1.5.0 and absent from the older 1.4.1 ZIP.
+
+## Script References
+
+Drag up to four project `.gd` scripts from the FileSystem dock or open-script list onto the composer. Removable file chips appear above the input; click to open or hover for the full path. Press Send to include bounded source alongside your prompt, including with text-only/Chat-only models or image attachments. Source is captured at Send and capped at 300 lines / 16 KiB per script. Active unsaved text is supported; activate or save an inactive dirty script before submitting. Submitted references and source snapshots remain attached to their message and restore with History as plaintext local data. Referencing a script does not approve edits or enable Agent tools.
+
+## Plugin Updates
+
+Stable GitHub Releases are checked daily; a small notice offers **What's new**,
+**Update & Restart**, and **Later**. General Settings includes manual checking, the automatic
+check preference, progress/cancellation and rollback. Save editor work and finish
+Orca/game activity before confirming a restart. The updater verifies the official
+ZIP and release manifest, preserves local addon modifications, and replaces only
+this project's addon after the editor exits. One verified previous version is kept
+for rollback. Account credentials/history remain in their existing storage.
+
+Install the first updater-equipped official package manually once. Development
+checkouts and older packages without a manifest use manual installation. See the
+[update/release/recovery guide](https://github.com/cold-atom/Orca/blob/main/docs/UPDATES.md).
+
+## Providers And Data
+
+### Orca Account
+
+1. Update the addon and restart the editor. Orca Cloud uses `https://cloud.aiorca.dev`;
+   its API base is `https://cloud.aiorca.dev/v1`.
+2. Open **Settings → Account**, then **Sign in / Sign up**. Sign in/register in the
+   browser and approve the matching editor code. Expired pairing can be restarted.
+3. An included model activates automatically. Use **Choose model** to switch and
+   **Done** to return to chat. Managed profiles use tested server defaults and
+   operator-verified tool capability; no Test & Enable or reasoning configuration
+   is required. Account access is checked by the backend and project edits retain
+   normal Plan/Work and approval checks.
+4. Your connection restores across projects/restarts. Access tokens stay in memory;
+   refresh credentials are stored in the native OS vault, not EditorSettings or
+   conversation JSON. Refresh rotation is locked across editors. Sign-out erases
+   the owned saved connection and attempts backend revocation with a current token.
+
+Linux x86_64 needs a running Secret Service/libsecret collection. Unlock the OS
+vault if requested. There is no plaintext fallback. The native GitHub Actions
+workflow builds/tests Linux/Windows x86_64 and Apple Silicon/Intel Mac helpers,
+then publishes them separately from the binary-free addon ZIP. Orca downloads only
+the matching platform helper. Complete 1.4.1 CI/native acceptance passed; real
+downloaded-helper/browser and graphical platform acceptance remain separate.
+See [native bridge builds](native/README.md).
+The HTTPS origin is fixed in the
+hosted adapter. **Open Console** opens `https://cloud.aiorca.dev/account`.
+Saved credentials are bound to this origin: after switching from local development,
+sign in again. The deployed service has its own account database, so a development
+account may need registration there.
+
+Cloud sends relevant context through Orca Cloud to its selected provider. Its
+downstream transport is Chat even for Sol's server-side Responses bridge. Private
+continuation is active-turn-only. Accepted failures/Stop never replay tool work;
+remaining/reserved allowance is visible in Account/Console. Backend sessions
+currently have an absolute lifetime, so expiry/revocation can require reauthentication.
+
+Orca supports managed Orca Cloud accounts and BYOK/local OpenAI, Google Gemini, xAI, DeepSeek, OpenRouter, Ollama, LM Studio, Local OpenAI-compatible, and custom OpenAI-compatible endpoints through Chat Completions, plus Microsoft Foundry / Azure Responses support. Editable profiles start in Chat mode. Click **Test & Enable Agent tools** to run the project-free compatibility probe and automatically enable tools after a matching pass. Users can turn tools off with the toggle; failures, cancellation, and changed profiles do not enable them.
+
+### Qwen
+
+Available in the **1.10.0 release candidate**; live regional/API acceptance is pending.
+
+1. Select **Qwen** under Settings → Provider. This connects to **Alibaba Cloud Model Studio**; Qwen's consumer chat website account is separate.
+2. Select the region of your Model Studio API key: Singapore, US (Virginia), China (Beijing), China (Hong Kong), Germany (Frankfurt), or Japan (Tokyo). **Get an API key** opens the selected region's key-management page.
+3. Prefer a workspace-specific endpoint. Copy the workspace ID from Model Studio's **API Host**, or choose **Custom endpoint** to paste its complete OpenAI-compatible **Base URL**, ending in `/compatible-mode/v1`. For example: `https://llm-example.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`. The workspace field accepts only a bounded host label. It never grants endpoint trust.
+4. Singapore, Beijing and Hong Kong also have fixed existing DashScope endpoints; their generated URLs are read-only. Virginia, Frankfurt and Tokyo require a workspace ID or a supplied base URL. Region/workspace edits do not send requests. Keys and model availability are region-specific.
+5. Enter the API key and select **Refresh**, or enter a **Model ID** manually if discovery is unavailable. The initial coding model is `qwen3-coder-plus`; availability depends on the account/region. Known incompatible media/embedding families are filtered from discovery.
+6. Supported hybrid models expose **On / Off** thinking; unknown/coder/thinking-only variants keep Provider default. Output is capped at 8192 tokens; supported hybrid thinking also receives a 4096-token thinking budget.
+7. Supported models at the fixed Singapore/Beijing/Hong Kong endpoints have **Agent tools ready** automatically. Use the toggle to opt out, or click **Done** to select and save the profile. Workspace/custom endpoints and unlisted models require exact-origin confirmation and **Test & Enable Agent tools**; changed endpoint/model/thinking settings need a matching check there.
+
+Automatic readiness uses an explicit shipped model list, including `qwen3-coder-plus`,
+`qwen3-coder-flash`, `qwen-plus`, `qwen-flash` and their supported listed variants.
+It does not infer readiness from model discovery or thinking support. An official
+opt-out survives supported model/effort changes and editor restarts. Readiness does
+not confirm that an account/region offers the selected model.
+
+Streaming function calls, matching results, refreshed system context and Stop are covered by synthetic HTTP/SSE/editor fixtures. Live Model Studio discovery, each regional endpoint, model quality and vision require actual API acceptance. Discovery failure preserves manual entry. No existing Custom, OpenAI, DeepSeek or Cloud credentials/passes are migrated.
+
+### Anthropic / Claude
+
+Available in the **1.10.0 release candidate**; live API/model acceptance is pending.
+
+1. Select **Anthropic (Claude)**, then enter an **Anthropic API key**. API billing is separate from Claude consumer subscriptions.
+2. Select **Refresh** to fetch a bounded first page of available models from Anthropic's native `/v1/models`, or enter an exact Model ID. The initial model is `claude-sonnet-4-6`; account availability may differ. Manual entry also covers models outside the first page.
+3. Known Claude models expose documented thinking settings. Adaptive models use Low/Medium/High; supported manual-thinking models use On/Off. Always-thinking models do not receive an unsupported Off switch. Unknown models retain Provider default. The output cap is 8192 tokens, including thinking.
+4. Supported models at `https://api.anthropic.com/v1` have **Agent tools ready** automatically; no compatibility test is needed. Click **Done**, or use the toggle to opt out. Unlisted manual IDs and endpoint overrides still require an exact matching **Test & Enable Agent tools** check. Chat, Plan/Work tools, reviewed changes, image references and Stop use the existing Orca workflow.
+
+Automatic readiness covers the explicitly listed Sonnet/Opus 4.6–5.5 and Haiku 5.5
+models, plus Sonnet/Opus/Haiku 4.5 aliases and their documented dated IDs. Arbitrary
+snapshot suffixes and future models do not inherit this policy. Supported thinking
+changes need no new official-profile test, and saved opt-outs remain effective.
+
+This provider uses **native Messages**, `x-api-key` and a pinned `anthropic-version`, with local bounded conversion of Orca's function schemas, `tool_use` and grouped `tool_result` blocks. Signed/redacted thinking stays private, exact-profile and active-turn-only; history never stores it. Only Orca client functions are offered. Context budgeting and complete tool-result groups remain local. Native provider-side agents/server tools and server-managed compaction are outside this integration.
+
+Synthetic fixtures cover signed thinking, parallel results, images, cumulative usage, JSON fallback, truncation/errors and Stop. The pre-version-bump CI passed; live Anthropic API/model acceptance, Windows/macOS UI and final 1.10.0 revision CI/package acceptance remain separate checks.
+
+### Microsoft Foundry / Azure
+
+1. Select **Microsoft Foundry / Azure**, enter your API key, the resource base URL `https://<resource>.openai.azure.com/openai/v1`, and the exact **deployment name**.
+2. For GPT deployments such as `gpt-6-luna` and `gpt-6.1-sol`, use **Responses (reasoning + tools)** and Provider default or a supported explicit effort. Responses requests use `store=false`; Orca retains opaque reasoning only during the active tool turn, not in saved history.
+3. If using **Chat Completions** with a GPT deployment whose error requires it, select **Reasoning Effort: None**. Provider default does not disable reasoning. Generic OpenAI-compatible profiles also expose this explicit option.
+4. For Azure DeepSeek deployments, select **Reasoning Continuation: DeepSeek reasoning**. This retains private reasoning through Chat or Responses tool follow-ups and handles the observed leaked leading `</think>` delimiter. Standard remains the choice for other models. This setting works with custom deployment names; changing it requires retesting.
+5. Confirm the exact endpoint origin and run **Test & Enable Agent tools**. A matching pass turns the toggle on automatically; click **Done** to save the provider form. Changing API, continuation style, effort, deployment, or endpoint invalidates the corresponding pass. Existing Custom credentials/passes are not migrated to Azure.
+
+A failed final acknowledgement shows a bounded, challenge-redacted synthetic reply and distinguishes formatting from a missing/changed acknowledgement. DeepSeek handling consumes only one exact leading delimiter; it does not loosen the acknowledgement check. Private reasoning (encrypted or DeepSeek plain content) is retained only during the active turn, never in visible/stored history. A pass verifies one synthetic exchange, not arbitrary model competence. Live deployment and region acceptance are still required; automatic model discovery, server-stored conversations, hosted Responses tools, and cross-turn reasoning persistence are not included.
+
+Native Ollama and LM Studio discovery hides models identified as embeddings. The manual Model ID remains available for unusual or unclassified models.
+
+The **Request Timeouts** card in **Settings → Provider** groups response timing separately from model and compatibility settings. Ollama, LM Studio and Local OpenAI-compatible expose **Response start** and **Stream inactivity** directly, defaulting to 300/60 seconds. Values display seconds, accept 10–600, and persist per provider. Response start spans headers and initial data; inactivity limits subsequent pauses.
+
+Hosted BYOK profiles use Orca's original 30-second response-header wait, 60-second body-inactivity wait and 45-second Agent test by default. Enable **Use custom timeouts** to reveal/use your own limits; turning it off retains custom values and restores the original policy. Local/customized two-step checks get one bounded total budget based on the selected waits, without invalidating protocol passes. Full requests remain capped at ten minutes and can be stopped. Orca Cloud keeps fixed timing and hides the whole card.
+
+Prompts, attached images, relevant editor context, and project content returned by Orca's tools may be sent to the selected provider. BYOK API keys are saved through Godot Editor Settings; managed account refresh/session credentials use the OS vault and access tokens stay in memory. Project-scoped session history (including submitted images/script snapshots) is plaintext JSON under Godot's `user://` storage. Submitted attachments are removed with conversation deletion/retention; pending drafts are memory-only. Provider EditorSettings and conversation JSON are not encrypted OS credential-vault storage.
+
+If present, `res://AGENTS.md` and skill catalog metadata from `res://skills/<slug>/SKILL.md` are automatically sent as private request context. A skill body is sent only after an explicit tool call. Request-scoped guidance is not retained in resumable conversation history.
+
+## Resources
+
+- Website: https://www.aiorca.dev/
+- Documentation: https://www.aiorca.dev/docs/
+- Source and releases: https://github.com/cold-atom/Orca
+- Issues: https://github.com/cold-atom/Orca/issues
+- Ideas and feature requests: https://github.com/cold-atom/Orca/discussions
+
+## License
+
+Orca source code is distributed under the MIT License included in this directory. Bundled third-party assets may carry their own license terms and attribution requirements.

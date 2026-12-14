@@ -1,0 +1,237 @@
+================================================================================
+DESIGN DOCUMENT: ORBITAL SNAP (AI-READABLE SPECIFICATION)
+================================================================================
+
+[METADATA]
+PROJECT_NAME: Orbital Snap
+GENRE: 2D Pixel-Art Casual Tactile Management Sandbox
+ENGINE: Godot 4
+LANGUAGE: GDScript
+TARGET_OS: PC (Windows)
+DISTRIBUTION_TARGET: itch.io (public demo / promo video) -> Commercial release
+ART_STYLE: 2D Pixel Art (Sci-Fi, static sprites in V1, reference density: Probably Stolen)
+DEV_METHODOLOGY: Solo / AI-assisted code generation (modular, data-driven architecture)
+
+[PRODUCT_OVERVIEW]
+SUMMARY:
+Orbital Snap is a 2D pixel-art casual tactile management sandbox focused on building a space factory and managing a modular shuttle. Instead of classic menu-based construction, the player manually assembles platforms, shuttles, and production lines in a Tetris-like manner: dragging modules with the mouse, laying wires and conveyors, moving resources between containers, and trading with arriving ships.
+
+[GOALS_AND_PROBLEM_STATEMENT]
+PLAYER_PROBLEM_SOLVED:
+- Provides a clear, meditative, and tactile space automation experience.
+- Removes overloaded micromanagement, complex physics calculations, and high entry barriers.
+
+DEVELOPMENT_GOAL:
+- Enable rapid creation of a working vertical slice (within a few months) using AI-assisted code generation.
+- Release a public demo (e.g., on itch.io) to validate audience interest and collect feedback prior to commercial scaling.
+
+[MARKET_ANALOGUES]
+ANALOGUE_1:
+  NAME: Probably Stolen
+  URL: https://store.steampowered.com/app/4348910/Probably_Stolen_Cyberpunk_Shopkeeper_Sim/
+  ADOPTED_ELEMENTS: Tactile "table" with Tetris-style packing, manual item dragging, intuitive economy.
+  DIFFERENTIATION: Action moved to space; replaces static counter with a moving shuttle and a modular station featuring conveyor automation.
+
+ANALOGUE_2:
+  NAME: Cosmoteer
+  URL: https://store.steampowered.com/app/799600/Cosmoteer_Starship_Architect_Commander/
+  ADOPTED_ELEMENTS: Building a spaceship from functional blocks on a grid.
+  DIFFERENTIATION: No focus on combat encounters or crew management; emphasis on manual Tetris-style management and factory chains.
+
+ANALOGUE_3:
+  NAME: Ostranauts
+  URL: https://store.steampowered.com/app/1022980/Ostranauts/
+  ADOPTED_ELEMENTS: Assembling/disassembling ships on a 2D grid, docking, and life in space.
+  DIFFERENTIATION: Casual entry barrier instead of hardcore simulation of atmosphere, inertia, and system failures.
+
+[TARGET_AUDIENCE]
+SEGMENT_1: Fans of casual and "cozy" management simulators who enjoy tactile item shuffling in inventory and visual order (e.g., audience of Probably Stolen, Backpack Battles).
+SEGMENT_2: Players interested in automation and space logistics games who are deterred by the complexity of classic factory games (Factorio) or hardcore space sims (Ostranauts).
+
+[CORE_GAMEPLAY_LOOP_V1]
+STEP_1: Build the starting mining shuttle on a 5x7 grid and mine ore from an asteroid.
+STEP_2: Fly (via autopilot or manual control) to the main station platform and dock at the port.
+STEP_3: Automate ore transfer via conveyors, smelt ore into metal, and craft new T1 modules.
+STEP_4: Trade products with NPC ships arriving at the shipyard, and fly off to search for a new asteroid after the starting asteroid is depleted.
+
+[USER_SCENARIOS]
+SCENARIO_1: Initial Shuttle Assembly
+  STAGE: V0.1+
+  INITIAL_STATE: 5x7 platform next to an asteroid and a 3x3 container.
+  ACTIONS:
+    1. Open the 3x3 container's Tetris menu.
+    2. Extract modules: 1x T-shaped laser (3x2), 1x fuel tank (3x3), 2x engines (1x2), 1x battery (1x1), 1x autopilot block (1x1), and wires.
+    3. Place modules on the main layer following adjacency rules (fuel tank <-> engines, container <-> laser).
+    4. Connect modules with wires on the lower layer.
+
+SCENARIO_2: Mining and Flight to Base
+  STAGE: V0.3 - V0.5
+  ACTIONS:
+    1. Aim laser at an asteroid within range; drilling starts automatically and fills the adjacent container with ore.
+    2. Double-click the autopilot block and press the launch button.
+  OUTCOME: Shuttle enters free flight (entire assembled structure rotates as a single body), flies to the main station, and docks.
+
+SCENARIO_3: Station Factory
+  STAGE: V0.6
+  ACTIONS:
+    1. Move ore from the docked shuttle to the station manually with the mouse OR build a conveyor line from the docking port to the smelter.
+    2. Smelt ore into metal.
+    3. Craft new T1 modules (conveyors, containers, machines, engines) in the object builder.
+
+SCENARIO_4: Shipyard Trading
+  STAGE: V1.0
+  ACTIONS:
+    1. Connect a trade module to the docking port.
+    2. Trade ships with their own Tetris containers dock at the port.
+    3. Move items to the ship (mouse or conveyor) to sell; move items from the ship to the station to buy.
+
+SCENARIO_5: Manual Piloting and Exploration
+  STAGE: V1.0
+  TRIGGER: Starting asteroid is depleted.
+  ACTIONS:
+    1. Install a piloting module on the shuttle.
+    2. Fly to new asteroids manually using WASD (and Q/E).
+
+[EXTRACTED_ENTITIES_AND_RULES]
+GRID_ARCHITECTURE:
+  - LOWER_LAYER: Wires (power connections; must not interfere with the upper layer).
+  - MAIN_LAYER: Modules and conveyors (with 90-degree rotation and collision checks).
+
+INITIAL_SHUTTLE_ENTITIES:
+  - Platform: 5x7 grid
+  - Container: 3x3
+  - Laser: 3x2 (T-shaped)
+  - Fuel Tank: 3x3
+  - Engine: 1x2 (x2 units)
+  - Battery: 1x1
+  - Autopilot Block: 1x1
+  - Wires: lower-layer connectors
+
+ADJACENCY_AND_POWER_RULES:
+  - Fuel Tank <-> Engine (must be adjacent)
+  - Container <-> Laser (must be adjacent for ore storage)
+  - Power Supply: Battery / Generator -> Wires (lower layer) -> Active Modules
+  - Activation Condition: A module activates only when all adjacency and power connection conditions are satisfied.
+
+[FUNCTIONAL_REQUIREMENTS]
+--- PRIORITY: MANDATORY (VERSION V1) ---
+
+ID: FR-01
+TITLE: Two-layer Tetris grid
+STAGE: V0.1
+ROLE: Player
+DESCRIPTION: Placement, 90-degree rotation, and movement of modules on the platform grid with collision checks. Lower layer holds wires; main layer holds modules and conveyors.
+EXPECTED_RESULT: Modules snap cleanly to the grid and never overlap on the same layer; wires do not interfere with the upper layer.
+
+ID: FR-02
+TITLE: Tetris containers and drag-and-drop
+STAGE: V0.1
+ROLE: Player
+DESCRIPTION: Opening container menus by click; moving items/modules between inventory, world grid, and other containers; multi-selection via selection box.
+EXPECTED_RESULT: Any item or packed module can be freely dragged with the mouse.
+
+ID: FR-03
+TITLE: Adjacency rules and power grid
+STAGE: V0.2
+ROLE: System
+DESCRIPTION: Validating module adjacency (tank <-> engine, container <-> laser) and calculating power supply from battery/generator across wires.
+EXPECTED_RESULT: A module activates only when all connection conditions are met.
+
+ID: FR-04
+TITLE: Free flight and piloting
+STAGE: V0.3
+ROLE: Player / Autopilot
+DESCRIPTION: Movement and rotation of the shuttle as a single rigid body (WASD), plus automatic flight to coordinates via the autopilot block.
+EXPECTED_RESULT: Shuttle moves smoothly in space; all attached modules rotate together with the hull.
+
+ID: FR-05
+TITLE: Asteroid drilling
+STAGE: V0.4
+ROLE: Player / System
+DESCRIPTION: Automatic laser operation at a configured distance when aimed at an asteroid, accumulating ore in an adjacent container and depleting the asteroid.
+EXPECTED_RESULT: Ore enters the container; once depleted, the asteroid stops yielding resources.
+
+ID: FR-06
+TITLE: Docking with the station
+STAGE: V0.5
+ROLE: Player / System
+DESCRIPTION: Approach and fixation of the shuttle at the station docking port with cargo transfer access.
+EXPECTED_RESULT: Shuttle is fixed at the port; conveyors can extract resources from its containers.
+
+ID: FR-07
+TITLE: Conveyors and basic factory
+STAGE: V0.6
+ROLE: Player / System
+DESCRIPTION: Item transfer along conveyor belts, smelting ore into metal, and crafting basic T1 objects in the object builder.
+EXPECTED_RESULT: Closed production loop: ore -> metal -> new modules for expanding the station.
+
+ID: FR-08
+TITLE: Trade port and NPC ships
+STAGE: V1.0
+ROLE: Player / System
+DESCRIPTION: Upgrading the port into a shipyard with a trade module; arrival of NPC trade vessels; buying/selling items via mouse or conveyor.
+EXPECTED_RESULT: Ships arrive; goods are exchanged for currency and high-level modules.
+
+--- PRIORITY: DESIRABLE (VERSION V1.1) ---
+
+ID: FR-09
+TITLE: Save/Load
+STAGE: V1.1
+DESCRIPTION: Serialization of all grid tables, resources, coordinates, and station state to a file.
+
+ID: FR-10
+TITLE: Extended state sprites
+STAGE: V1.1
+DESCRIPTION: Visual indication of module operation (laser glow, tank fill level, active conveyors).
+
+--- PRIORITY: ADDITIONAL (VERSION V2+) ---
+
+ID: FR-11
+TITLE: Liquids and gases
+STAGE: V2+
+DESCRIPTION: Pipe layer/mechanic, collection of gas clouds, fuel pumping.
+
+ID: FR-12
+TITLE: Crafting and production
+STAGE: V2+
+DESCRIPTION: Hydroponics, food production, chemistry, weapon crafting.
+
+ID: FR-13
+TITLE: Living economy and combat
+STAGE: V2+
+DESCRIPTION: Dynamic prices driven by global and local events (war, shortage), enemy stations, turrets, and non-drillable asteroids.
+
+[NON_FUNCTIONAL_REQUIREMENTS]
+PERFORMANCE_AND_OPTIMIZATION:
+  - Target framerate: Stable 60 FPS on an average PC with up to 200-300 active modules and items on conveyors on screen simultaneously.
+  - Architecture: Strict separation of data and visuals. Grid, conveyor, and power grid logic calculated on interconnected tables/arrays using a fixed simulation tick (and parallel threads if necessary); graphics layer handles sprite rendering only.
+
+GRAPHICS_AND_VISUAL_STYLE:
+  - 2D pixel art with resolution and detail density comparable to Probably Stolen.
+  - Sci-Fi aesthetic prioritizing readability and visual clarity over physical realism.
+  - V1 sprite constraint: One static sprite per object, no frame-by-frame animation.
+
+PLATFORM_AND_TECH_STACK:
+  - Target OS: PC (Windows)
+  - Engine: Godot 4
+  - Language: GDScript
+
+USABILITY_AND_CONTROLS:
+  - Primary input: Mouse-centric (click, double-click, drag-and-drop).
+  - Module manipulation: Q/E for 90-degree rotation, F for inversion/flip.
+  - Camera and piloting: WASD moves the camera by default; when the piloting module is active, WASD + Q/E control the shuttle and the camera binds to the shuttle.
+  - Input latency: UI response time when dragging an item must not exceed 1 frame (< 16 ms).
+
+RELIABILITY:
+  - Invalid player actions (placing a module over an occupied cell, breaking a circuit) must be softly blocked with clear visual highlighting and never crash the game.
+
+[CONSTRAINTS_AND_ASSUMPTIONS]
+- NO_SAVE_IN_V1: Save/load is intentionally excluded from V1 to accelerate reaching a playable state for promo video recording and initial itch.io testing.
+- AI_ASSISTED_DEVELOPMENT: Code is written primarily with paid AI; architecture must be modular and data-driven (module and recipe configs stored in separate resources/tables) to minimize code degradation risk.
+- NO_PHYSICS_SIMULATION: Casual focus drops realistic orbital mechanics, oxygen consumption, and complex mass/center-of-gravity calculations in V1.
+- LIMITED_ART_PIPELINE: Dropping frame-by-frame animations in V1 removes the graphics production bottleneck for solo development.
+
+[V1_DELIVERABLE_DEFINITION]
+TARGET_ARTIFACT: Autonomous Windows build for publication on itch.io and gameplay video recording.
+COMPLETION_CRITERIA: Player can execute the full core loop (initial 5x7 shuttle assembly -> asteroid mining -> autopilot/manual flight & docking -> conveyor/smelter/T1 crafting automation -> shipyard trading -> exploration for new asteroids).
+================================================================================
