@@ -1,3 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
-/android/
+.orca-update/
+addons/
+*.translation
+
+# Imported / temporary editor files
+.import/
+export_presets.cfg
+
+# Build / export outputs
+build/
+exports/
