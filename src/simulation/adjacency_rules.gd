@@ -1,5 +1,6 @@
 extends RefCounted
-## Pure logic: adjacency requirements between modules on the main layer.
+## Pure logic: adjacency requirements between modules on the main layer,
+## including modules across active docked seams (V0.5).
 ##
 ## A definition may contain "requires_adjacent": ["fuel_tank", ...]. Each listed
 ## tag must be carried by at least one OTHER module that shares an orthogonal
@@ -10,7 +11,7 @@ extends RefCounted
 const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 
-## Distinct modules orthogonally touching 'module' on the platform main grid.
+## Distinct modules orthogonally touching 'module' on its platform or across a docked seam.
 static func get_neighbors(platform, module) -> Array:
 	var out: Array = []
 	if platform == null or module == null:
@@ -24,6 +25,14 @@ static func get_neighbors(platform, module) -> Array:
 			var e = platform.main_grid.get_entry_at(n)
 			if e != null and e != module and not out.has(e):
 				out.append(e)
+		# Cross-platform seam neighbors (V0.5)
+		if platform.has_method("get_seam_neighbor_cells"):
+			for remote_info in platform.get_seam_neighbor_cells(c):
+				var rp = remote_info["platform"]
+				var rc: Vector2i = remote_info["cell"]
+				var re = rp.main_grid.get_entry_at(rc)
+				if re != null and re != module and not out.has(re):
+					out.append(re)
 	return out
 
 

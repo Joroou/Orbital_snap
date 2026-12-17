@@ -7,6 +7,8 @@ extends RefCounted
 ## Orientation aids (so Q/E/F are clearly visible):
 ##  - a WHITE triangle in the corner of the FIRST filled cell (row-major, base shape)
 ##  - a DARK square with a yellow dot in the corner of the LAST filled cell
+##  - docking_port modules also get a bright docking bar + chevron on the TOP edge
+##    (facing Vector2i.UP at rot = 0)
 ##
 ## Wires have their own textures (arms depend on the connection mask).
 ## Read-only data consumers only: no Node/scene dependencies.
@@ -23,7 +25,7 @@ static func get_entry_texture(entry) -> ImageTexture:
 	var key := "%s|%d|%s|%s" % [entry.def_id, int(entry.rot), str(entry.flipped), "/".join(entry.base_rows)]
 	if _cache.has(key):
 		return _cache[key]
-	var img := _build_module_image(entry.base_rows, entry.color)
+	var img := _build_module_image(entry.base_rows, entry.color, entry.has_tag("docking_port"))
 	if entry.flipped:
 		img.flip_x()
 	for i in int(entry.rot):
@@ -103,7 +105,7 @@ static func _wire_rects(mask: int, g: int) -> Array[Rect2i]:
 	return rects
 
 
-static func _build_module_image(rows: Array, color: Color) -> Image:
+static func _build_module_image(rows: Array, color: Color, is_docking_port: bool = false) -> Image:
 	var h := rows.size()
 	var w := 0
 	for r in rows:
@@ -120,7 +122,20 @@ static func _build_module_image(rows: Array, color: Color) -> Image:
 				first = Vector2i(cx, cy)
 			last = Vector2i(cx, cy)
 			_paint_cell(img, rows, cx, cy, color)
-	if first.x >= 0:
+	if is_docking_port and first.x >= 0:
+		# Docking face marker on the TOP edge (Vector2i.UP at rot = 0):
+		# dark backing strip + bright yellow/white clamping bar + upward chevron
+		var ox := first.x * CELL_PX
+		var oy := first.y * CELL_PX
+		_fill(img, Rect2i(ox + 1, oy + 0, CELL_PX - 2, 4), Color(0.06, 0.08, 0.12))
+		_fill(img, Rect2i(ox + 2, oy + 0, CELL_PX - 4, 2), Color(1.0, 0.92, 0.25))
+		_fill(img, Rect2i(ox + 5, oy + 2, 6, 2), Color(0.95, 0.98, 1.0))
+		# Small upward chevron in the center of the cell
+		_fill(img, Rect2i(ox + 7, oy + 6, 2, 1), Color(1.0, 0.95, 0.4))
+		_fill(img, Rect2i(ox + 6, oy + 7, 4, 1), Color(1.0, 0.95, 0.4))
+		_fill(img, Rect2i(ox + 5, oy + 8, 6, 1), Color(0.95, 0.98, 1.0))
+		_fill(img, Rect2i(ox + 7, oy + 9, 2, 3), Color(0.95, 0.98, 1.0))
+	elif first.x >= 0:
 		# white triangle in the top-left corner of the first cell
 		for py in 7:
 			for px in 7:

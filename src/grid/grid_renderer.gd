@@ -86,6 +86,40 @@ func clear_highlight() -> void:
 	queue_redraw()
 
 
+# ---------------------------------------------------------------- wire seam mask
+
+func _dir_bit(d: Vector2i) -> int:
+	if d == Vector2i.UP:
+		return 1
+	if d == Vector2i.RIGHT:
+		return 2
+	if d == Vector2i.DOWN:
+		return 4
+	if d == Vector2i.LEFT:
+		return 8
+	return 0
+
+
+## Connection mask including active wires touching this cell across docked seams (V0.5).
+func _get_wire_mask_with_seams(cell: Vector2i) -> int:
+	var wires = platform.wire_layer
+	var mask: int = wires.get_connection_mask(cell)
+	if not wires.is_enabled(cell) or not platform.has_method("get_dock_links"):
+		return mask
+	for link in platform.get_dock_links():
+		var remote = link.get("remote_platform", null)
+		if remote == null:
+			continue
+		var bit := _dir_bit(link.get("local_dir", Vector2i.ZERO))
+		if bit == 0:
+			continue
+		for pair in link.get("seam_pairs", []):
+			if pair["local_cell"] == cell and remote.wire_layer.is_enabled(pair["remote_cell"]):
+				mask |= bit
+				break
+	return mask
+
+
 # ---------------------------------------------------------------- drawing
 
 func _draw() -> void:
@@ -104,7 +138,7 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, w * CELL_SIZE, h * CELL_SIZE), COLOR_WIRE_UNDERLAY)
 	var wires = platform.wire_layer
 	for cell in wires.get_wire_cells():
-		var tex := PlaceholderTextures.get_wire_texture(wires.get_connection_mask(cell), wires.is_enabled(cell))
+		var tex := PlaceholderTextures.get_wire_texture(_get_wire_mask_with_seams(cell), wires.is_enabled(cell))
 		draw_texture_rect(tex, Rect2(cell_to_local(cell), Vector2(CELL_SIZE, CELL_SIZE)), false)
 
 	# main layer: modules

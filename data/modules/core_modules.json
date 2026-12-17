@@ -82,6 +82,16 @@
 			"inventories": {
 				"main": { "width": 7, "height": 7, "allow_tags": ["wire"], "deny_tags": [] }
 			}
+		},
+		"docking_port_t1": {
+			"display_name": "Docking Port",
+			"description": "Connects ships and stations edge-to-edge. Place on an outer edge with the bright bar facing open space. Double-click to open docking menu.",
+			"shape": ["X"],
+			"color": "#3fb6b6",
+			"tags": ["module", "docking_port"],
+			"layer": "main",
+			"docking": { "range_cells": 1.0, "cooldown": 3.0 },
+			"inventories": {}
 		}
 	}
 }

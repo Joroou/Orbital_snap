@@ -1,11 +1,10 @@
 extends RefCounted
-## Pure logic: electric network of a platform.
+## Pure logic: electric network of a platform (and any docked platforms via seam links).
 ##
 ## Modules live on the main layer; wires live on the lower WireLayer. A module
 ## is attached to the network of every enabled wire cell lying under any of its
-## cells. Wires are traversed with a DFS over WireLayer.get_network(), which
-## already respects toggled-off wires (a link needs BOTH wires enabled).
-## Two modules share energy only when they touch the same wire network.
+## cells. Wires are traversed with a DFS across local neighbors AND across any
+## docked seam cell pairs where BOTH wires are enabled.
 ##
 ## Batteries are modules whose definition has 'energy_capacity'; their current
 ## charge is entry.state["energy"]. Consumers declare 'power_consumption'
@@ -32,18 +31,50 @@ static func get_capacity(battery) -> float:
 	return float(battery.def.get("energy_capacity", 0.0))
 
 
-## Set of wire cells (Vector2i -> true) electrically reachable from the module.
-func get_connected_wire_cells(platform, module) -> Dictionary:
-	var reach: Dictionary = {}
+## Traverses enabled wires across the platform and any docked platforms.
+## Returns {platform -> {Vector2i -> true}}.
+func get_connected_wire_map(platform, module) -> Dictionary:
+	var seen_by_plat: Dictionary = {}
 	if platform == null or module == null:
-		return reach
-	var wires = platform.wire_layer
+		return seen_by_plat
+	var stack: Array = []
 	for c in module.get_cells_at(module.origin):
-		if reach.has(c) or not wires.is_enabled(c):
-			continue
-		for n in wires.get_network(c):
-			reach[n] = true
-	return reach
+		if platform.wire_layer.is_enabled(c):
+			var bucket: Dictionary = seen_by_plat.get(platform, {})
+			if not bucket.has(c):
+				bucket[c] = true
+				seen_by_plat[platform] = bucket
+				stack.append({"platform": platform, "cell": c})
+	while not stack.is_empty():
+		var cur: Dictionary = stack.pop_back()
+		var p = cur["platform"]
+		var cell: Vector2i = cur["cell"]
+		# Local orthogonal wire neighbors
+		for n in p.wire_layer.get_connections(cell):
+			var bucket_l: Dictionary = seen_by_plat.get(p, {})
+			if not bucket_l.has(n):
+				bucket_l[n] = true
+				seen_by_plat[p] = bucket_l
+				stack.append({"platform": p, "cell": n})
+		# Cross-platform seam wire neighbors (V0.5)
+		if p.has_method("get_seam_neighbor_cells"):
+			for remote_info in p.get_seam_neighbor_cells(cell):
+				var rp = remote_info["platform"]
+				var rc: Vector2i = remote_info["cell"]
+				if not rp.wire_layer.is_enabled(rc):
+					continue
+				var bucket_r: Dictionary = seen_by_plat.get(rp, {})
+				if not bucket_r.has(rc):
+					bucket_r[rc] = true
+					seen_by_plat[rp] = bucket_r
+					stack.append({"platform": rp, "cell": rc})
+	return seen_by_plat
+
+
+## Set of wire cells (Vector2i -> true) electrically reachable from the module on 'platform'.
+func get_connected_wire_cells(platform, module) -> Dictionary:
+	var by_plat := get_connected_wire_map(platform, module)
+	return by_plat.get(platform, {})
 
 
 ## True if the module touches at least one enabled wire.
@@ -56,21 +87,24 @@ func is_wired(platform, module) -> bool:
 	return false
 
 
-## All batteries (main-layer modules) wired to the same network as 'module'.
+## All batteries (main-layer modules) wired to the same network as 'module',
+## including batteries on docked platforms connected via seam wires.
 func get_connected_batteries(platform, module) -> Array:
 	var out: Array = []
 	if platform == null or module == null:
 		return out
-	var reach := get_connected_wire_cells(platform, module)
-	if reach.is_empty():
+	var by_plat := get_connected_wire_map(platform, module)
+	if by_plat.is_empty():
 		return out
-	for e in platform.main_grid.get_entries():
-		if e == module or not is_battery(e):
-			continue
-		for c in e.get_cells_at(e.origin):
-			if reach.has(c):
-				out.append(e)
-				break
+	for p in by_plat.keys():
+		var reach: Dictionary = by_plat[p]
+		for e in p.main_grid.get_entries():
+			if e == module or not is_battery(e):
+				continue
+			for c in e.get_cells_at(e.origin):
+				if reach.has(c):
+					out.append(e)
+					break
 	return out
 
 

@@ -1,5 +1,5 @@
 extends Node2D
-## Scene bootstrap (V0.1 base + V0.2 simulation + V0.3 multi-shuttle + V0.4 mining).
+## Scene bootstrap (V0.1 base + V0.2 simulation + V0.3 multi-shuttle + V0.4 mining + V0.5 docking).
 ## Builds everything in code and wires the layers:
 ##   DataRegistry -> PlatformModel (data) -> GridRenderer (view)
 ##   WorldInput (input) -> models; InventoryWindow (view) per opened container.
@@ -21,10 +21,17 @@ const ShuttleFlightScript = preload("res://src/space/shuttle_flight.gd")
 const SpaceBackgroundScript = preload("res://src/space/space_background.gd")
 const AutopilotModel = preload("res://src/space/autopilot_model.gd")
 const PilotWindowScript = preload("res://src/ui/pilot_window.gd")
+const DockingWindowScript = preload("res://src/ui/docking_window.gd")
+const DockingModel = preload("res://src/space/docking_model.gd")
 const FlightModelScript = preload("res://src/space/flight_model.gd")
 const AsteroidScript = preload("res://src/space/asteroid.gd")
 
 const CAMERA_RADIUS := 420.0
+const CELL_SIZE := 32.0
+const MANUAL_DOCK_RANGE_CELLS := 6.0
+const DOCK_APPROACH_SPEED := 90.0
+const DOCK_TURN_SPEED := 2.4
+const UNDOCK_PUSH := 18.0
 
 var registry = null
 var camera = null
@@ -34,12 +41,18 @@ var window_layer: CanvasLayer = null
 var _windows: Dictionary = {}
 var _bus = null
 var pilot_window = null
+var docking_window = null
+var active_docking_port = null
 
 ## All spawned platforms (shuttles / stations) and the currently selected one.
 var units: Array = []
 var selected_unit: Dictionary = {}
 var asteroids: Array = []
 var _beam_layer: Node2D = null
+
+## V0.5 docking runtime state.
+var active_dockings: Array = []
+var docked_pairs: Array = []
 
 
 func _ready() -> void:
@@ -70,6 +83,7 @@ func _ready() -> void:
 	hud.platform_selected.connect(_select_platform)
 	hud.wire_view_toggled.connect(_on_wire_view_toggled)
 	_bus.pilot_open_requested.connect(_open_pilot_window)
+	_bus.docking_open_requested.connect(_open_docking_window)
 	_bus.inventory_open_requested.connect(_open_inventory_window)
 
 	world_input = WorldInputScript.new()
@@ -81,6 +95,7 @@ func _ready() -> void:
 
 	_spawn_shuttle("shuttle_1", "Shuttle 1", "starter_shuttle", Vector2.ZERO)
 	_spawn_shuttle("shuttle_2", "Shuttle 2", "starter_shuttle_b", Vector2(360, 0))
+	_spawn_station("station_1", "Station 1", "starter_station", Vector2(-460, 0))
 
 	_beam_layer = Node2D.new()
 	_beam_layer.name = "LaserBeams"
@@ -152,6 +167,19 @@ func _spawn_shuttle(id: String, display_name: String, preset_id: String, spawn_p
 		"piloting": false,
 	}
 	units.append(unit)
+	return unit
+
+
+func _spawn_station(id: String, display_name: String, preset_id: String, spawn_pos: Vector2) -> Dictionary:
+	var unit := _spawn_shuttle(id, display_name, preset_id, spawn_pos)
+	if unit.is_empty():
+		return {}
+	unit["kind"] = "station"
+	unit["platform"].is_static = true
+	var body = unit["shuttle"]
+	body.is_static_body = true
+	body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+	body.freeze = true
 	return unit
 
 
@@ -252,15 +280,17 @@ func _draw_laser_beams() -> void:
 					_beam_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-## Shuttle control. Manual (WASD) applies only to the selected shuttle in manual mode.
-## Shuttles on autopilot continue flying independently even when not selected.
-func _physics_process(_delta: float) -> void:
+## Shuttle control & docking step.
+func _physics_process(delta: float) -> void:
+	_step_docking(delta)
+
 	for u in units:
 		var s = u.get("shuttle", null)
 		if s == null:
 			continue
 		s.has_pilot = true
 		s.refresh_layout()
+		s.is_static_body = u["platform"].cluster_has_static()
 		s.input_throttle = 0.0
 		s.input_strafe = 0.0
 		s.input_turn = 0.0
@@ -296,6 +326,8 @@ func _physics_process(_delta: float) -> void:
 			s.input_strafe = st
 			s.input_turn = r
 
+	_sync_docked_followers()
+
 	if camera != null and not selected_unit.is_empty():
 		var root: Node2D = selected_unit["root"]
 		if not selected_unit["piloting"]:
@@ -305,6 +337,368 @@ func _physics_process(_delta: float) -> void:
 			_update_follow_angle()
 
 	_refresh_pilot_menu()
+	_refresh_docking_menu()
+
+
+# ---------------------------------------------------------------- V0.5 docking
+
+func _step_docking(delta: float) -> void:
+	# 1) Update port cooldowns and baseline edge/docked status
+	for u in units:
+		var p = u["platform"]
+		for e in p.main_grid.get_entries():
+			if not e.has_tag("docking_port"):
+				continue
+			if not e.state.has("auto_dock"):
+				e.state["auto_dock"] = true
+			var cd: float = float(e.state.get("docking_cooldown", 0.0))
+			if cd > 0.0:
+				cd = maxf(cd - delta, 0.0)
+				e.state["docking_cooldown"] = cd
+			if _is_port_docked(e):
+				e.state["docking_status"] = "docked"
+			elif _is_port_approaching(e):
+				e.state["docking_status"] = "approaching"
+			elif cd > 0.0:
+				e.state["docking_status"] = "cooldown"
+			elif not DockingModel.is_port_on_edge(p, e):
+				e.state["docking_status"] = "not_on_edge"
+			elif String(e.state.get("docking_status", "")) != "blocked":
+				e.state["docking_status"] = "idle"
+
+	# 2) Advance active docking alignments
+	for i in range(active_dockings.size() - 1, -1, -1):
+		var task: Dictionary = active_dockings[i]
+		var lu: Dictionary = task["leader_unit"]
+		var fu: Dictionary = task["follower_unit"]
+		var lp = task["leader_port"]
+		var fp = task["follower_port"]
+		if not lu["platform"].main_grid.has_entry(lp) or not fu["platform"].main_grid.has_entry(fp):
+			fu["shuttle"].docking_locked = false
+			active_dockings.remove_at(i)
+			continue
+		if not DockingModel.is_port_on_edge(lu["platform"], lp) or not DockingModel.is_port_on_edge(fu["platform"], fp):
+			fu["shuttle"].docking_locked = false
+			active_dockings.remove_at(i)
+			continue
+
+		var ls = lu["shuttle"]
+		var fs = fu["shuttle"]
+		var target := DockingModel.compute_dock_transform(
+				ls.global_position, ls.global_rotation,
+				Vector2i(lu["platform"].width, lu["platform"].height),
+				lp.origin, DockingModel.port_dir(lp.rot),
+				Vector2i(fu["platform"].width, fu["platform"].height),
+				fp.origin, DockingModel.port_dir(fp.rot),
+				CELL_SIZE)
+		var t_pos: Vector2 = target["position"]
+		var t_rot: float = float(target["rotation"])
+
+		fs.docking_locked = true
+		fs.global_position = fs.global_position.move_toward(t_pos, DOCK_APPROACH_SPEED * delta)
+		var angle_diff := wrapf(t_rot - fs.global_rotation, -PI, PI)
+		var max_step := DOCK_TURN_SPEED * delta
+		if absf(angle_diff) <= max_step:
+			fs.global_rotation = t_rot
+		else:
+			fs.global_rotation += signf(angle_diff) * max_step
+
+		if fs.global_position.distance_to(t_pos) <= 0.75 and absf(wrapf(t_rot - fs.global_rotation, -PI, PI)) <= 0.015:
+			fs.global_position = t_pos
+			fs.global_rotation = t_rot
+			_finalize_dock(lu, fu, lp, fp)
+			active_dockings.remove_at(i)
+
+	# 3) Auto-dock check (strictly 1-cell range)
+	for i in units.size():
+		var ua: Dictionary = units[i]
+		for pa in ua["platform"].main_grid.get_entries():
+			if not pa.has_tag("docking_port") or not bool(pa.state.get("auto_dock", true)):
+				continue
+			if _is_port_busy(pa) or float(pa.state.get("docking_cooldown", 0.0)) > 0.0:
+				continue
+			if not DockingModel.is_port_on_edge(ua["platform"], pa):
+				continue
+			var match_info := _find_best_dock_target(ua, pa, DockingModel.get_port_range_cells(pa), true)
+			if not match_info.is_empty():
+				_start_dock_alignment(ua, pa, match_info["unit"], match_info["port"])
+
+
+func _sync_docked_followers() -> void:
+	for i in range(docked_pairs.size() - 1, -1, -1):
+		var pair: Dictionary = docked_pairs[i]
+		var lu: Dictionary = pair["leader_unit"]
+		var fu: Dictionary = pair["follower_unit"]
+		var lp = pair["leader_port"]
+		var fp = pair["follower_port"]
+		# Break link automatically if either port was dragged away / removed
+		if not lu["platform"].main_grid.has_entry(lp) or not fu["platform"].main_grid.has_entry(fp):
+			_break_docked_pair(i, false)
+			continue
+		var ls = lu["shuttle"]
+		var fs = fu["shuttle"]
+		var rel_pos: Vector2 = pair["rel_pos"]
+		var rel_rot: float = float(pair["rel_rot"])
+		fs.global_position = ls.global_position + rel_pos.rotated(ls.global_rotation)
+		fs.global_rotation = ls.global_rotation + rel_rot
+
+
+func _is_port_docked(port) -> bool:
+	for pair in docked_pairs:
+		if pair["leader_port"] == port or pair["follower_port"] == port:
+			return true
+	return false
+
+
+func _is_port_approaching(port) -> bool:
+	for task in active_dockings:
+		if task["leader_port"] == port or task["follower_port"] == port:
+			return true
+	return false
+
+
+func _is_port_busy(port) -> bool:
+	return _is_port_docked(port) or _is_port_approaching(port)
+
+
+func _find_best_dock_target(unit_a: Dictionary, port_a, max_range_cells: float, require_remote_auto: bool) -> Dictionary:
+	var plat_a = unit_a["platform"]
+	if not DockingModel.is_port_on_edge(plat_a, port_a):
+		return {}
+	var dir_a := DockingModel.port_dir(port_a.rot)
+	var face_a_local := DockingModel.port_face_local(port_a.origin, dir_a, Vector2i(plat_a.width, plat_a.height), CELL_SIZE)
+	var root_a: Node2D = unit_a["shuttle"]
+	var face_a_world := root_a.global_position + face_a_local.rotated(root_a.global_rotation)
+	var max_dist := max_range_cells * CELL_SIZE
+
+	var best := {}
+	var best_dist := INF
+	for unit_b in units:
+		if unit_b == unit_a:
+			continue
+		var plat_b = unit_b["platform"]
+		if plat_b.is_docked() and plat_a.get_docked_cluster().has(plat_b):
+			continue
+		for port_b in plat_b.main_grid.get_entries():
+			if not port_b.has_tag("docking_port"):
+				continue
+			if require_remote_auto and not bool(port_b.state.get("auto_dock", true)):
+				continue
+			if _is_port_busy(port_b) or float(port_b.state.get("docking_cooldown", 0.0)) > 0.0:
+				continue
+			if not DockingModel.is_port_on_edge(plat_b, port_b):
+				continue
+			var dir_b := DockingModel.port_dir(port_b.rot)
+			var face_b_local := DockingModel.port_face_local(port_b.origin, dir_b, Vector2i(plat_b.width, plat_b.height), CELL_SIZE)
+			var root_b: Node2D = unit_b["shuttle"]
+			var face_b_world := root_b.global_position + face_b_local.rotated(root_b.global_rotation)
+			var dist := face_a_world.distance_to(face_b_world)
+			if dist <= max_dist and dist < best_dist:
+				best_dist = dist
+				best = {
+					"unit": unit_b,
+					"port": port_b,
+					"distance": dist,
+					"distance_cells": dist / CELL_SIZE,
+				}
+	return best
+
+
+func _start_dock_alignment(unit_a: Dictionary, port_a, unit_b: Dictionary, port_b) -> bool:
+	var leader_unit := unit_a
+	var leader_port = port_a
+	var follower_unit := unit_b
+	var follower_port = port_b
+
+	var mass_a: float = unit_a["shuttle"].mass
+	var mass_b: float = unit_b["shuttle"].mass
+	var a_leads := true
+	if unit_b["platform"].is_static and not unit_a["platform"].is_static:
+		a_leads = false
+	elif unit_a["platform"].is_static and not unit_b["platform"].is_static:
+		a_leads = true
+	elif not is_equal_approx(mass_a, mass_b):
+		a_leads = mass_a > mass_b
+	else:
+		a_leads = units.find(unit_a) < units.find(unit_b)
+
+	if not a_leads:
+		leader_unit = unit_b
+		leader_port = port_b
+		follower_unit = unit_a
+		follower_port = port_a
+
+	var ls = leader_unit["shuttle"]
+	var fs = follower_unit["shuttle"]
+	var size_l := Vector2(leader_unit["platform"].width, leader_unit["platform"].height) * CELL_SIZE
+	var size_f := Vector2(follower_unit["platform"].width, follower_unit["platform"].height) * CELL_SIZE
+	var target := DockingModel.compute_dock_transform(
+			ls.global_position, ls.global_rotation,
+			Vector2i(leader_unit["platform"].width, leader_unit["platform"].height),
+			leader_port.origin, DockingModel.port_dir(leader_port.rot),
+			Vector2i(follower_unit["platform"].width, follower_unit["platform"].height),
+			follower_port.origin, DockingModel.port_dir(follower_port.rot),
+			CELL_SIZE)
+
+	if DockingModel.path_intersects_obb(
+			fs.global_position, fs.global_rotation,
+			target["position"], float(target["rotation"]), size_f,
+			ls.global_position, ls.global_rotation, size_l):
+		port_a.state["docking_status"] = "blocked"
+		port_b.state["docking_status"] = "blocked"
+		return false
+
+	# Stop autopilot/manual control on the moving smaller ship while aligning
+	# and properly release the camera back to free WASD mode.
+	_set_piloting(false, follower_unit)
+	fs.docking_locked = true
+	port_a.state["docking_status"] = "approaching"
+	port_b.state["docking_status"] = "approaching"
+	active_dockings.append({
+		"leader_unit": leader_unit,
+		"follower_unit": follower_unit,
+		"leader_port": leader_port,
+		"follower_port": follower_port,
+	})
+	if hud != null:
+		hud.show_status("Docking %s -> %s..." % [follower_unit["name"], leader_unit["name"]], Color(0.45, 0.9, 1.0))
+	return true
+
+
+func _finalize_dock(leader_unit: Dictionary, follower_unit: Dictionary, leader_port, follower_port) -> void:
+	var lp_plat = leader_unit["platform"]
+	var fp_plat = follower_unit["platform"]
+	var l_dir := DockingModel.port_dir(leader_port.rot)
+	var f_dir := DockingModel.port_dir(follower_port.rot)
+
+	var pairs := DockingModel.compute_seam_pairs(
+			Vector2i(lp_plat.width, lp_plat.height), leader_port.origin, l_dir,
+			Vector2i(fp_plat.width, fp_plat.height), follower_port.origin, f_dir)
+	var pairs_l: Array = []
+	var pairs_f: Array = []
+	for item in pairs:
+		pairs_l.append({"local_cell": item["cell_a"], "remote_cell": item["cell_b"]})
+		pairs_f.append({"local_cell": item["cell_b"], "remote_cell": item["cell_a"]})
+
+	lp_plat.add_dock_link({
+		"local_cell": leader_port.origin,
+		"local_dir": l_dir,
+		"remote_platform": fp_plat,
+		"remote_cell": follower_port.origin,
+		"remote_dir": f_dir,
+		"seam_pairs": pairs_l,
+		"local_port": leader_port,
+		"remote_port": follower_port,
+	})
+	fp_plat.add_dock_link({
+		"local_cell": follower_port.origin,
+		"local_dir": f_dir,
+		"remote_platform": lp_plat,
+		"remote_cell": leader_port.origin,
+		"remote_dir": l_dir,
+		"seam_pairs": pairs_f,
+		"local_port": follower_port,
+		"remote_port": leader_port,
+	})
+
+	var ls = leader_unit["shuttle"]
+	var fs = follower_unit["shuttle"]
+	ls.add_collision_exception_with(fs)
+	fs.add_collision_exception_with(ls)
+	fs.docking_locked = true
+
+	var rel_pos: Vector2 = (fs.global_position - ls.global_position).rotated(-ls.global_rotation)
+	var rel_rot: float = wrapf(fs.global_rotation - ls.global_rotation, -PI, PI)
+
+	# Add a proxy CollisionShape2D on the leader body so the docked follower keeps
+	# solid physics collision against asteroids and other ships while following.
+	var proxy_collider := CollisionShape2D.new()
+	var proxy_rect := RectangleShape2D.new()
+	proxy_rect.size = Vector2(fp_plat.width, fp_plat.height) * CELL_SIZE
+	proxy_collider.shape = proxy_rect
+	proxy_collider.position = rel_pos
+	proxy_collider.rotation = rel_rot
+	ls.add_child(proxy_collider)
+
+	# Keep both renderers redrawing when wires on either platform are toggled/edited.
+	var lr = leader_unit["renderer"]
+	var fr = follower_unit["renderer"]
+	if not fp_plat.wire_layer.changed.is_connected(lr.queue_redraw):
+		fp_plat.wire_layer.changed.connect(lr.queue_redraw)
+	if not lp_plat.wire_layer.changed.is_connected(fr.queue_redraw):
+		lp_plat.wire_layer.changed.connect(fr.queue_redraw)
+	lr.queue_redraw()
+	fr.queue_redraw()
+
+	docked_pairs.append({
+		"leader_unit": leader_unit,
+		"follower_unit": follower_unit,
+		"leader_port": leader_port,
+		"follower_port": follower_port,
+		"rel_pos": rel_pos,
+		"rel_rot": rel_rot,
+		"proxy_collider": proxy_collider,
+	})
+	leader_port.state["docking_status"] = "docked"
+	follower_port.state["docking_status"] = "docked"
+	if lp_plat.cluster_has_static():
+		if leader_unit["piloting"]:
+			_set_piloting(false, leader_unit)
+		if follower_unit["piloting"]:
+			_set_piloting(false, follower_unit)
+		_refresh_pilot_menu()
+	if hud != null:
+		hud.show_status("Docked: %s + %s" % [leader_unit["name"], follower_unit["name"]], Color(0.35, 0.95, 0.5))
+
+
+func _undock_port(port) -> void:
+	for i in range(docked_pairs.size() - 1, -1, -1):
+		var pair: Dictionary = docked_pairs[i]
+		if pair["leader_port"] == port or pair["follower_port"] == port:
+			_break_docked_pair(i, true)
+			return
+
+
+func _break_docked_pair(idx: int, apply_cooldown_and_push: bool) -> void:
+	var pair: Dictionary = docked_pairs[idx]
+	docked_pairs.remove_at(idx)
+	var lu: Dictionary = pair["leader_unit"]
+	var fu: Dictionary = pair["follower_unit"]
+	var lp = pair["leader_port"]
+	var fp = pair["follower_port"]
+
+	lu["platform"].remove_dock_links_with(fu["platform"])
+	fu["platform"].remove_dock_links_with(lu["platform"])
+
+	var proxy_col = pair.get("proxy_collider", null)
+	if proxy_col != null and is_instance_valid(proxy_col):
+		proxy_col.queue_free()
+
+	var lr = lu["renderer"]
+	var fr = fu["renderer"]
+	if fu["platform"].wire_layer.changed.is_connected(lr.queue_redraw):
+		fu["platform"].wire_layer.changed.disconnect(lr.queue_redraw)
+	if lu["platform"].wire_layer.changed.is_connected(fr.queue_redraw):
+		lu["platform"].wire_layer.changed.disconnect(fr.queue_redraw)
+	lr.queue_redraw()
+	fr.queue_redraw()
+
+	var ls = lu["shuttle"]
+	var fs = fu["shuttle"]
+	ls.remove_collision_exception_with(fs)
+	fs.remove_collision_exception_with(ls)
+	fs.docking_locked = false
+
+	if apply_cooldown_and_push:
+		var push_dir := Vector2(DockingModel.port_dir(lp.rot)).rotated(ls.global_rotation).normalized()
+		fs.global_position += push_dir * UNDOCK_PUSH
+		var cd := maxf(DockingModel.get_port_cooldown(lp), DockingModel.get_port_cooldown(fp))
+		lp.state["docking_cooldown"] = cd
+		fp.state["docking_cooldown"] = cd
+		lp.state["docking_status"] = "cooldown"
+		fp.state["docking_status"] = "cooldown"
+		if hud != null:
+			hud.show_status("Undocked: %s / %s (cooldown %.0fs)" % [lu["name"], fu["name"], cd], Color(1.0, 0.85, 0.4))
 
 
 func _find_unit_by_id(id: String) -> Dictionary:
@@ -333,8 +727,6 @@ func _select_platform(id: String) -> void:
 	if target.is_empty():
 		return
 
-	# If leaving a manually piloted ship, turn off manual piloting so WASD
-	# moves the camera instead of steering the previous ship off-screen.
 	if not selected_unit.is_empty() and selected_unit != target:
 		if selected_unit["piloting"] and not selected_unit["autopilot"].active:
 			selected_unit["piloting"] = false
@@ -378,7 +770,6 @@ func _get_target_camera_rotation(unit: Dictionary) -> float:
 	return root.global_rotation + _get_angle_offset(unit)
 
 
-## Camera rotation so the nose points to the screen top (recomputed from the live layout).
 func _update_follow_angle() -> void:
 	if camera == null or selected_unit.is_empty():
 		return
@@ -388,7 +779,6 @@ func _update_follow_angle() -> void:
 	camera.follow_angle_offset = Vector2.UP.angle_to(s.layout["forward"])
 
 
-## Pilot mode on/off for a given unit. Camera follows the shuttle while piloting.
 func _set_piloting(on: bool, unit: Dictionary = selected_unit) -> void:
 	if unit.is_empty():
 		return
@@ -409,9 +799,6 @@ func _set_piloting(on: bool, unit: Dictionary = selected_unit) -> void:
 		camera.anchor_rotation = _get_target_camera_rotation(unit)
 
 
-## Camera WASD rules. Free mode (not piloting): WASD moves the camera. Manual
-## piloting: WASD steers the ship, the camera is locked to it and reads nothing.
-## Autopilot: the ship flies itself, WASD moves the camera offset from the ship.
 func _refresh_camera_input() -> void:
 	if camera == null or selected_unit.is_empty():
 		return
@@ -421,7 +808,6 @@ func _refresh_camera_input() -> void:
 	camera.follow_input_enabled = p and a
 
 
-## Opens the pilot menu for a pilot module (double click in the world).
 func _open_pilot_window(entry) -> void:
 	var unit := _find_unit_by_entry(entry)
 	if not unit.is_empty() and unit != selected_unit:
@@ -436,8 +822,95 @@ func _open_pilot_window(entry) -> void:
 		pilot_window.record_requested.connect(_on_pilot_record)
 		pilot_window.close_requested.connect(func(): pilot_window.hide())
 	pilot_window.show()
-	window_layer.move_child(pilot_window, -1)
 	_refresh_pilot_menu()
+
+
+func _open_docking_window(entry) -> void:
+	active_docking_port = entry
+	var unit := _find_unit_by_entry(entry)
+	if not unit.is_empty() and unit != selected_unit:
+		_select_platform(unit["id"])
+	if docking_window == null:
+		docking_window = DockingWindowScript.new()
+		docking_window.name = "DockingWindow"
+		window_layer.add_child(docking_window)
+		docking_window.position = Vector2(440, 320)
+		docking_window.auto_dock_toggled.connect(_on_docking_auto_toggled)
+		docking_window.dock_requested.connect(_on_docking_force_dock)
+		docking_window.undock_requested.connect(_on_docking_undock)
+		docking_window.close_requested.connect(func(): docking_window.hide())
+	docking_window.show()
+	_refresh_docking_menu()
+
+
+func _on_docking_auto_toggled(on: bool) -> void:
+	if active_docking_port == null:
+		return
+	active_docking_port.state["auto_dock"] = on
+	_refresh_docking_menu()
+
+
+func _on_docking_force_dock() -> void:
+	if active_docking_port == null:
+		return
+	var ua := _find_unit_by_entry(active_docking_port)
+	if ua.is_empty():
+		return
+	var match_info := _find_best_dock_target(ua, active_docking_port, MANUAL_DOCK_RANGE_CELLS, false)
+	if match_info.is_empty():
+		if hud != null:
+			hud.show_status("No valid facing docking port within %.0f cells" % MANUAL_DOCK_RANGE_CELLS, Color(1.0, 0.6, 0.3))
+		return
+	_start_dock_alignment(ua, active_docking_port, match_info["unit"], match_info["port"])
+	_refresh_docking_menu()
+
+
+func _on_docking_undock() -> void:
+	if active_docking_port == null:
+		return
+	_undock_port(active_docking_port)
+	_refresh_docking_menu()
+
+
+func _refresh_docking_menu() -> void:
+	if docking_window == null or not docking_window.visible:
+		return
+	if active_docking_port == null:
+		docking_window.hide()
+		return
+	var ua := _find_unit_by_entry(active_docking_port)
+	if ua.is_empty():
+		docking_window.hide()
+		return
+	var is_docked := _is_port_docked(active_docking_port)
+	var partner_name := ""
+	var dist_cells := -1.0
+	var can_dock := false
+	if is_docked:
+		for pair in docked_pairs:
+			if pair["leader_port"] == active_docking_port:
+				partner_name = pair["follower_unit"]["name"]
+				break
+			elif pair["follower_port"] == active_docking_port:
+				partner_name = pair["leader_unit"]["name"]
+				break
+	else:
+		var match_info := _find_best_dock_target(ua, active_docking_port, MANUAL_DOCK_RANGE_CELLS, false)
+		if not match_info.is_empty():
+			can_dock = true
+			partner_name = match_info["unit"]["name"]
+			dist_cells = float(match_info["distance_cells"])
+	docking_window.set_status({
+		"name": ua["name"],
+		"status": String(active_docking_port.state.get("docking_status", "idle")),
+		"auto_dock": bool(active_docking_port.state.get("auto_dock", true)),
+		"is_docked": is_docked,
+		"can_dock": can_dock,
+		"cooldown": float(active_docking_port.state.get("docking_cooldown", 0.0)),
+		"partner_name": partner_name,
+		"distance_cells": dist_cells,
+		"reason": "",
+	})
 
 
 func _on_pilot_manual() -> void:
@@ -445,11 +918,9 @@ func _on_pilot_manual() -> void:
 		return
 	var ap = selected_unit["autopilot"]
 	if ap.active:
-		# Если работал автопилот — перехватываем на ручное управление
 		ap.override()
 		_set_piloting(true, selected_unit)
 	else:
-		# Если уже в ручном режиме — выключаем пилотирование
 		_set_piloting(not selected_unit["piloting"], selected_unit)
 	_refresh_pilot_menu()
 
@@ -477,7 +948,6 @@ func _on_pilot_autopilot(on: bool) -> void:
 	_refresh_pilot_menu()
 
 
-## Records the ship's current position and nose angle into point index (world coordinates).
 func _on_pilot_record(index: int) -> void:
 	if selected_unit.is_empty() or selected_unit.get("shuttle", null) == null:
 		return
@@ -517,7 +987,6 @@ func _open_inventory_window(entry) -> void:
 	win.name = "Window_%s_%d" % [entry.def_id, uid]
 	window_layer.add_child(win)
 	win.setup(entry)
-	# cascade new windows to the right of the platform
 	var n: int = _windows.size()
 	win.position = Vector2(440 + 28 * (n % 6), 60 + 28 * (n % 6))
 	win.close_requested.connect(_close_window.bind(uid))

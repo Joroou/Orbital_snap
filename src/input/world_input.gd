@@ -195,6 +195,8 @@ func _on_press(event: InputEventMouseButton) -> void:
 			_status("Wire %s: %s" % [cell, "ON" if state else "OFF (link cut)"], Color(1, 0.9, 0.4))
 		elif module != null and module.has_tag("pilot"):
 			_bus.pilot_open_requested.emit(module)
+		elif module != null and module.has_tag("docking_port"):
+			_bus.docking_open_requested.emit(module)
 		elif module != null and module.has_inventory():
 			_bus.inventory_open_requested.emit(module)
 		return

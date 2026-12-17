@@ -1,5 +1,5 @@
 extends RigidBody2D
-## V0.3/V0.4 shuttle body. One RigidBody2D carries the whole assembled grid
+## V0.3/V0.4/V0.5 shuttle body. One RigidBody2D carries the whole assembled grid
 ## (the renderer is a child). Each physics tick it asks FlightModel for the
 ## step (manual input or autopilot command) and applies velocity/angle.
 ## Collision covers the entire platform rectangle; mass scales with platform
@@ -17,6 +17,10 @@ var layout: Dictionary = {}
 var working_engines: Array = []
 ## Set by the controller: true when the pilot module is installed.
 var has_pilot: bool = false
+## True while docking alignment or following a docked cluster leader (V0.5).
+var docking_locked: bool = false
+## True if this body is static or docked to a static station (V0.5).
+var is_static_body: bool = false
 ## Manual inputs for the current tick (set by the controller).
 var input_throttle: float = 0.0
 var input_strafe: float = 0.0
@@ -91,14 +95,20 @@ func _rebuild_platform_collision(psize: Vector2i) -> void:
 	add_child(_collider)
 
 
-## True when piloting and autopilot may run: pilot module installed and the
-## layout is valid (engines not symmetric, at least one working engine).
+## True when piloting and autopilot may run: pilot module installed, not static/docked-to-static,
+## and the layout is valid (engines not symmetric, at least one working engine).
 func can_fly() -> bool:
+	if docking_locked or is_static_body:
+		return false
 	return has_pilot and bool(layout.get("ok", false))
 
 
 ## Human-readable reason for the warning UI, empty when flight is allowed.
 func block_reason() -> String:
+	if is_static_body:
+		return "Docked to a static structure"
+	if docking_locked:
+		return "Locked for docking"
 	if not has_pilot:
 		return "Pilot module required"
 	var r: String = String(layout.get("reason", ""))
@@ -114,6 +124,10 @@ func block_reason() -> String:
 ## Integration hook: the physics server reads the state we write here, so
 ## turning and thrust are not overwritten by the solver.
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if docking_locked or is_static_body:
+		state.linear_velocity = Vector2.ZERO
+		state.angular_velocity = 0.0
+		return
 	if not can_fly():
 		state.linear_velocity = state.linear_velocity.move_toward(Vector2.ZERO, 60.0 * state.step)
 		state.angular_velocity = 0.0
