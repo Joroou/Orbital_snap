@@ -436,6 +436,7 @@ func _open_pilot_window(entry) -> void:
 		pilot_window.record_requested.connect(_on_pilot_record)
 		pilot_window.close_requested.connect(func(): pilot_window.hide())
 	pilot_window.show()
+	window_layer.move_child(pilot_window, -1)
 	_refresh_pilot_menu()
 
 
