@@ -141,6 +141,10 @@ func get_item_ids() -> Array:
 	return _items.keys()
 
 
+func get_preset_ids() -> Array:
+	return _presets.keys()
+
+
 func get_preset(id: String) -> Dictionary:
 	return _presets.get(id, {})
 

@@ -15,14 +15,6 @@
 							{ "id": "fuel_tank_t1", "x": 0, "y": 2 },
 							{ "id": "battery_t1", "x": 3, "y": 2 },
 							{ "id": "pilot_t1", "x": 4, "y": 2 },
-							{ "id": "crowbar", "x": 3, "y": 3 },
-							{ "id": "trash_pile", "x": 0, "y": 5 },
-							{ "id": "conveyor_t1", "x": 0, "y": 4 },
-							{ "id": "conveyor_t1", "x": 2, "y": 5 },
-							{ "id": "conveyor_t1", "x": 2, "y": 6 },
-							{ "id": "conveyor_t2", "x": 3, "y": 6 },
-							{ "id": "iron_ore", "x": 4, "y": 3 },
-							{ "id": "copper_ore", "x": 4, "y": 6 },
 							{
 								"id": "wire_box", "x": 4, "y": 4,
 								"inventory": { "main": [ { "fill": "wire_basic", "count": 40 } ] }
@@ -30,60 +22,34 @@
 							{ "id": "docking_port_t1", "x": 4, "y": 5 }
 						]
 					}
-				},
-				{ "id": "trash_pile", "x": 1, "y": 4 }
-			]
-		},
-		"starter_shuttle_b": {
-			"platform": { "width": 5, "height": 9 },
-			"world": [
-				{
-					"id": "container_3x3",
-					"x": 0,
-					"y": 0,
-					"inventory": {
-						"main": [
-							{ "id": "laser_t1", "x": 0, "y": 0 },
-							{ "id": "thruster_t1", "x": 3, "y": 0 },
-							{ "id": "thruster_t1", "x": 4, "y": 0 },
-							{ "id": "fuel_tank_t1", "x": 0, "y": 2 },
-							{ "id": "battery_t1", "x": 3, "y": 2 },
-							{ "id": "pilot_t1", "x": 4, "y": 2 },
-							{ "id": "crowbar", "x": 3, "y": 3 },
-							{ "id": "trash_pile", "x": 0, "y": 5 },
-							{ "id": "conveyor_t1", "x": 0, "y": 4 },
-							{ "id": "conveyor_t1", "x": 2, "y": 5 },
-							{ "id": "conveyor_t1", "x": 2, "y": 6 },
-							{ "id": "conveyor_t2", "x": 3, "y": 6 },
-							{ "id": "iron_ore", "x": 4, "y": 3 },
-							{ "id": "copper_ore", "x": 4, "y": 6 },
-							{
-								"id": "wire_box", "x": 4, "y": 4,
-								"inventory": { "main": [ { "fill": "wire_basic", "count": 40 } ] }
-							},
-							{ "id": "docking_port_t1", "x": 4, "y": 5 }
-						]
-					}
-				},
-				{ "id": "trash_pile", "x": 1, "y": 4 }
+				}
 			]
 		},
 		"starter_station": {
 			"platform": { "width": 12, "height": 12 },
 			"is_static": true,
 			"world": [
-				{ "id": "conveyor_filter", "x": 2, "y": 5 },
-				{ "id": "docking_port_t1", "x": 11, "y": 5, "rot": 1 },
-				{ "id": "docking_port_t1", "x": 5, "y": 0, "rot": 0 },
-				{ "id": "container_3x3", "x": 7, "y": 4 },
-				{ "id": "battery_t1", "x": 10, "y": 2 },
-				{ "id": "wire_basic", "x": 10, "y": 2 },
-				{ "id": "wire_basic", "x": 11, "y": 2 },
-				{ "id": "wire_basic", "x": 11, "y": 3 },
-				{ "id": "wire_basic", "x": 11, "y": 4 },
-				{ "id": "wire_basic", "x": 11, "y": 5 },
-				{ "id": "smelter_t1", "x": 3, "y": 4 },
-				{ "id": "fabricator_t1", "x": 5, "y": 4 }
+				{ 
+					"id": "container_3x3", 
+					"x": 7, 
+					"y": 4,
+					"inventory": {
+						"main": [
+							{ "id": "battery_t1", "x": 0, "y": 0 },
+							{ "id": "smelter_t1", "x": 0, "y": 1 },
+							{ "id": "fabricator_t1", "x": 1, "y": 1 },
+							{ "id": "conveyor_t1", "x": 1, "y": 0 },
+							{ "id": "conveyor_t1", "x": 2, "y": 0 },
+							{ "id": "conveyor_t1", "x": 3, "y": 0 },
+							{ "id": "conveyor_filter", "x": 4, "y": 0 },
+							{
+								"id": "wire_box", "x": 2, "y": 1,
+								"inventory": { "main": [ { "fill": "wire_basic", "count": 40 } ] }
+							},
+							{ "id": "docking_port_t1", "x": 3, "y": 1, "rot": 1 },
+						]
+					}
+				},
 			]
 		}
 

@@ -95,6 +95,12 @@ func add_platform(p_platform, p_renderer) -> void:
 	_platforms.append({"platform": p_platform, "renderer": p_renderer})
 
 
+func remove_platform(p_platform) -> void:
+	for i in range(_platforms.size() - 1, -1, -1):
+		if _platforms[i]["platform"] == p_platform:
+			_platforms.remove_at(i)
+
+
 func is_dragging() -> bool:
 	return _held != null
 

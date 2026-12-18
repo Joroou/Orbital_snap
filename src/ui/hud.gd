@@ -4,12 +4,14 @@ extends CanvasLayer
 
 signal platform_selected(id: String)
 signal wire_view_toggled(enabled: bool)
+signal admin_toggle_requested()
 
 var _platforms_box: HBoxContainer = null
 var _platform_buttons: Dictionary = {}
 var _selected_id: String = ""
 var _status: Label = null
 var _status_timer: float = 0.0
+var _admin_btn: Button = null
 
 
 func _ready() -> void:
@@ -34,6 +36,13 @@ func _ready() -> void:
 	wire_btn.focus_mode = Control.FOCUS_NONE
 	wire_btn.toggled.connect(func(on: bool): wire_view_toggled.emit(on))
 	box.add_child(wire_btn)
+
+	_admin_btn = Button.new()
+	_admin_btn.text = "Admin"
+	_admin_btn.toggle_mode = true
+	_admin_btn.focus_mode = Control.FOCUS_NONE
+	_admin_btn.pressed.connect(func(): admin_toggle_requested.emit())
+	box.add_child(_admin_btn)
 
 	var hint := Label.new()
 	hint.text = "WASD camera | drag LMB: move | double click: open container / toggle wire | Q/E rotate, F flip while dragging"
@@ -80,6 +89,11 @@ func set_platforms(items: Array, selected_id: String = "") -> void:
 		)
 		_platforms_box.add_child(btn)
 		_platform_buttons[pid] = btn
+
+
+func set_admin_open(on: bool) -> void:
+	if _admin_btn != null:
+		_admin_btn.set_pressed_no_signal(on)
 
 
 func set_selected_platform(id: String) -> void:

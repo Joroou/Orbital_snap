@@ -29,6 +29,7 @@ const ConveyorSystem = preload("res://src/simulation/conveyor_system.gd")
 const ProductionSystem = preload("res://src/simulation/production_system.gd")
 const RecipeWindowScript = preload("res://src/ui/recipe_window.gd")
 const FilterWindowScript = preload("res://src/ui/filter_window.gd")
+const AdminPanelScript = preload("res://src/ui/admin_panel.gd")
 
 const CAMERA_RADIUS := 420.0
 const CELL_SIZE := 32.0
@@ -49,6 +50,16 @@ var docking_window = null
 var active_docking_port = null
 var recipe_window = null
 var filter_window = null
+var admin_panel = null
+var _spawn_mode: String = ""
+var _spawn_entry = null
+var _spawn_def_id: String = ""
+var _spawn_preset_id: String = ""
+var _spawn_preset_static: bool = false
+var _spawn_asteroid_cfg: Dictionary = {}
+var _spawn_preview: Node2D = null
+var _spawn_counter: int = 0
+var _hl_inv_win = null
 
 ## All spawned platforms (shuttles / stations) and the currently selected one.
 var units: Array = []
@@ -88,6 +99,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.platform_selected.connect(_select_platform)
 	hud.wire_view_toggled.connect(_on_wire_view_toggled)
+	hud.admin_toggle_requested.connect(_toggle_admin_panel)
 	_bus.pilot_open_requested.connect(_open_pilot_window)
 	_bus.docking_open_requested.connect(_open_docking_window)
 	_bus.inventory_open_requested.connect(_open_inventory_window)
@@ -110,6 +122,12 @@ func _ready() -> void:
 	_beam_layer.z_index = 10
 	_beam_layer.draw.connect(_draw_laser_beams)
 	add_child(_beam_layer)
+
+	_spawn_preview = Node2D.new()
+	_spawn_preview.name = "AdminSpawnPreview"
+	_spawn_preview.z_index = 25
+	_spawn_preview.draw.connect(_draw_spawn_preview)
+	add_child(_spawn_preview)
 
 	if not registry.load_errors.is_empty():
 		push_warning("Preset errors: %s" % str(registry.load_errors))
@@ -201,6 +219,14 @@ func _process(delta: float) -> void:
 			u["ticker"].advance(delta)
 	if _beam_layer != null:
 		_beam_layer.queue_redraw()
+	if _spawn_preview != null:
+		var show_world_preview := (_spawn_mode != "")
+		if _spawn_mode == "item" or _spawn_mode == "delete":
+			var over_inv := _update_inv_spawn_highlight()
+			show_world_preview = not over_inv
+		_spawn_preview.visible = show_world_preview
+		if show_world_preview:
+			_spawn_preview.queue_redraw()
 
 
 ## Finds the nearest asteroid intersected by a strict ray from the laser nozzle cell.
@@ -1140,3 +1166,518 @@ func _open_filter_window(entry) -> void:
 	filter_window.setup(entry, registry)
 	filter_window.show()
 	window_layer.move_child(filter_window, -1)
+
+
+# ---------------------------------------------------------------- admin spawner
+
+func _toggle_admin_panel() -> void:
+	if admin_panel == null:
+		admin_panel = AdminPanelScript.new()
+		admin_panel.name = "AdminPanel"
+		window_layer.add_child(admin_panel)
+		admin_panel.position = Vector2(16, 52)
+		admin_panel.setup(registry)
+		admin_panel.item_spawn_selected.connect(_arm_item_spawn)
+		admin_panel.preset_spawn_selected.connect(_arm_preset_spawn)
+		admin_panel.asteroid_spawn_selected.connect(_arm_asteroid_spawn)
+		admin_panel.spawn_cancelled.connect(_clear_spawn_mode)
+		admin_panel.delete_mode_requested.connect(_toggle_delete_mode)
+		admin_panel.close_requested.connect(_close_admin_panel)
+		if hud != null:
+			hud.set_admin_open(true)
+		window_layer.move_child(admin_panel, -1)
+		return
+	if admin_panel.visible:
+		_close_admin_panel()
+	else:
+		admin_panel.show()
+		window_layer.move_child(admin_panel, -1)
+		if hud != null:
+			hud.set_admin_open(true)
+
+
+func _close_admin_panel() -> void:
+	if admin_panel != null:
+		admin_panel.hide()
+	_clear_spawn_mode()
+	if hud != null:
+		hud.set_admin_open(false)
+
+
+func _arm_item_spawn(def_id: String) -> void:
+	var entry = registry.create_entry(def_id)
+	if entry == null:
+		if hud != null:
+			hud.show_status("Unknown item/module: %s" % def_id, Color(1.0, 0.4, 0.4))
+		return
+	_spawn_mode = "item"
+	_spawn_def_id = def_id
+	_spawn_entry = entry
+	_spawn_preset_id = ""
+	_spawn_asteroid_cfg = {}
+	if world_input != null:
+		world_input.set_process_input(false)
+	if admin_panel != null:
+		admin_panel.set_spawn_status("Place: %s" % entry.display_name, true)
+	if hud != null:
+		hud.show_status("Admin spawn: %s (LMB place, Q/E rotate, F flip, RMB/Esc cancel)" % entry.display_name, Color(0.45, 0.95, 0.65))
+
+
+func _arm_preset_spawn(preset_id: String, force_static: bool) -> void:
+	if registry.get_preset(preset_id).is_empty():
+		return
+	_spawn_mode = "preset"
+	_spawn_preset_id = preset_id
+	_spawn_preset_static = force_static
+	_spawn_entry = null
+	_spawn_def_id = ""
+	_spawn_asteroid_cfg = {}
+	if world_input != null:
+		world_input.set_process_input(false)
+	if admin_panel != null:
+		admin_panel.set_spawn_status("Spawn preset: %s" % preset_id, true)
+	if hud != null:
+		hud.show_status("Admin spawn preset: %s (LMB in space, RMB/Esc cancel)" % preset_id, Color(0.45, 0.95, 0.65))
+
+
+func _arm_asteroid_spawn(ore_id: String, radius: float, max_ore: int) -> void:
+	_spawn_mode = "asteroid"
+	_spawn_asteroid_cfg = {"ore_id": ore_id, "radius": radius, "max_ore": max_ore}
+	_spawn_entry = null
+	_spawn_def_id = ""
+	_spawn_preset_id = ""
+	if world_input != null:
+		world_input.set_process_input(false)
+	if admin_panel != null:
+		admin_panel.set_spawn_status("Spawn asteroid: %s (r=%.0f)" % [ore_id, radius], true)
+	if hud != null:
+		hud.show_status("Admin spawn asteroid: %s (LMB in space, RMB/Esc cancel)" % ore_id, Color(0.45, 0.95, 0.65))
+
+
+func _clear_spawn_mode() -> void:
+	_spawn_mode = ""
+	_spawn_entry = null
+	_spawn_def_id = ""
+	_spawn_preset_id = ""
+	_spawn_preset_static = false
+	_spawn_asteroid_cfg = {}
+	if world_input != null:
+		world_input.set_process_input(true)
+	if admin_panel != null:
+		admin_panel.set_spawn_status("Mode: idle", false)
+	_clear_inv_spawn_highlight()
+	if _spawn_preview != null:
+		_spawn_preview.queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if _spawn_mode == "":
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			_clear_spawn_mode()
+			get_viewport().set_input_as_handled()
+			return
+		if _spawn_mode == "item" and _spawn_entry != null:
+			match event.keycode:
+				KEY_Q:
+					_spawn_entry.rotate_ccw()
+					get_viewport().set_input_as_handled()
+				KEY_E:
+					_spawn_entry.rotate_cw()
+					get_viewport().set_input_as_handled()
+				KEY_F:
+					_spawn_entry.flip()
+					get_viewport().set_input_as_handled()
+			return
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			_clear_spawn_mode()
+			get_viewport().set_input_as_handled()
+			return
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if _spawn_mode == "item" or _spawn_mode == "delete":
+				var inv_hit := _find_inventory_window_at_mouse()
+				if not inv_hit.is_empty():
+					var hit: Dictionary = inv_hit["hit"]
+					if hit.get("zone", "") == "grid":
+						if _spawn_mode == "item":
+							_execute_inventory_spawn(inv_hit["window"], String(hit["inv"]), hit["cell"])
+						else:
+							_execute_inventory_delete(inv_hit["window"], String(hit["inv"]), hit["cell"])
+						get_viewport().set_input_as_handled()
+					return
+			if get_viewport().gui_get_hovered_control() != null:
+				return
+			_execute_admin_spawn()
+			get_viewport().set_input_as_handled()
+
+
+func _find_platform_at_mouse() -> Dictionary:
+	var mouse_world := get_global_mouse_position()
+	for i in range(units.size() - 1, -1, -1):
+		var u: Dictionary = units[i]
+		var r = u["renderer"]
+		var cell: Vector2i = r.global_to_cell(mouse_world)
+		if r.in_platform(cell):
+			return {"unit": u, "platform": u["platform"], "renderer": r, "cell": cell}
+	return {}
+
+
+func _execute_admin_spawn() -> void:
+	var mouse_world := get_global_mouse_position()
+	match _spawn_mode:
+		"item":
+			if _spawn_entry == null:
+				return
+			var target := _find_platform_at_mouse()
+			if target.is_empty():
+				if hud != null:
+					hud.show_status("Hover over a platform grid to spawn item", Color(1.0, 0.6, 0.3))
+				return
+			var plat = target["platform"]
+			var cell: Vector2i = target["cell"]
+			if not plat.can_place_entry(_spawn_entry, cell):
+				if hud != null:
+					hud.show_status("Cannot place '%s' at %s (occupied or out of bounds)" % [_spawn_entry.display_name, cell], Color(1.0, 0.4, 0.4))
+				return
+			var orient: Dictionary = _spawn_entry.save_orientation()
+			plat.place_entry(_spawn_entry, cell)
+			var fresh = registry.create_entry(_spawn_def_id)
+			if fresh != null:
+				fresh.restore_orientation(orient)
+				_spawn_entry = fresh
+			else:
+				_clear_spawn_mode()
+		"preset":
+			var preset: Dictionary = registry.get_preset(_spawn_preset_id)
+			if preset.is_empty():
+				return
+			_spawn_counter += 1
+			var make_static: bool = _spawn_preset_static or bool(preset.get("is_static", false))
+			var uid := ("station_admin_%d" if make_static else "shuttle_admin_%d") % _spawn_counter
+			var label := ("%s #%d" % [_spawn_preset_id, _spawn_counter])
+			var spawned: Dictionary = _spawn_station(uid, label, _spawn_preset_id, mouse_world) if make_static else _spawn_shuttle(uid, label, _spawn_preset_id, mouse_world)
+			if not spawned.is_empty():
+				_refresh_hud_platforms()
+				if hud != null:
+					hud.show_status("Spawned %s at %s" % [label, mouse_world.round()], Color(0.45, 0.95, 0.65))
+		"asteroid":
+			_spawn_counter += 1
+			var ore_id := String(_spawn_asteroid_cfg.get("ore_id", "iron_ore"))
+			var rad := float(_spawn_asteroid_cfg.get("radius", 380.0))
+			var amt := int(_spawn_asteroid_cfg.get("max_ore", 80))
+			var a_name := "Asteroid_%s_%d" % [ore_id, _spawn_counter]
+			_spawn_asteroid(a_name, mouse_world, rad, amt, ore_id)
+			if hud != null:
+				hud.show_status("Spawned %s (r=%.0f, ore=%d)" % [a_name, rad, amt], Color(0.45, 0.95, 0.65))
+		"delete":
+			_execute_world_delete(mouse_world)
+
+
+func _refresh_hud_platforms() -> void:
+	if hud == null:
+		return
+	var hud_items: Array = []
+	for u in units:
+		hud_items.append({"id": u["id"], "name": u["name"]})
+	var sel_id := String(selected_unit.get("id", "")) if not selected_unit.is_empty() else ""
+	hud.set_platforms(hud_items, sel_id)
+
+
+func _draw_spawn_preview() -> void:
+	if _spawn_mode == "":
+		return
+	var mouse_world := get_global_mouse_position()
+	match _spawn_mode:
+		"item":
+			if _spawn_entry == null:
+				return
+			var target := _find_platform_at_mouse()
+			if target.is_empty():
+				_spawn_preview.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+				var sz := Vector2(CELL_SIZE, CELL_SIZE)
+				for off in _spawn_entry.shape.get_cells():
+					var rect := Rect2(mouse_world + Vector2(off) * CELL_SIZE - sz * 0.5, sz)
+					_spawn_preview.draw_rect(rect, Color(0.95, 0.25, 0.25, 0.35), true)
+					_spawn_preview.draw_rect(rect, Color(1.0, 0.35, 0.35, 0.9), false, 2.0)
+				return
+			var plat = target["platform"]
+			var r = target["renderer"]
+			var cell: Vector2i = target["cell"]
+			var ok: bool = plat.can_place_entry(_spawn_entry, cell)
+			var fill := Color(0.2, 0.9, 0.35, 0.45) if ok else Color(0.95, 0.25, 0.25, 0.45)
+			var border := Color(0.35, 1.0, 0.5, 0.95) if ok else Color(1.0, 0.35, 0.35, 0.95)
+			_spawn_preview.draw_set_transform(r.global_position, r.global_rotation, Vector2.ONE)
+			for off in _spawn_entry.get_cells_at(cell):
+				var rect := Rect2(Vector2(off) * CELL_SIZE, Vector2(CELL_SIZE, CELL_SIZE))
+				_spawn_preview.draw_rect(rect, fill, true)
+				_spawn_preview.draw_rect(rect, border, false, 2.0)
+			_spawn_preview.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"preset":
+			var preset: Dictionary = registry.get_preset(_spawn_preset_id)
+			if preset.is_empty():
+				return
+			var psize: Dictionary = preset.get("platform", {})
+			var dims := Vector2(int(psize.get("width", 5)), int(psize.get("height", 7))) * CELL_SIZE
+			var rect := Rect2(mouse_world - dims * 0.5, dims)
+			_spawn_preview.draw_rect(rect, Color(0.35, 0.75, 1.0, 0.22), true)
+			_spawn_preview.draw_rect(rect, Color(0.55, 0.85, 1.0, 0.9), false, 2.5)
+		"asteroid":
+			var rad := float(_spawn_asteroid_cfg.get("radius", 380.0))
+			_spawn_preview.draw_circle(mouse_world, rad, Color(0.75, 0.65, 0.45, 0.16))
+			_spawn_preview.draw_arc(mouse_world, rad, 0.0, TAU, 64, Color(0.95, 0.80, 0.50, 0.85), 2.5)
+		"delete":
+			_draw_delete_preview(mouse_world)
+
+
+func _find_inventory_window_at_mouse() -> Dictionary:
+	if window_layer == null:
+		return {}
+	var mouse_screen := get_viewport().get_mouse_position()
+	var kids: Array = window_layer.get_children()
+	for i in range(kids.size() - 1, -1, -1):
+		var c = kids[i]
+		if c == admin_panel or not (c is Control) or not c.visible:
+			continue
+		if not c.has_method("hit_test") or not ("model" in c) or c.model == null:
+			continue
+		var hit: Dictionary = c.hit_test(mouse_screen)
+		if not hit.is_empty():
+			return {"window": c, "hit": hit}
+	return {}
+
+
+func _update_inv_spawn_highlight() -> bool:
+	if _spawn_mode == "item" and _spawn_entry == null:
+		_clear_inv_spawn_highlight()
+		return false
+	var inv_hit := _find_inventory_window_at_mouse()
+	if inv_hit.is_empty():
+		_clear_inv_spawn_highlight()
+		return false
+	var win = inv_hit["window"]
+	var hit: Dictionary = inv_hit["hit"]
+	if _hl_inv_win != null and _hl_inv_win != win and is_instance_valid(_hl_inv_win):
+		_hl_inv_win.clear_highlight()
+	if hit.get("zone", "") == "grid":
+		var inv_name := String(hit["inv"])
+		var cell: Vector2i = hit["cell"]
+		if _spawn_mode == "item":
+			var ok: bool = win.model.can_place(inv_name, _spawn_entry, cell)
+			var col := Color(0.2, 0.9, 0.35) if ok else Color(0.95, 0.25, 0.25)
+			win.set_highlight(inv_name, _spawn_entry.get_cells_at(cell), col)
+			_hl_inv_win = win
+		else:
+			var entry = win.model.get_grid(inv_name).get_entry_at(cell)
+			if entry != null:
+				win.set_highlight(inv_name, entry.get_cells_at(entry.origin), Color(1.0, 0.25, 0.25))
+				_hl_inv_win = win
+			else:
+				win.clear_highlight()
+				_hl_inv_win = null
+	else:
+		if is_instance_valid(win):
+			win.clear_highlight()
+		_hl_inv_win = null
+	return true
+
+
+func _clear_inv_spawn_highlight() -> void:
+	if _hl_inv_win != null and is_instance_valid(_hl_inv_win):
+		_hl_inv_win.clear_highlight()
+	_hl_inv_win = null
+
+
+func _execute_inventory_spawn(win, inv_name: String, cell: Vector2i) -> void:
+	if _spawn_entry == null or win == null or win.model == null:
+		return
+	var reason: String = win.model.get_reject_reason(inv_name, _spawn_entry, cell)
+	if reason != "":
+		if hud != null:
+			hud.show_status("Cannot place '%s' in '%s': %s" % [_spawn_entry.display_name, inv_name, reason], Color(1.0, 0.4, 0.4))
+		return
+	var orient: Dictionary = _spawn_entry.save_orientation()
+	win.model.place(inv_name, _spawn_entry, cell)
+	if window_layer != null:
+		window_layer.move_child(win, -1)
+	var fresh = registry.create_entry(_spawn_def_id)
+	if fresh != null:
+		fresh.restore_orientation(orient)
+		_spawn_entry = fresh
+	else:
+		_clear_spawn_mode()
+
+
+# ---------------------------------------------------------------- admin delete mode
+
+func _toggle_delete_mode() -> void:
+	if _spawn_mode == "delete":
+		_clear_spawn_mode()
+		return
+	_spawn_mode = "delete"
+	_spawn_entry = null
+	_spawn_def_id = ""
+	_spawn_preset_id = ""
+	_spawn_asteroid_cfg = {}
+	if world_input != null:
+		world_input.set_process_input(false)
+	if admin_panel != null:
+		admin_panel.set_spawn_status("DELETE: click target", true, true)
+	if hud != null:
+		hud.show_status("Admin DELETE: click item/module, empty platform cell, or asteroid (RMB/Esc cancel)", Color(1.0, 0.45, 0.45))
+
+
+func _find_asteroid_at_point(world_pos: Vector2):
+	for i in range(asteroids.size() - 1, -1, -1):
+		var ast = asteroids[i]
+		if is_instance_valid(ast) and world_pos.distance_to(ast.global_position) <= ast.radius:
+			return ast
+	return null
+
+
+func _resolve_world_delete_target(mouse_world: Vector2) -> Dictionary:
+	var p_hit := _find_platform_at_mouse()
+	if not p_hit.is_empty():
+		var plat = p_hit["platform"]
+		var r = p_hit["renderer"]
+		var cell: Vector2i = p_hit["cell"]
+		var module = plat.get_module_at(cell)
+		var has_wire: bool = plat.wire_layer.has_wire(cell)
+		if has_wire and (r.wire_view or module == null):
+			return {"kind": "wire", "unit": p_hit["unit"], "platform": plat, "renderer": r, "cell": cell}
+		if module != null:
+			return {"kind": "entry", "unit": p_hit["unit"], "platform": plat, "renderer": r, "entry": module}
+		return {"kind": "platform", "unit": p_hit["unit"], "platform": plat, "renderer": r}
+	var ast = _find_asteroid_at_point(mouse_world)
+	if ast != null:
+		return {"kind": "asteroid", "asteroid": ast}
+	return {}
+
+
+func _draw_delete_preview(mouse_world: Vector2) -> void:
+	var target := _resolve_world_delete_target(mouse_world)
+	if target.is_empty():
+		return
+	var fill := Color(1.0, 0.2, 0.2, 0.42)
+	var border := Color(1.0, 0.35, 0.35, 0.95)
+	match String(target["kind"]):
+		"wire":
+			var r = target["renderer"]
+			var cell: Vector2i = target["cell"]
+			_spawn_preview.draw_set_transform(r.global_position, r.global_rotation, Vector2.ONE)
+			var rect := Rect2(Vector2(cell) * CELL_SIZE, Vector2(CELL_SIZE, CELL_SIZE))
+			_spawn_preview.draw_rect(rect, fill, true)
+			_spawn_preview.draw_rect(rect, border, false, 2.0)
+			_spawn_preview.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"entry":
+			var r = target["renderer"]
+			var entry = target["entry"]
+			_spawn_preview.draw_set_transform(r.global_position, r.global_rotation, Vector2.ONE)
+			for c in entry.get_cells_at(entry.origin):
+				var rect := Rect2(Vector2(c) * CELL_SIZE, Vector2(CELL_SIZE, CELL_SIZE))
+				_spawn_preview.draw_rect(rect, fill, true)
+				_spawn_preview.draw_rect(rect, border, false, 2.0)
+			_spawn_preview.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"platform":
+			var r = target["renderer"]
+			var plat = target["platform"]
+			_spawn_preview.draw_set_transform(r.global_position, r.global_rotation, Vector2.ONE)
+			var rect := Rect2(Vector2.ZERO, Vector2(plat.width, plat.height) * CELL_SIZE)
+			_spawn_preview.draw_rect(rect, Color(1.0, 0.15, 0.15, 0.35), true)
+			_spawn_preview.draw_rect(rect, border, false, 3.0)
+			_spawn_preview.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"asteroid":
+			var ast = target["asteroid"]
+			_spawn_preview.draw_circle(ast.global_position, ast.radius, Color(1.0, 0.2, 0.2, 0.28))
+			_spawn_preview.draw_arc(ast.global_position, ast.radius, 0.0, TAU, 64, border, 3.0)
+
+
+func _execute_inventory_delete(win, inv_name: String, cell: Vector2i) -> void:
+	if win == null or win.model == null:
+		return
+	var entry = win.model.get_grid(inv_name).get_entry_at(cell)
+	if entry == null:
+		return
+	if _windows.has(entry.uid) and is_instance_valid(_windows[entry.uid]):
+		_close_window(_windows[entry.uid], entry.uid)
+	win.model.remove(inv_name, entry)
+	win.clear_highlight()
+	if _hl_inv_win == win:
+		_hl_inv_win = null
+	if hud != null:
+		hud.show_status("Deleted '%s' from inventory" % entry.display_name, Color(1.0, 0.55, 0.45))
+
+
+func _execute_world_delete(mouse_world: Vector2) -> void:
+	var target := _resolve_world_delete_target(mouse_world)
+	if target.is_empty():
+		return
+	match String(target["kind"]):
+		"wire":
+			var plat = target["platform"]
+			var cell: Vector2i = target["cell"]
+			plat.wire_layer.remove(cell)
+			if hud != null:
+				hud.show_status("Deleted wire at %s" % cell, Color(1.0, 0.55, 0.45))
+		"entry":
+			var plat = target["platform"]
+			var entry = target["entry"]
+			if _windows.has(entry.uid) and is_instance_valid(_windows[entry.uid]):
+				_close_window(_windows[entry.uid], entry.uid)
+			if active_docking_port == entry:
+				active_docking_port = null
+				if docking_window != null:
+					docking_window.hide()
+			plat.main_grid.remove(entry)
+			if hud != null:
+				hud.show_status("Deleted '%s'" % entry.display_name, Color(1.0, 0.55, 0.45))
+		"platform":
+			_delete_platform(target["unit"])
+		"asteroid":
+			var ast = target["asteroid"]
+			var a_name := String(ast.name)
+			asteroids.erase(ast)
+			ast.queue_free()
+			if hud != null:
+				hud.show_status("Deleted asteroid '%s'" % a_name, Color(1.0, 0.55, 0.45))
+
+
+func _delete_platform(unit: Dictionary) -> void:
+	var plat = unit["platform"]
+	var u_name := String(unit["name"])
+	# Close any open inventory windows belonging to entries on this platform
+	for e in plat.main_grid.get_entries():
+		if _windows.has(e.uid) and is_instance_valid(_windows[e.uid]):
+			_close_window(_windows[e.uid], e.uid)
+		if active_docking_port == e:
+			active_docking_port = null
+			if docking_window != null:
+				docking_window.hide()
+	# Cancel active dockings and break docked pairs referencing this platform
+	for i in range(active_dockings.size() - 1, -1, -1):
+		var task: Dictionary = active_dockings[i]
+		if task["leader_unit"] == unit or task["follower_unit"] == unit:
+			if is_instance_valid(task["follower_unit"]["shuttle"]):
+				task["follower_unit"]["shuttle"].docking_locked = false
+			active_dockings.remove_at(i)
+	for i in range(docked_pairs.size() - 1, -1, -1):
+		var pair: Dictionary = docked_pairs[i]
+		if pair["leader_unit"] == unit or pair["follower_unit"] == unit:
+			_break_docked_pair(i, false)
+	if world_input != null and world_input.has_method("remove_platform"):
+		world_input.remove_platform(plat)
+	units.erase(unit)
+	if is_instance_valid(unit["root"]):
+		unit["root"].queue_free()
+	if selected_unit == unit:
+		selected_unit = {}
+		if pilot_window != null:
+			pilot_window.hide()
+		if not units.is_empty():
+			_select_platform(units[0]["id"])
+		elif camera != null:
+			camera.clear_follow()
+	_refresh_hud_platforms()
+	if hud != null:
+		hud.show_status("Deleted platform '%s'" % u_name, Color(1.0, 0.55, 0.45))
