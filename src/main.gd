@@ -25,6 +25,10 @@ const DockingWindowScript = preload("res://src/ui/docking_window.gd")
 const DockingModel = preload("res://src/space/docking_model.gd")
 const FlightModelScript = preload("res://src/space/flight_model.gd")
 const AsteroidScript = preload("res://src/space/asteroid.gd")
+const ConveyorSystem = preload("res://src/simulation/conveyor_system.gd")
+const ProductionSystem = preload("res://src/simulation/production_system.gd")
+const RecipeWindowScript = preload("res://src/ui/recipe_window.gd")
+const FilterWindowScript = preload("res://src/ui/filter_window.gd")
 
 const CAMERA_RADIUS := 420.0
 const CELL_SIZE := 32.0
@@ -43,6 +47,8 @@ var _bus = null
 var pilot_window = null
 var docking_window = null
 var active_docking_port = null
+var recipe_window = null
+var filter_window = null
 
 ## All spawned platforms (shuttles / stations) and the currently selected one.
 var units: Array = []
@@ -85,13 +91,15 @@ func _ready() -> void:
 	_bus.pilot_open_requested.connect(_open_pilot_window)
 	_bus.docking_open_requested.connect(_open_docking_window)
 	_bus.inventory_open_requested.connect(_open_inventory_window)
+	_bus.filter_open_requested.connect(_open_filter_window)
 
 	world_input = WorldInputScript.new()
 	world_input.name = "WorldInput"
 	add_child(world_input)
 	world_input.setup(null, null, registry, window_layer, hud)
 
-	_spawn_asteroid("Asteroid_1", Vector2(180, 740), 480.0, 80)
+	_spawn_asteroid("Asteroid_Iron", Vector2(180, 740), 420.0, 80, "iron_ore")
+	_spawn_asteroid("Asteroid_Copper", Vector2(-780, 680), 380.0, 80, "copper_ore")
 
 	_spawn_shuttle("shuttle_1", "Shuttle 1", "starter_shuttle", Vector2.ZERO)
 	_spawn_shuttle("shuttle_2", "Shuttle 2", "starter_shuttle_b", Vector2(360, 0))
@@ -118,11 +126,11 @@ func _ready() -> void:
 		_refresh_camera_input()
 
 
-func _spawn_asteroid(a_name: String, pos: Vector2, p_radius: float, p_max_ore: int) -> void:
+func _spawn_asteroid(a_name: String, pos: Vector2, p_radius: float, p_max_ore: int, p_ore_id: String = "iron_ore") -> void:
 	var ast = AsteroidScript.new()
 	ast.name = a_name
 	ast.position = pos
-	ast.setup(p_radius, p_max_ore, "ore")
+	ast.setup(p_radius, p_max_ore, p_ore_id)
 	ast.depleted.connect(func(node): asteroids.erase(node))
 	add_child(ast)
 	asteroids.append(ast)
@@ -151,6 +159,8 @@ func _spawn_shuttle(id: String, display_name: String, preset_id: String, spawn_p
 	ticker.add_system(power)
 	ticker.add_system(AdjacencyRules.new())
 	ticker.add_system(MiningSystem.new(registry, power, _resolve_laser_target))
+	ticker.add_system(ProductionSystem.new(registry, power))
+	ticker.add_system(ConveyorSystem.new())
 
 	world_input.add_platform(platform, renderer)
 
@@ -425,22 +435,47 @@ func _step_docking(delta: float) -> void:
 
 
 func _sync_docked_followers() -> void:
+	# Remove broken links first.
 	for i in range(docked_pairs.size() - 1, -1, -1):
 		var pair: Dictionary = docked_pairs[i]
 		var lu: Dictionary = pair["leader_unit"]
 		var fu: Dictionary = pair["follower_unit"]
 		var lp = pair["leader_port"]
 		var fp = pair["follower_port"]
-		# Break link automatically if either port was dragged away / removed
 		if not lu["platform"].main_grid.has_entry(lp) or not fu["platform"].main_grid.has_entry(fp):
 			_break_docked_pair(i, false)
-			continue
-		var ls = lu["shuttle"]
-		var fs = fu["shuttle"]
-		var rel_pos: Vector2 = pair["rel_pos"]
-		var rel_rot: float = float(pair["rel_rot"])
-		fs.global_position = ls.global_position + rel_pos.rotated(ls.global_rotation)
-		fs.global_rotation = ls.global_rotation + rel_rot
+
+	if docked_pairs.is_empty():
+		return
+
+	# Find root platforms (never appear as follower_unit) and propagate transforms via BFS.
+	var follower_plats: Array = []
+	for pair in docked_pairs:
+		follower_plats.append(pair["follower_unit"]["platform"])
+
+	var queue: Array = []
+	for pair in docked_pairs:
+		var lp = pair["leader_unit"]["platform"]
+		if not follower_plats.has(lp) and not queue.has(lp):
+			queue.append(lp)
+
+	var visited: Array = queue.duplicate()
+	while not queue.is_empty():
+		var cur_plat = queue.pop_front()
+		for pair in docked_pairs:
+			if pair["leader_unit"]["platform"] != cur_plat:
+				continue
+			var fu: Dictionary = pair["follower_unit"]
+			var fp = fu["platform"]
+			var ls = pair["leader_unit"]["shuttle"]
+			var fs = fu["shuttle"]
+			var rel_pos: Vector2 = pair["rel_pos"]
+			var rel_rot: float = float(pair["rel_rot"])
+			fs.global_position = ls.global_position + rel_pos.rotated(ls.global_rotation)
+			fs.global_rotation = ls.global_rotation + rel_rot
+			if not visited.has(fp):
+				visited.append(fp)
+				queue.append(fp)
 
 
 func _is_port_docked(port) -> bool:
@@ -510,12 +545,25 @@ func _start_dock_alignment(unit_a: Dictionary, port_a, unit_b: Dictionary, port_
 	var follower_unit := unit_b
 	var follower_port = port_b
 
+	var a_static: bool = unit_a["platform"].cluster_has_static()
+	var b_static: bool = unit_b["platform"].cluster_has_static()
+	if a_static and b_static:
+		port_a.state["docking_status"] = "blocked"
+		port_b.state["docking_status"] = "blocked"
+		return false
+
+	var a_docked: bool = unit_a["platform"].is_docked()
+	var b_docked: bool = unit_b["platform"].is_docked()
 	var mass_a: float = unit_a["shuttle"].mass
 	var mass_b: float = unit_b["shuttle"].mass
 	var a_leads := true
-	if unit_b["platform"].is_static and not unit_a["platform"].is_static:
+	if b_static and not a_static:
 		a_leads = false
-	elif unit_a["platform"].is_static and not unit_b["platform"].is_static:
+	elif a_static and not b_static:
+		a_leads = true
+	elif b_docked and not a_docked:
+		a_leads = false
+	elif a_docked and not b_docked:
 		a_leads = true
 	elif not is_equal_approx(mass_a, mass_b):
 		a_leads = mass_a > mass_b
@@ -548,8 +596,13 @@ func _start_dock_alignment(unit_a: Dictionary, port_a, unit_b: Dictionary, port_
 		port_b.state["docking_status"] = "blocked"
 		return false
 
-	# Stop autopilot/manual control on the moving smaller ship while aligning
-	# and properly release the camera back to free WASD mode.
+	_set_piloting(false, follower_unit)
+	_reparent_cluster_root(follower_unit)
+	var follower_cluster: Array = follower_unit["platform"].get_docked_cluster()
+	for u in units:
+		if follower_cluster.has(u["platform"]):
+			_set_piloting(false, u)
+	fs.docking_locked = true
 	_set_piloting(false, follower_unit)
 	fs.docking_locked = true
 	port_a.state["docking_status"] = "approaching"
@@ -977,11 +1030,18 @@ func _refresh_pilot_menu() -> void:
 
 
 func _open_inventory_window(entry) -> void:
-	if entry == null or not entry.has_inventory():
+	if entry == null:
+		return
+	if ProductionSystem.is_machine(entry) and not ProductionSystem.is_auto_recipe(entry):
+		if String(entry.state.get("recipe_id", "")) == "":
+			_open_recipe_window(entry)
+			return
+	if not entry.has_inventory():
 		return
 	var uid: int = entry.uid
 	if _windows.has(uid) and is_instance_valid(_windows[uid]):
 		window_layer.move_child(_windows[uid], -1)
+		_refresh_window_recipe(entry)
 		return
 	var win: Control = InventoryWindowScript.new()
 	win.name = "Window_%s_%d" % [entry.def_id, uid]
@@ -990,9 +1050,93 @@ func _open_inventory_window(entry) -> void:
 	var n: int = _windows.size()
 	win.position = Vector2(440 + 28 * (n % 6), 60 + 28 * (n % 6))
 	win.close_requested.connect(_close_window.bind(uid))
+	win.recipe_change_requested.connect(_open_recipe_window)
 	_windows[uid] = win
+	_refresh_window_recipe(entry)
+
+
+func _refresh_window_recipe(entry) -> void:
+	if entry == null or not _windows.has(entry.uid):
+		return
+	var win = _windows[entry.uid]
+	if not is_instance_valid(win) or not win.has_method("set_recipe_label"):
+		return
+	var rid := String(entry.state.get("recipe_id", ""))
+	if rid == "":
+		win.set_recipe_label("")
+		return
+	for r in registry.get_crafting_recipes():
+		if String(r.get("id", "")) == rid:
+			win.set_recipe_label(String(r.get("display_name", rid)))
+			return
+	win.set_recipe_label(rid)
+
+
+func _open_recipe_window(entry) -> void:
+	if recipe_window == null:
+		recipe_window = RecipeWindowScript.new()
+		recipe_window.name = "RecipeWindow"
+		window_layer.add_child(recipe_window)
+		recipe_window.position = Vector2(460, 140)
+		recipe_window.recipe_selected.connect(_on_recipe_selected)
+		recipe_window.close_requested.connect(func(): recipe_window.hide())
+	recipe_window.setup(entry, registry.get_crafting_recipes())
+	recipe_window.show()
+	window_layer.move_child(recipe_window, -1)
+
+
+func _on_recipe_selected(machine, recipe_id: String) -> void:
+	if machine == null:
+		return
+	machine.state["recipe_id"] = recipe_id
+	if recipe_window != null:
+		recipe_window.hide()
+	_open_inventory_window(machine)
 
 
 func _close_window(win: Control, uid: int) -> void:
 	_windows.erase(uid)
 	win.queue_free()
+
+
+func _reparent_cluster_root(root_unit: Dictionary) -> void:
+	var visited: Array = [root_unit["platform"]]
+	var queue: Array = [root_unit["platform"]]
+	while not queue.is_empty():
+		var cur_plat = queue.pop_front()
+		for i in docked_pairs.size():
+			var pair: Dictionary = docked_pairs[i]
+			var lp = pair["leader_unit"]["platform"]
+			var fp = pair["follower_unit"]["platform"]
+			if lp == cur_plat and not visited.has(fp):
+				visited.append(fp)
+				queue.append(fp)
+			elif fp == cur_plat and not visited.has(lp):
+				var new_leader: Dictionary = pair["follower_unit"]
+				var new_follower: Dictionary = pair["leader_unit"]
+				var old_lp = pair["leader_port"]
+				var old_fp = pair["follower_port"]
+				var ls = new_leader["shuttle"]
+				var fs = new_follower["shuttle"]
+				pair["leader_unit"] = new_leader
+				pair["follower_unit"] = new_follower
+				pair["leader_port"] = old_fp
+				pair["follower_port"] = old_lp
+				pair["rel_pos"] = (fs.global_position - ls.global_position).rotated(-ls.global_rotation)
+				pair["rel_rot"] = wrapf(fs.global_rotation - ls.global_rotation, -PI, PI)
+				docked_pairs[i] = pair
+				visited.append(lp)
+				queue.append(lp)
+
+func _open_filter_window(entry) -> void:
+	if entry == null:
+		return
+	if filter_window == null:
+		filter_window = FilterWindowScript.new()
+		filter_window.name = "FilterWindow"
+		window_layer.add_child(filter_window)
+		filter_window.position = Vector2(460, 140)
+		filter_window.close_requested.connect(func(): filter_window.hide())
+	filter_window.setup(entry, registry)
+	filter_window.show()
+	window_layer.move_child(filter_window, -1)

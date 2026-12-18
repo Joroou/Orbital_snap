@@ -15,6 +15,10 @@ extends RefCounted
 
 const AdjacencyRules = preload("res://src/simulation/adjacency_rules.gd")
 
+const PortSystem = preload("res://src/simulation/port_system.gd")
+
+const ConveyorSystem = preload("res://src/simulation/conveyor_system.gd")
+
 const STATUS_IDLE := "idle"
 const STATUS_NO_TARGET := "no_target"
 const STATUS_PAUSED := "paused"
@@ -75,6 +79,18 @@ static func count_stored(module) -> int:
 		n += module.inventory.get_grid(inv_name).get_entry_count()
 	return n
 
+static func is_output_full(laser) -> bool:
+	if laser == null or laser.inventory == null:
+		return true
+	for inv_name in laser.inventory.get_names():
+		var g = laser.inventory.get_grid(inv_name)
+		for y in g.height:
+			for x in g.width:
+				if g.get_entry_at(Vector2i(x, y)) == null:
+					return false
+	return true
+
+
 
 func tick(platform, dt: float) -> void:
 	if platform == null:
@@ -106,7 +122,7 @@ func tick_laser(platform, laser, dt: float) -> void:
 	if not bool(laser.state.get("mining", false)):
 		laser.state["mining_lost_timer"] = 0.0
 		laser.state["mining_target"] = null
-		if count_stored(laser) > 0:
+		if is_output_full(laser):
 			laser.state["mining_status"] = STATUS_OUTPUT_FULL
 			return
 		if target_resolver.is_valid() and not has_valid_target:
@@ -151,10 +167,14 @@ func tick_laser(platform, laser, dt: float) -> void:
 		laser.state["mining_target"] = null
 
 		var want := maxi(int(laser.def["mining"].get("output_count", 1)), 1)
+		var out_id := String(laser.def["mining"].get("output", "iron_ore"))
 		var taken := want
 		if asteroid != null and is_instance_valid(asteroid):
+			if "ore_id" in asteroid and String(asteroid.ore_id) != "":
+				out_id = String(asteroid.ore_id)
 			taken = asteroid.extract_ore(want)
 		laser.state["pending_output"] = taken
+		laser.state["pending_ore_id"] = out_id
 		_deliver_pending(laser)
 		if int(laser.state["pending_output"]) > 0:
 			laser.state["mining_status"] = STATUS_OUTPUT_FULL
@@ -162,23 +182,19 @@ func tick_laser(platform, laser, dt: float) -> void:
 			laser.state["mining_status"] = STATUS_IDLE
 
 
-## Pushes every ore stored in the laser into adjacent containers/conveyors.
-## Returns the number of moved entries.
+## Pushes every ore stored in the laser through its output port into any
+## connected conveyor or module whose facing port is input or universal.
 func unload_ore(platform, laser) -> int:
 	if laser.inventory == null:
 		return 0
 	var targets: Array = []
-	for n in _adjacency.get_neighbors(platform, laser):
-		var ok := false
-		for t in OUTPUT_TAGS:
-			if n.has_tag(t):
-				ok = true
-				break
-		if ok and n.has_inventory():
+	for n in PortSystem.get_connected_outputs(platform, laser):
+		if ConveyorSystem.can_accept_target(n):
 			targets.append(n)
 	if targets.is_empty():
 		return 0
 	var moved := 0
+	var touched_belt := false
 	for inv_name in laser.inventory.get_names():
 		for ore in laser.inventory.get_entries(inv_name).duplicate():
 			if not ore.has_tag("ore"):
@@ -187,20 +203,25 @@ func unload_ore(platform, laser) -> int:
 			laser.inventory.remove(inv_name, ore)
 			var stored := false
 			for t in targets:
-				if t.inventory.store(ore)["ok"]:
+				if ConveyorSystem.try_insert_item(t, ore):
 					stored = true
+					if ConveyorSystem.is_conveyor(t):
+						touched_belt = true
 					break
 			if stored:
 				moved += 1
 			else:
 				laser.inventory.place(inv_name, ore, old_pos)
+	if touched_belt:
+		platform.main_grid.changed.emit()
 	return moved
 
 
 func _deliver_pending(laser) -> void:
 	if registry == null or laser.inventory == null:
 		return
-	var out_id := String(laser.def["mining"].get("output", "ore"))
+	var default_id := String(laser.def["mining"].get("output", "iron_ore"))
+	var out_id := String(laser.state.get("pending_ore_id", default_id))
 	while int(laser.state.get("pending_output", 0)) > 0:
 		var item = registry.create_entry(out_id)
 		if item == null or not laser.inventory.store(item)["ok"]:

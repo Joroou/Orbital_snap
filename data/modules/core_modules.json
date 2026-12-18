@@ -7,6 +7,20 @@
 			"color": "#6b7a8f",
 			"tags": ["module", "container"],
 			"layer": "main",
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "universal" },
+				{ "cell": [1, 0], "dir": "up", "type": "universal" },
+				{ "cell": [2, 0], "dir": "up", "type": "universal" },
+				{ "cell": [0, 2], "dir": "down", "type": "universal" },
+				{ "cell": [1, 2], "dir": "down", "type": "universal" },
+				{ "cell": [2, 2], "dir": "down", "type": "universal" },
+				{ "cell": [0, 0], "dir": "left", "type": "universal" },
+				{ "cell": [0, 1], "dir": "left", "type": "universal" },
+				{ "cell": [0, 2], "dir": "left", "type": "universal" },
+				{ "cell": [2, 0], "dir": "right", "type": "universal" },
+				{ "cell": [2, 1], "dir": "right", "type": "universal" },
+				{ "cell": [2, 2], "dir": "right", "type": "universal" }
+			],
 			"inventories": {
 				"main": { "width": 5, "height": 7, "allow_tags": [], "deny_tags": ["container"] }
 			}
@@ -19,7 +33,10 @@
 			"tags": ["module", "laser"],
 			"layer": "main",
 			"power_consumption": 5.0,
-			"mining": { "duration": 30.0, "range": 260.0, "output": "ore", "output_count": 1 },
+			"mining": { "duration": 30.0, "range": 260.0, "output": "iron_ore", "output_count": 1 },
+			"ports": [
+				{ "cell": [1, 0], "dir": "up", "type": "output" }
+			],
 			"inventories": {
 				"main": { "width": 3, "height": 2, "allow_tags": ["ore"], "deny_tags": [] }
 			}

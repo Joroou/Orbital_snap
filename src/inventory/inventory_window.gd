@@ -6,6 +6,7 @@ extends Control
 ## The window itself only handles moving by its title bar and the close button.
 
 signal close_requested(window)
+signal recipe_change_requested(entry)
 
 const PlaceholderTextures = preload("res://src/grid/placeholder_textures.gd")
 
@@ -15,12 +16,15 @@ const PAD := 8
 const LABEL_H := 16
 const MIN_W := 150
 const TOP_LIMIT := 34
+const MID_FABRICATOR_W := 120
+const MID_SMELTER_W := 48
 
 const C_BG := Color(0.10, 0.12, 0.17, 0.97)
 const C_TITLE := Color(0.22, 0.28, 0.40)
 const C_BORDER := Color(0.45, 0.52, 0.68)
 const C_CELL_A := Color(0.14, 0.17, 0.23)
 const C_CELL_B := Color(0.17, 0.21, 0.28)
+
 
 ## GridEntry that owns the shown inventory (container / module).
 var owner_entry = null
@@ -34,6 +38,9 @@ var _hl_cells: Array[Vector2i] = []
 var _hl_color: Color = Color.TRANSPARENT
 var _moving: bool = false
 var _close_btn: Button = null
+var _mid_rect: Rect2 = Rect2()
+var _recipe_btn: Button = null
+var _recipe_label_text: String = ""
 
 
 func setup(entry) -> void:
@@ -50,6 +57,19 @@ func setup(entry) -> void:
 	_close_btn.position = Vector2(size.x - 26, 3)
 	_close_btn.pressed.connect(_on_close_pressed)
 	add_child(_close_btn)
+	if owner_entry.has_tag("fabricator") and _mid_rect.size.x > 0:
+		_recipe_btn = Button.new()
+		_recipe_btn.text = "Recipe..."
+		_recipe_btn.focus_mode = Control.FOCUS_NONE
+		_recipe_btn.size = Vector2(_mid_rect.size.x - 16, 24)
+		_recipe_btn.position = Vector2(_mid_rect.position.x + 8, _mid_rect.end.y - 26)
+		_recipe_btn.pressed.connect(func(): recipe_change_requested.emit(owner_entry))
+		add_child(_recipe_btn)
+	queue_redraw()
+
+
+func set_recipe_label(text: String) -> void:
+	_recipe_label_text = text
 	queue_redraw()
 
 
@@ -63,9 +83,27 @@ func _on_model_changed(_inv_name: String) -> void:
 
 func _layout() -> void:
 	_grid_rects.clear()
+	_mid_rect = Rect2()
+	var names: Array = model.get_names()
+	var is_dual_machine: bool = names.size() == 2 and names.has("input") and names.has("output")
+	if is_dual_machine:
+		var g_in = model.get_grid("input")
+		var g_out = model.get_grid("output")
+		var mid_w: int = MID_FABRICATOR_W if owner_entry.has_tag("fabricator") else MID_SMELTER_W
+		var y_top: int = TITLE_H + PAD
+		var r_in := Rect2(PAD, y_top + LABEL_H, g_in.width * CELL, g_in.height * CELL)
+		var r_mid := Rect2(r_in.end.x, y_top + LABEL_H, mid_w, maxi(g_in.height, g_out.height) * CELL)
+		var r_out := Rect2(r_mid.end.x, y_top + LABEL_H, g_out.width * CELL, g_out.height * CELL)
+		_grid_rects["input"] = r_in
+		_grid_rects["output"] = r_out
+		_mid_rect = r_mid
+		size = Vector2(int(r_out.end.x) + PAD, int(maxi(r_in.end.y, r_out.end.y)) + PAD)
+		custom_minimum_size = size
+		return
+
 	var y: int = TITLE_H + PAD
 	var w: int = MIN_W
-	for n in model.get_names():
+	for n in names:
 		var g = model.get_grid(n)
 		var r := Rect2(PAD, y + LABEL_H, g.width * CELL, g.height * CELL)
 		_grid_rects[n] = r
@@ -133,6 +171,18 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, size.x, TITLE_H), C_TITLE)
 	draw_rect(Rect2(Vector2.ZERO, size), C_BORDER, false, 2.0)
 	draw_string(font, Vector2(PAD, 18), String(owner_entry.display_name), HORIZONTAL_ALIGNMENT_LEFT, size.x - 40.0, 14, Color.WHITE)
+	if _mid_rect.size.x > 0:
+		var mid_bg := Color(0.12, 0.15, 0.21, 0.9)
+		draw_rect(_mid_rect.grow(-4), mid_bg)
+		if owner_entry.has_tag("fabricator"):
+			var lbl := _recipe_label_text if _recipe_label_text != "" else "No recipe"
+			draw_string(font, Vector2(_mid_rect.position.x + 6, _mid_rect.position.y + 18), "Recipe:",
+					HORIZONTAL_ALIGNMENT_CENTER, _mid_rect.size.x - 12, 11, Color(0.7, 0.78, 0.9))
+			draw_string(font, Vector2(_mid_rect.position.x + 6, _mid_rect.position.y + 34), lbl,
+					HORIZONTAL_ALIGNMENT_CENTER, _mid_rect.size.x - 12, 11, Color(1.0, 0.92, 0.5))
+		else:
+			draw_string(font, Vector2(_mid_rect.position.x, _mid_rect.position.y + _mid_rect.size.y * 0.5 + 4), "->",
+					HORIZONTAL_ALIGNMENT_CENTER, _mid_rect.size.x, 14, Color(0.75, 0.82, 0.92))
 	for n in _grid_rects.keys():
 		var r: Rect2 = _grid_rects[n]
 		var g = model.get_grid(n)

@@ -31,6 +31,46 @@
 			"color": "#9c6b3f",
 			"tags": ["ore", "resource"],
 			"price": 1
+		},
+		"iron_ore": {
+			"display_name": "Iron Ore",
+			"description": "Raw iron ore. Smelt two into one iron ingot.",
+			"shape": ["X"],
+			"color": "#8e99a6",
+			"tags": ["ore", "resource", "iron"],
+			"price": 1
+		},
+		"copper_ore": {
+			"display_name": "Copper Ore",
+			"description": "Raw copper ore. Smelt two into one copper ingot.",
+			"shape": ["X"],
+			"color": "#c87545",
+			"tags": ["ore", "resource", "copper"],
+			"price": 1
+		},
+		"iron_ingot": {
+			"display_name": "Iron Ingot",
+			"description": "Refined iron ingot.",
+			"shape": ["X"],
+			"color": "#cfd6df",
+			"tags": ["ingot", "resource", "iron"],
+			"price": 3
+		},
+		"copper_ingot": {
+			"display_name": "Copper Ingot",
+			"description": "Refined copper ingot.",
+			"shape": ["X"],
+			"color": "#e08a52",
+			"tags": ["ingot", "resource", "copper"],
+			"price": 3
+		},
+		"iron_plate": {
+			"display_name": "Iron Plate",
+			"description": "Basic structural plate pressed from an iron ingot.",
+			"shape": ["X"],
+			"color": "#a8b4c4",
+			"tags": ["plate", "resource", "iron"],
+			"price": 4
 		}
 	}
 }

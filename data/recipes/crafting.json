@@ -1,3 +1,31 @@
 {
-	"recipes": []
+	"recipes": [
+		{
+			"id": "smelt_iron",
+			"station": "smelter",
+			"display_name": "Iron Ingot",
+			"duration": 10.0,
+			"power_consumption": 5.0,
+			"inputs": [{ "item": "iron_ore", "count": 2 }],
+			"outputs": [{ "item": "iron_ingot", "count": 1 }]
+		},
+		{
+			"id": "smelt_copper",
+			"station": "smelter",
+			"display_name": "Copper Ingot",
+			"duration": 10.0,
+			"power_consumption": 5.0,
+			"inputs": [{ "item": "copper_ore", "count": 2 }],
+			"outputs": [{ "item": "copper_ingot", "count": 1 }]
+		},
+		{
+			"id": "make_iron_plate",
+			"station": "fabricator",
+			"display_name": "Iron Plate",
+			"duration": 10.0,
+			"power_consumption": 5.0,
+			"inputs": [{ "item": "iron_ingot", "count": 1 }],
+			"outputs": [{ "item": "iron_plate", "count": 1 }]
+		}
+	]
 }

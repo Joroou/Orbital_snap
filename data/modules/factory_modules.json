@@ -1,3 +1,88 @@
 {
-	"modules": {}
+	"modules": {
+		"conveyor_t1": {
+			"display_name": "Conveyor T1",
+			"description": "Moves 1 item forward every 10 ticks. Drag an item off the belt, or drag the empty belt.",
+			"shape": ["X"],
+			"color": "#5c6b7a",
+			"tags": ["module", "conveyor"],
+			"layer": "main",
+			"conveyor": { "capacity": 1, "interval_ticks": 10 },
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "output" },
+				{ "cell": [0, 0], "dir": "down", "type": "input" },
+				{ "cell": [0, 0], "dir": "left", "type": "input" },
+				{ "cell": [0, 0], "dir": "right", "type": "input" }
+			],
+			"inventories": {}
+		},
+		"conveyor_t2": {
+			"display_name": "Conveyor T2",
+			"description": "Fast belt (capacity 2). Moves up to 2 items forward every 10 ticks.",
+			"shape": ["X"],
+			"color": "#3e8fa8",
+			"tags": ["module", "conveyor"],
+			"layer": "main",
+			"conveyor": { "capacity": 2, "interval_ticks": 10 },
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "output" },
+				{ "cell": [0, 0], "dir": "down", "type": "input" },
+				{ "cell": [0, 0], "dir": "left", "type": "input" },
+				{ "cell": [0, 0], "dir": "right", "type": "input" }
+			],
+			"inventories": {}
+		},
+		"conveyor_filter": {
+			"display_name": "Filter Belt",
+			"description": "Conveyor filter. Double-click to select which items pass through.",
+			"shape": ["X"],
+			"color": "#8b5ca8",
+			"tags": ["module", "conveyor", "conveyor_filter"],
+			"layer": "main",
+			"conveyor": { "capacity": 1, "interval_ticks": 10 },
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "output" },
+				{ "cell": [0, 0], "dir": "down", "type": "input" },
+				{ "cell": [0, 0], "dir": "left", "type": "input" },
+				{ "cell": [0, 0], "dir": "right", "type": "input" }
+			],
+			"inventories": {}
+		},
+		"smelter_t1": {
+			"display_name": "Smelter",
+			"description": "Smelts 2 ore into 1 ingot every 10s (5 energy). Input: bottom, Output: top.",
+			"shape": ["X", "X"],
+			"color": "#b85a36",
+			"tags": ["module", "smelter", "machine"],
+			"layer": "main",
+			"power_consumption": 5.0,
+			"production": { "station": "smelter", "auto_recipe": true },
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "output" },
+				{ "cell": [0, 1], "dir": "down", "type": "input" }
+			],
+			"inventories": {
+				"input": { "width": 3, "height": 2, "allow_tags": ["ore"], "deny_tags": [] },
+				"output": { "width": 3, "height": 2, "allow_tags": ["ingot"], "deny_tags": [] }
+			}
+		},
+		"fabricator_t1": {
+			"display_name": "Fabricator T1",
+			"description": "Crafts T1 items (10s, 5 energy). First open selects recipe. Input: bottom, Output: top.",
+			"shape": ["X", "X"],
+			"color": "#4f6f9e",
+			"tags": ["module", "fabricator", "machine"],
+			"layer": "main",
+			"power_consumption": 5.0,
+			"production": { "station": "fabricator", "auto_recipe": false },
+			"ports": [
+				{ "cell": [0, 0], "dir": "up", "type": "output" },
+				{ "cell": [0, 1], "dir": "down", "type": "input" }
+			],
+			"inventories": {
+				"input": { "width": 3, "height": 2, "allow_tags": ["resource"], "deny_tags": [] },
+				"output": { "width": 3, "height": 2, "allow_tags": ["resource"], "deny_tags": [] }
+			}
+		},
+	}
 }

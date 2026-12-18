@@ -19,6 +19,7 @@ const EventBus = preload("res://src/core/event_bus.gd")
 const ItemInteraction = preload("res://src/inventory/item_interaction.gd")
 const PlaceholderTextures = preload("res://src/grid/placeholder_textures.gd")
 const EntryStatus = preload("res://src/ui/entry_status.gd")
+const ConveyorSystem = preload("res://src/simulation/conveyor_system.gd")
 
 const CELL := 32
 const DRAG_THRESHOLD := 5.0
@@ -199,6 +200,8 @@ func _on_press(event: InputEventMouseButton) -> void:
 			_bus.docking_open_requested.emit(module)
 		elif module != null and module.has_inventory():
 			_bus.inventory_open_requested.emit(module)
+		elif module != null and module.has_tag("conveyor_filter"):
+			_bus.filter_open_requested.emit(module)
 		return
 	if wire_wins:
 		_pending = {"type": "wire", "platform": p, "cell": cell, "press": mouse}
@@ -243,6 +246,13 @@ func _start_world_drag(p: Dictionary) -> void:
 	var cell: Vector2i = p["cell"]
 	if p["type"] == "module":
 		var e = p["entry"]
+		if ConveyorSystem.is_conveyor(e) and not ConveyorSystem.is_empty(e):
+			var item = ConveyorSystem.pop_last_item(e)
+			if item != null:
+				plat.main_grid.changed.emit()
+				_begin_drag(item, null, "", Vector2i.ZERO, Vector2i(-1, -1), plat)
+				_src["conveyor"] = e
+			return
 		if plat.main_grid.has_entry(e):
 			_begin_drag(e, plat.world_inventory, "main", cell - e.origin, Vector2i(-1, -1), plat)
 	else:
@@ -441,6 +451,13 @@ func _cancel_drag() -> void:
 
 func _return_to_origin() -> void:
 	var e = _held
+	var belt = _src.get("conveyor", null)
+	if belt != null:
+		ConveyorSystem.push_back_item(belt, e)
+		var p = _src.get("platform", null)
+		if p != null:
+			p.main_grid.changed.emit()
+		return
 	if _src["wire_cell"].x >= 0:
 		var wc: Vector2i = _src["wire_cell"]
 		var p = _src["platform"]

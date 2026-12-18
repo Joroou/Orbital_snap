@@ -18,6 +18,9 @@ signal entry_placed(entry, grid_name: String)
 signal placement_rejected(entry, reason: String)
 ## Item-on-item recipe executed.
 signal interaction_resolved(tool_entry, target_entry, results: Array)
+## A conveyor filter was double-clicked: open its filter menu (V0.6).
+signal filter_open_requested(entry)
+
 
 static var _instance: RefCounted = null
 

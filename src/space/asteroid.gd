@@ -49,8 +49,19 @@ func extract_ore(amount: int) -> int:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, radius, Color(0.36, 0.34, 0.32))
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(0.58, 0.55, 0.50), 2.5)
-	draw_circle(Vector2(-radius * 0.28, -radius * 0.18), radius * 0.16, Color(0.55, 0.42, 0.26))
-	draw_circle(Vector2(radius * 0.24, radius * 0.22), radius * 0.14, Color(0.55, 0.42, 0.26))
-	draw_circle(Vector2(radius * 0.12, -radius * 0.34), radius * 0.10, Color(0.55, 0.42, 0.26))
+	var base := Color(0.36, 0.34, 0.32)
+	var rim := Color(0.58, 0.55, 0.50)
+	var vein := Color(0.55, 0.42, 0.26)
+	if ore_id == "iron_ore":
+		base = Color(0.30, 0.34, 0.40)
+		rim = Color(0.56, 0.62, 0.70)
+		vein = Color(0.72, 0.78, 0.86)
+	elif ore_id == "copper_ore":
+		base = Color(0.36, 0.30, 0.26)
+		rim = Color(0.68, 0.46, 0.32)
+		vein = Color(0.84, 0.48, 0.26)
+	draw_circle(Vector2.ZERO, radius, base)
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, rim, 2.5)
+	draw_circle(Vector2(-radius * 0.28, -radius * 0.18), radius * 0.16, vein)
+	draw_circle(Vector2(radius * 0.24, radius * 0.22), radius * 0.14, vein)
+	draw_circle(Vector2(radius * 0.12, -radius * 0.34), radius * 0.10, vein)

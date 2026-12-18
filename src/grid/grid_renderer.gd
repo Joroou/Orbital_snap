@@ -148,8 +148,19 @@ func _draw() -> void:
 		draw_texture_rect(PlaceholderTextures.get_entry_texture(e), rect, false, Color(1, 1, 1, alpha))
 		if not wire_view:
 			PlaceholderTextures.draw_label(self, e, rect)
-			if e.has_inventory():
-				# small "has inventory" marker (double-click opens it)
+			if e.has_tag("conveyor"):
+				var belt_items: Array = e.state.get("items", [])
+				if belt_items.size() == 1:
+					var it = belt_items[0]
+					var ir := Rect2(rect.position + Vector2(8, 8), Vector2(16, 16))
+					draw_texture_rect(PlaceholderTextures.get_entry_texture(it), ir, false)
+				elif belt_items.size() >= 2:
+					for idx in mini(belt_items.size(), 2):
+						var it = belt_items[idx]
+						var offset := Vector2(3, 9) if idx == 0 else Vector2(15, 9)
+						var ir := Rect2(rect.position + offset, Vector2(14, 14))
+						draw_texture_rect(PlaceholderTextures.get_entry_texture(it), ir, false)
+			elif e.has_inventory():
 				draw_rect(Rect2(rect.end.x - 12, rect.position.y + 4, 8, 8), Color(1, 1, 1, 0.85))
 				draw_rect(Rect2(rect.end.x - 11, rect.position.y + 5, 6, 6), Color(0.1, 0.1, 0.15, 0.9))
 
