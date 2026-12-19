@@ -54,15 +54,15 @@ func global_to_cell(p: Vector2) -> Vector2i:
 
 
 func in_platform(cell: Vector2i) -> bool:
-	return platform != null and cell.x >= 0 and cell.y >= 0 \
-			and cell.x < platform.width and cell.y < platform.height
+	return platform != null and platform.is_hull_cell(cell)
 
 
-## Platform rectangle in global coordinates.
+## Platform bounding rectangle in global coordinates (supports negative coords).
 func get_global_rect() -> Rect2:
 	if platform == null:
 		return Rect2(global_position, Vector2.ZERO)
-	return Rect2(global_position, Vector2(platform.width, platform.height) * CELL_SIZE)
+	var b: Rect2i = platform.get_bounds()
+	return Rect2(global_position + Vector2(b.position) * CELL_SIZE, Vector2(b.size) * CELL_SIZE)
 
 
 func get_center_global() -> Vector2:
@@ -125,23 +125,31 @@ func _get_wire_mask_with_seams(cell: Vector2i) -> int:
 func _draw() -> void:
 	if platform == null:
 		return
-	var w: int = platform.width
-	var h: int = platform.height
-	draw_rect(Rect2(-6, -6, w * CELL_SIZE + 12, h * CELL_SIZE + 12), COLOR_FRAME)
-	for y in h:
-		for x in w:
-			var col := COLOR_CELL_A if (x + y) % 2 == 0 else COLOR_CELL_B
-			draw_rect(Rect2(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE), col)
+	var hull_cells: Array[Vector2i] = platform.get_hull_cells()
+	var frame_pad := 6.0
 
-	# lower layer: wires
+	# 1. Outer hull frame: expanded rect under each real hull cell merges cleanly
+	#    around any shape (cross, H-shape, cutouts, negative coordinates).
+	for c in hull_cells:
+		var pos := cell_to_local(c)
+		draw_rect(Rect2(pos.x - frame_pad, pos.y - frame_pad,
+				CELL_SIZE + frame_pad * 2.0, CELL_SIZE + frame_pad * 2.0), COLOR_FRAME)
+
+	# 2. Hull floor tiles (checkerboard only on existing hull cells)
+	for c in hull_cells:
+		var col := COLOR_CELL_A if posmod(c.x + c.y, 2) == 0 else COLOR_CELL_B
+		draw_rect(Rect2(cell_to_local(c), Vector2(CELL_SIZE, CELL_SIZE)), col)
+
+	# 3. Lower layer: wires
 	if wire_view:
-		draw_rect(Rect2(0, 0, w * CELL_SIZE, h * CELL_SIZE), COLOR_WIRE_UNDERLAY)
+		for c in hull_cells:
+			draw_rect(Rect2(cell_to_local(c), Vector2(CELL_SIZE, CELL_SIZE)), COLOR_WIRE_UNDERLAY)
 	var wires = platform.wire_layer
 	for cell in wires.get_wire_cells():
 		var tex := PlaceholderTextures.get_wire_texture(_get_wire_mask_with_seams(cell), wires.is_enabled(cell))
 		draw_texture_rect(tex, Rect2(cell_to_local(cell), Vector2(CELL_SIZE, CELL_SIZE)), false)
 
-	# main layer: modules
+	# 4. Main layer: modules
 	var alpha := 0.3 if wire_view else 1.0
 	for e in platform.main_grid.get_entries():
 		var rect := Rect2(cell_to_local(e.origin), Vector2(e.shape.width, e.shape.height) * CELL_SIZE)
@@ -164,7 +172,7 @@ func _draw() -> void:
 				draw_rect(Rect2(rect.end.x - 12, rect.position.y + 4, 8, 8), Color(1, 1, 1, 0.85))
 				draw_rect(Rect2(rect.end.x - 11, rect.position.y + 5, 6, 6), Color(0.1, 0.1, 0.15, 0.9))
 
-	# drag highlight (green / red / orange) under the cursor
+	# 5. Drag highlight (green / red / orange) — also works outside hull for plate placement
 	for c in _hl_cells:
 		var r := Rect2(cell_to_local(c), Vector2(CELL_SIZE, CELL_SIZE))
 		draw_rect(r, Color(_hl_color.r, _hl_color.g, _hl_color.b, 0.45))

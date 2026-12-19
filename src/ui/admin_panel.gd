@@ -7,6 +7,7 @@ extends PanelContainer
 
 signal item_spawn_selected(def_id: String)
 signal preset_spawn_selected(preset_id: String, force_static: bool)
+signal single_platform_spawn_requested()
 signal asteroid_spawn_selected(ore_id: String, radius: float, max_ore: int)
 signal spawn_cancelled()
 signal delete_mode_requested()
@@ -347,14 +348,33 @@ func _rebuild_presets_list() -> void:
 	for child in _presets_box.get_children():
 		child.queue_free()
 
+	var single_btn := Button.new()
+	single_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	single_btn.focus_mode = Control.FOCUS_NONE
+	single_btn.mouse_filter = Control.MOUSE_FILTER_PASS
+	single_btn.text = "+ New 1x1 Platform (single plate)"
+	single_btn.pressed.connect(func():
+		single_platform_spawn_requested.emit()
+	)
+	_presets_box.add_child(single_btn)
+
 	var preset_ids: Array = _registry.get_preset_ids()
 	preset_ids.sort()
 	for pid in preset_ids:
 		var spid := String(pid)
 		var preset: Dictionary = _registry.get_preset(spid)
-		var psize: Dictionary = preset.get("platform", {})
-		var w := int(psize.get("width", 5))
-		var h := int(psize.get("height", 7))
+		var w := 5
+		var h := 7
+		if preset.has("layout"):
+			var rows: Array = Array(preset["layout"])
+			h = rows.size()
+			w = 0
+			for r in rows:
+				w = maxi(w, String(r).length())
+		else:
+			var psize: Dictionary = preset.get("platform", {})
+			w = int(psize.get("width", 5))
+			h = int(psize.get("height", 7))
 		var is_static := bool(preset.get("is_static", false))
 		var kind_str := "static" if is_static else "dynamic"
 

@@ -26,8 +26,8 @@ var input_throttle: float = 0.0
 var input_strafe: float = 0.0
 var input_turn: float = 0.0
 
-var _collider: CollisionShape2D = null
-var _collider_size: Vector2i = Vector2i.ZERO
+var _colliders: Array[CollisionShape2D] = []
+var _collider_hull_version: int = -1
 
 
 func _ready() -> void:
@@ -51,7 +51,7 @@ func bind_platform(p_platform) -> void:
 ## Hull cells: every cell covered by a main-layer entry.
 ## Nozzle cells: one step beyond each WORKING thruster, computed from its
 ## rotation. A thruster counts only if its adjacency is satisfied AND its nozzle
-## lies in open space (outside the platform).
+## lies in open space (not on any hull cell of this platform).
 func refresh_layout() -> void:
 	if platform == null:
 		layout = {}
@@ -69,30 +69,38 @@ func refresh_layout() -> void:
 			continue
 		var dir := FlightModel.nozzle_dir(e.rot)
 		var nozzle := FlightModel.nozzle_cell(cells, dir)
-		if FlightModel.nozzle_in_space(nozzle, grid.width, grid.height):
+		if FlightModel.nozzle_in_open_space(nozzle, platform):
 			working_engines.append(e)
 			nozzles.append({"cell": nozzle, "dir": dir})
 	layout = FlightModel.analyze_layout(hull, nozzles)
 
-	var psize := Vector2i(platform.width, platform.height)
-	if psize != _collider_size:
-		_collider_size = psize
-		_rebuild_platform_collision(psize)
-	mass = maxf(float(platform.width * platform.height) * 0.5 + float(hull.size()), 1.0)
+	if platform.hull_version != _collider_hull_version:
+		_collider_hull_version = platform.hull_version
+		_rebuild_platform_collision()
+	mass = maxf(float(platform.get_hull_count()) * 0.5 + float(hull.size()), 1.0)
 
 
-func _rebuild_platform_collision(psize: Vector2i) -> void:
-	if _collider != null and is_instance_valid(_collider):
-		_collider.queue_free()
-		_collider = null
-	if psize.x <= 0 or psize.y <= 0:
+func _rebuild_platform_collision() -> void:
+	for col in _colliders:
+		if col != null and is_instance_valid(col):
+			col.queue_free()
+	_colliders.clear()
+	if platform == null:
 		return
-	_collider = CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(psize.x, psize.y) * CELL_SIZE
-	_collider.shape = rect
-	_collider.position = Vector2.ZERO
-	add_child(_collider)
+	var b: Rect2i = platform.get_bounds()
+	var center_cells := Vector2(b.position) + Vector2(b.size) * 0.5
+	for r in platform.get_collision_rects():
+		var col := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		# Slightly inset (-0.5 px per side) so flush docked edges don't push apart
+		rect.size = Vector2(
+				maxf(float(r.size.x) * CELL_SIZE - 1.0, 1.0),
+				maxf(float(r.size.y) * CELL_SIZE - 1.0, 1.0))
+		col.shape = rect
+		var r_center := Vector2(r.position) + Vector2(r.size) * 0.5
+		col.position = (r_center - center_cells) * CELL_SIZE
+		add_child(col)
+		_colliders.append(col)
 
 
 ## True when piloting and autopilot may run: pilot module installed, not static/docked-to-static,

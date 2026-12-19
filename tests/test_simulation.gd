@@ -250,17 +250,20 @@ func test_laser_waits_while_inventory_not_empty() -> void:
 	var s := powered_laser_setup()
 	var laser = s["laser"]
 	var mining = MiningSystem.new(reg, power)
-	run_ticks(mining, 300)
-	var energy_after: float = PowerNetwork.get_energy(s["battery"])
+	# Fill the 3x2 hopper completely (6 ores) so is_output_full() triggers
+	while laser.inventory.store(reg.create_entry("ore"))["ok"]:
+		pass
+	var full_count := MiningSystem.count_stored(laser)
+	var energy_before: float = PowerNetwork.get_energy(s["battery"])
 	run_ticks(mining, 50)
-	check_eq(MiningSystem.count_stored(laser), 1, "still exactly one ore")
+	check_eq(MiningSystem.count_stored(laser), full_count, "hopper stays full")
 	check_eq(MiningSystem.get_status(laser), MiningSystem.STATUS_OUTPUT_FULL, "output full / waiting")
 	check(not bool(laser.state.get("mining", false)), "no new cycle started")
-	check_eq(PowerNetwork.get_energy(s["battery"]), energy_after, "no energy spent while waiting")
-	# take the ore out -> a new cycle starts
+	check_eq(PowerNetwork.get_energy(s["battery"]), energy_before, "no energy spent while waiting")
+	# take one ore out -> a new cycle starts
 	laser.inventory.remove("main", laser.inventory.get_entries("main")[0])
 	run_ticks(mining, 1)
-	check_eq(MiningSystem.get_status(laser), MiningSystem.STATUS_MINING, "new cycle after emptying")
+	check_eq(MiningSystem.get_status(laser), MiningSystem.STATUS_MINING, "new cycle after freeing a slot")
 
 
 func test_laser_without_power_does_not_start() -> void:
@@ -281,9 +284,10 @@ func test_power_loss_mid_cycle_finishes_anyway() -> void:
 	run_ticks(mining, 200)
 	check_eq(MiningSystem.count_stored(laser), 1, "finished cycle despite power loss mid-way")
 
+
 func test_laser_unloads_into_adjacent_container() -> void:
-	var laser = put("laser_t1", 0, 0)
-	var container = put("container_3x3", 0, 2)  # touches the laser stem at (1,1)
+	var container = put("container_3x3", 0, 0)  # bottom universal ports at y=2
+	var laser = put("laser_t1", 0, 3)           # output port at (1,3) facing UP into (1,2)
 	var ore = reg.create_entry("ore")
 	check(laser.inventory.store(ore)["ok"], "ore in the hopper")
 	var mining = MiningSystem.new(reg, power)
@@ -315,9 +319,10 @@ func test_laser_keeps_ore_when_container_is_full() -> void:
 
 
 func test_full_loop_mine_then_auto_unload() -> void:
-	var s := powered_laser_setup()
-	var laser = s["laser"]
-	var container = put("container_3x3", 0, 2)
+	var container = put("container_3x3", 0, 0)  # bottom universal ports at y=2
+	var laser = put("laser_t1", 0, 3)           # output port at (1,3) facing UP into (1,2)
+	put("battery_t1", 4, 3)
+	wire([Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3)])
 	var ticker = SimTicker.new(platform, 10)
 	ticker.add_system(power)
 	ticker.add_system(AdjacencyRules.new())

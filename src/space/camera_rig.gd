@@ -8,9 +8,13 @@ extends Camera2D
 
 const SPEED := 480.0
 const ROTATE_SPEED := 2.0
-const ZOOM_MIN := 0.5
+const ZOOM_MIN_BASE := 0.5
+const ZOOM_MIN_HARD := 0.1
 const ZOOM_MAX := 3.0
 const ZOOM_STEP := 0.25
+
+var zoom_min: float = ZOOM_MIN_BASE
+
 
 ## Max distance of the camera center from the anchor (free mode only).
 var radius: float = 420.0
@@ -40,6 +44,13 @@ var _pos: Vector2 = Vector2.ZERO
 var _recenter: bool = false
 
 
+func set_zoom_min(p_zoom_min: float) -> void:
+	zoom_min = clampf(p_zoom_min, ZOOM_MIN_HARD, ZOOM_MIN_BASE)
+	if zoom.x < zoom_min:
+		zoom = Vector2(zoom_min, zoom_min)
+		_apply()
+
+
 func _ready() -> void:
 	ignore_rotation = false
 	position_smoothing_enabled = false
@@ -60,7 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if step == 0.0:
 		return
 	var old_z: float = zoom.x
-	var new_z: float = clampf(snappedf(old_z + step, ZOOM_STEP), ZOOM_MIN, ZOOM_MAX)
+	var new_z: float = clampf(snappedf(old_z + step, ZOOM_STEP), zoom_min, ZOOM_MAX)
 	if is_equal_approx(new_z, old_z):
 		return
 	var vp := get_viewport()

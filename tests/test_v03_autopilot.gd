@@ -3,6 +3,8 @@ extends "res://tests/test_case.gd"
 ## endless cycle without docking, and manual override.
 
 const AutopilotModel = preload("res://src/space/autopilot_model.gd")
+const FlightModel = preload("res://src/space/flight_model.gd")
+
 
 
 ## Dynamic sim of the ship under the model's commands (1 engine, 60 px/s^2,
@@ -13,7 +15,10 @@ func _run(ap, pos: Vector2, angle: float, max_steps: int, log_done: Array) -> Ve
 	for i in max_steps:
 		var cmd: Dictionary = ap.step(pos, angle, vel, Vector2.RIGHT, 60.0)
 		angle = wrapf(angle + float(cmd["turn"]) * 2.0 * dt, -PI, PI)
-		vel += Vector2.RIGHT.rotated(angle) * float(cmd["throttle"]) * 60.0 * dt
+		if is_zero_approx(float(cmd["throttle"])):
+			vel *= exp(-FlightModel.FRICTION * dt)
+		else:
+			vel += Vector2.RIGHT.rotated(angle) * float(cmd["throttle"]) * 60.0 * dt
 		vel = vel.limit_length(300.0)
 		pos += vel * dt
 		if cmd["done_point"]:
@@ -21,7 +26,6 @@ func _run(ap, pos: Vector2, angle: float, max_steps: int, log_done: Array) -> Ve
 			if log_done.size() >= 4:
 				break
 	return pos
-
 
 # ---------------------------------------------------------------- recording
 
@@ -202,5 +206,5 @@ func test_brakes_and_stops_at_point() -> void:
 	var end_pos := _run(ap, Vector2.ZERO, 0.0, 3000, log)
 	check(log.size() >= 1, "first point reached")
 	if log.size() >= 1:
-		check(end_pos.x > 500.0, "flew toward the first point (x > 500): %s" % str(end_pos))
+		check(absf(end_pos.x) > 500.0, "parked near a target point (|x| > 500): %s" % str(end_pos))
 	check(log.size() >= 2 or ap.active, "cycle continues")

@@ -30,12 +30,67 @@ static func rotate_vec(v: Vector2i, steps: int) -> Vector2i:
 	return out
 
 
-## True when the port's docking face points directly into open space (outside the grid).
+## True when the port's docking face points directly into open space (not a hull cell).
 static func is_port_on_edge(platform, entry) -> bool:
 	if platform == null or entry == null or not entry.has_tag("docking_port"):
 		return false
 	var outside: Vector2i = entry.origin + port_dir(entry.rot)
-	return outside.x < 0 or outside.y < 0 or outside.x >= platform.width or outside.y >= platform.height
+	return not platform.is_hull_cell(outside)
+
+
+## All orthogonally adjacent real hull cell pairs along the seam where B touches A.
+## Each item: {"cell_a": Vector2i, "cell_b": Vector2i}.
+static func compute_seam_pairs_for_platforms(
+		plat_a, cell_a: Vector2i, dir_a: Vector2i,
+		plat_b, cell_b: Vector2i, dir_b: Vector2i) -> Array:
+	var out: Array = []
+	var steps := align_rot_steps(dir_a, dir_b)
+	var anchor_b_in_a := cell_a + dir_a
+	for cb in plat_b.get_hull_cells():
+		var ca_equiv := anchor_b_in_a + rotate_vec(cb - cell_b, steps)
+		for d in DIRS:
+			var ca := ca_equiv + d
+			if plat_a.is_hull_cell(ca):
+				out.append({"cell_a": ca, "cell_b": cb})
+	return out
+
+
+## Pairwise SAT overlap check between greedy-meshed hull rectangles of two platforms.
+## Allows ships to enter empty cutouts/bays without false collisions.
+static func shapes_overlap_sat(
+		pos_a: Vector2, rot_a: float, rects_a: Array, bounds_a: Rect2i,
+		pos_b: Vector2, rot_b: float, rects_b: Array, bounds_b: Rect2i,
+		cell_size: float = DEFAULT_CELL_SIZE, margin: float = -0.5) -> bool:
+	var center_a := Vector2(bounds_a.position) + Vector2(bounds_a.size) * 0.5
+	var center_b := Vector2(bounds_b.position) + Vector2(bounds_b.size) * 0.5
+	for ra in rects_a:
+		var ra_c := (Vector2(ra.position) + Vector2(ra.size) * 0.5 - center_a) * cell_size
+		var world_a := pos_a + ra_c.rotated(rot_a)
+		var size_a := Vector2(ra.size) * cell_size
+		for rb in rects_b:
+			var rb_c := (Vector2(rb.position) + Vector2(rb.size) * 0.5 - center_b) * cell_size
+			var world_b := pos_b + rb_c.rotated(rot_b)
+			var size_b := Vector2(rb.size) * cell_size
+			if rects_overlap_sat(world_a, rot_a, size_a, world_b, rot_b, size_b, margin):
+				return true
+	return false
+
+
+## Sweeps a moving platform's greedy-meshed hull rects from start to end
+## and checks SAT against an obstacle platform's hull rects.
+static func path_intersects_shapes(
+		start_pos: Vector2, start_rot: float, end_pos: Vector2, end_rot: float,
+		rects_mover: Array, bounds_mover: Rect2i,
+		obs_pos: Vector2, obs_rot: float, rects_obs: Array, bounds_obs: Rect2i,
+		cell_size: float = DEFAULT_CELL_SIZE, steps: int = 8, margin: float = -0.5) -> bool:
+	var count := maxi(steps, 1)
+	for i in range(1, count + 1):
+		var t := float(i) / float(count)
+		var p := start_pos.lerp(end_pos, t)
+		var r := lerp_angle(start_rot, end_rot, t)
+		if shapes_overlap_sat(p, r, rects_mover, bounds_mover, obs_pos, obs_rot, rects_obs, bounds_obs, cell_size, margin):
+			return true
+	return false
 
 
 static func get_port_range_cells(entry) -> float:
@@ -140,3 +195,26 @@ static func path_intersects_obb(
 		if rects_overlap_sat(p, r, size_mover, obs_pos, obs_rot, obs_size, margin):
 			return true
 	return false
+
+
+## Center of a grid cell relative to the platform's bounds center (supports negative coords).
+static func cell_center_local_bounds(cell: Vector2i, bounds: Rect2i, cell_size: float = DEFAULT_CELL_SIZE) -> Vector2:
+	var center := Vector2(bounds.position) + Vector2(bounds.size) * 0.5
+	return (Vector2(cell) + Vector2(0.5, 0.5) - center) * cell_size
+
+
+## World position and rotation platform B must adopt to dock flush with platform A,
+## accounting for arbitrary bounds.position (negative X/Y expansion).
+static func compute_dock_transform_bounds(
+		pos_a: Vector2, rot_a: float, bounds_a: Rect2i, cell_a: Vector2i, dir_a: Vector2i,
+		bounds_b: Rect2i, cell_b: Vector2i, dir_b: Vector2i,
+		cell_size: float = DEFAULT_CELL_SIZE) -> Dictionary:
+	var steps := align_rot_steps(dir_a, dir_b)
+	var target_rot_b := rot_a + float(steps) * PI * 0.5
+	var target_b_cell_in_a := cell_center_local_bounds(cell_a + dir_a, bounds_a, cell_size).rotated(rot_a)
+	var offset_b := cell_center_local_bounds(cell_b, bounds_b, cell_size).rotated(target_rot_b)
+	return {
+		"position": pos_a + target_b_cell_in_a - offset_b,
+		"rotation": target_rot_b,
+		"rot_steps": steps,
+	}

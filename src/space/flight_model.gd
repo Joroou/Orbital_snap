@@ -44,6 +44,12 @@ static func nozzle_cell(cells: Array, dir: Vector2i) -> Vector2i:
 static func nozzle_in_space(cell: Vector2i, width: int, height: int) -> bool:
 	return cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height
 
+## True when a nozzle cell lies outside the platform's actual hull (works in cutouts).
+static func nozzle_in_open_space(cell: Vector2i, platform) -> bool:
+	if platform == null:
+		return true
+	return not platform.is_hull_cell(cell)
+
 
 ## Returns {ok: bool, reason: String, forward: Vector2, engine_count: int}.
 ## nozzles: Array of {cell: Vector2i, dir: Vector2i} for WORKING thrusters only.

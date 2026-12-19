@@ -186,8 +186,12 @@ func create_entry(id: String):
 		var model = InventoryModel.new(entry.uid)
 		for inv_name in invs.keys():
 			var cfg: Dictionary = invs[inv_name]
-			model.add_inventory(String(inv_name), int(cfg.get("width", 1)), int(cfg.get("height", 1)),
-					Array(cfg.get("allow_tags", [])), Array(cfg.get("deny_tags", [])))
+			if cfg.has("layout"):
+				model.add_shaped_inventory(String(inv_name), Array(cfg["layout"]),
+						Array(cfg.get("allow_tags", [])), Array(cfg.get("deny_tags", [])))
+			else:
+				model.add_inventory(String(inv_name), int(cfg.get("width", 1)), int(cfg.get("height", 1)),
+						Array(cfg.get("allow_tags", [])), Array(cfg.get("deny_tags", [])))
 		entry.inventory = model
 	return entry
 

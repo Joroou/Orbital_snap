@@ -10,38 +10,132 @@ signal entry_removed(entry)
 
 var width: int = 0
 var height: int = 0
+var bounds: Rect2i = Rect2i()
 ## Optional extra rule: Callable(entry, pos: Vector2i) -> bool.
 ## Used e.g. by inventories for nesting/tag filters.
 var placement_filter: Callable = Callable()
 
-## _cells[y][x] -> entry or null
-var _cells: Array = []
+## cell: Vector2i -> true (allowed cells for placement)
+var _valid_cells: Dictionary = {}
+## cell: Vector2i -> entry
+var _cells: Dictionary = {}
 ## uid -> entry
 var _entries: Dictionary = {}
 
 
 func _init(p_width: int = 1, p_height: int = 1) -> void:
-	width = maxi(p_width, 1)
-	height = maxi(p_height, 1)
-	for y in height:
-		var row: Array = []
-		row.resize(width)
-		row.fill(null)
-		_cells.append(row)
+	set_valid_cells_rect(maxi(p_width, 1), maxi(p_height, 1))
+
+
+func set_valid_cells_rect(w: int, h: int) -> void:
+	_valid_cells.clear()
+	for y in maxi(h, 1):
+		for x in maxi(w, 1):
+			_valid_cells[Vector2i(x, y)] = true
+	_recompute_bounds()
+	changed.emit()
+
+
+## Builds valid cells from text rows like ["XXX", ".X."]. 'X' or '#' = filled.
+func set_valid_cells_from_rows(rows: Array) -> void:
+	_valid_cells.clear()
+	for y in rows.size():
+		var line := String(rows[y])
+		for x in line.length():
+			var ch := line[x]
+			if ch == "X" or ch == "#":
+				_valid_cells[Vector2i(x, y)] = true
+	_recompute_bounds()
+	changed.emit()
+
+
+func set_valid_cells_dict(cells: Dictionary) -> void:
+	_valid_cells = cells.duplicate()
+	_recompute_bounds()
+	changed.emit()
+
+
+func get_valid_cells_ref() -> Dictionary:
+	return _valid_cells
+
+
+func is_valid_cell(cell: Vector2i) -> bool:
+	return _valid_cells.has(cell)
+
+
+func get_valid_cells() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for c in _valid_cells.keys():
+		out.append(c)
+	return out
+
+
+func get_valid_cell_count() -> int:
+	return _valid_cells.size()
+
+
+func get_bounds() -> Rect2i:
+	return bounds
+
+
+func add_valid_cell(cell: Vector2i) -> bool:
+	if _valid_cells.has(cell):
+		return false
+	_valid_cells[cell] = true
+	_recompute_bounds()
+	changed.emit()
+	return true
+
+
+func remove_valid_cell(cell: Vector2i) -> bool:
+	if not _valid_cells.has(cell):
+		return false
+	if _cells.has(cell):
+		return false
+	_valid_cells.erase(cell)
+	_recompute_bounds()
+	changed.emit()
+	return true
+
+
+func _recompute_bounds() -> void:
+	if _valid_cells.is_empty():
+		bounds = Rect2i()
+		width = 0
+		height = 0
+		return
+	var first := true
+	var min_x := 0
+	var min_y := 0
+	var max_x := 0
+	var max_y := 0
+	for c in _valid_cells.keys():
+		if first:
+			min_x = c.x
+			max_x = c.x
+			min_y = c.y
+			max_y = c.y
+			first = false
+		else:
+			if c.x < min_x: min_x = c.x
+			if c.x > max_x: max_x = c.x
+			if c.y < min_y: min_y = c.y
+			if c.y > max_y: max_y = c.y
+	bounds = Rect2i(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
+	width = bounds.size.x
+	height = bounds.size.y
 
 
 func in_bounds(cell: Vector2i) -> bool:
-	return cell.x >= 0 and cell.y >= 0 and cell.x < width and cell.y < height
+	return _valid_cells.has(cell)
 
 
 func get_entry_at(cell: Vector2i):
-	if not in_bounds(cell):
-		return null
-	return _cells[cell.y][cell.x]
+	return _cells.get(cell, null)
 
 
 func is_cell_free(cell: Vector2i) -> bool:
-	return in_bounds(cell) and _cells[cell.y][cell.x] == null
+	return in_bounds(cell) and not _cells.has(cell)
 
 
 func has_entry(entry) -> bool:
@@ -64,7 +158,7 @@ func fits(entry, pos: Vector2i, ignore = null) -> bool:
 	for c in entry.get_cells_at(pos):
 		if not in_bounds(c):
 			return false
-		var occ = _cells[c.y][c.x]
+		var occ = _cells.get(c, null)
 		if occ != null and occ != ignore and occ != entry:
 			return false
 	return true
@@ -129,8 +223,12 @@ func move(entry, new_pos: Vector2i) -> bool:
 func find_nearest_free_position(entry, near: Vector2i) -> Vector2i:
 	var best := Vector2i(-1, -1)
 	var best_d := 1 << 30
-	for y in height:
-		for x in width:
+	var start_y := bounds.position.y
+	var end_y := bounds.end.y
+	var start_x := bounds.position.x
+	var end_x := bounds.end.x
+	for y in range(start_y, end_y):
+		for x in range(start_x, end_x):
 			var p := Vector2i(x, y)
 			var d: int = absi(p.x - near.x) + absi(p.y - near.y)
 			if d >= best_d:
@@ -143,10 +241,15 @@ func find_nearest_free_position(entry, near: Vector2i) -> Vector2i:
 
 ## First valid position scanning row-major. Returns Vector2i(-1,-1) if none.
 func find_first_free_position(entry) -> Vector2i:
-	for y in height:
-		for x in width:
-			if can_place(entry, Vector2i(x, y)):
-				return Vector2i(x, y)
+	var start_y := bounds.position.y
+	var end_y := bounds.end.y
+	var start_x := bounds.position.x
+	var end_x := bounds.end.x
+	for y in range(start_y, end_y):
+		for x in range(start_x, end_x):
+			var p := Vector2i(x, y)
+			if can_place(entry, p):
+				return p
 	return Vector2i(-1, -1)
 
 
@@ -157,16 +260,15 @@ func clear() -> void:
 
 func _write(entry, pos: Vector2i) -> void:
 	for c in entry.get_cells_at(pos):
-		_cells[c.y][c.x] = entry
+		_cells[c] = entry
 	entry.origin = pos
 	_entries[entry.uid] = entry
 
 
-## Scans the table instead of trusting entry.shape, so a shape mutated after
-## placement can never leave stale cells behind.
+## Scans the occupied dict instead of trusting entry.shape, so a shape mutated
+## after placement can never leave stale cells behind.
 func _erase(entry) -> void:
-	for y in height:
-		for x in width:
-			if _cells[y][x] == entry:
-				_cells[y][x] = null
+	for c in _cells.keys().duplicate():
+		if _cells[c] == entry:
+			_cells.erase(c)
 	_entries.erase(entry.uid)

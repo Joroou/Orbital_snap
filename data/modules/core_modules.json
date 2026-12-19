@@ -109,6 +109,26 @@
 			"layer": "main",
 			"docking": { "range_cells": 1.0, "cooldown": 3.0 },
 			"inventories": {}
-		}
+		},
+		"hull_plate": {
+			"display_name": "Hull Plate",
+			"description": "Extends a platform in open space. Snap next to an existing edge.",
+			"shape": ["X"],
+			"color": "#6f7d94",
+			"tags": ["module", "hull_plate"],
+			"layer": "hull",
+			"inventories": {}
+		},
+		"plate_box": {
+			"display_name": "Plate Box",
+			"description": "Box for spare hull plates (7x7). Not a container: fits inside containers.",
+			"shape": ["X"],
+			"color": "#5e7496",
+			"tags": ["module", "plate_box"],
+			"layer": "main",
+			"inventories": {
+				"main": { "width": 7, "height": 7, "allow_tags": ["hull_plate"], "deny_tags": [] }
+			}
+		},
 	}
 }

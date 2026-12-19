@@ -12,6 +12,8 @@ const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vecto
 
 var width: int = 0
 var height: int = 0
+## Shared or standalone mask of valid hull cells: Vector2i -> true
+var _valid_cells: Dictionary = {}
 ## cell -> { "id": String, "enabled": bool }
 var _wires: Dictionary = {}
 
@@ -19,10 +21,20 @@ var _wires: Dictionary = {}
 func _init(p_width: int = 1, p_height: int = 1) -> void:
 	width = maxi(p_width, 1)
 	height = maxi(p_height, 1)
+	for y in height:
+		for x in width:
+			_valid_cells[Vector2i(x, y)] = true
+
+
+## Shares the platform's hull dictionary directly (zero copy, always in sync).
+func bind_valid_cells(cells: Dictionary) -> void:
+	_valid_cells = cells
+	changed.emit()
 
 
 func in_bounds(cell: Vector2i) -> bool:
-	return cell.x >= 0 and cell.y >= 0 and cell.x < width and cell.y < height
+	return _valid_cells.has(cell)
+
 
 
 func has_wire(cell: Vector2i) -> bool:

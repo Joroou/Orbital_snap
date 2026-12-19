@@ -40,12 +40,23 @@ const REASON_TEXT := {
 	"origin_blocked": "The tool could not return to its place",
 	"target_full": "Not enough free space inside that object",
 	"no_inventory": "That object has no inventory",
+	"hull_occupied": "Hull plate can only be placed in open space",
+	"too_far": "Too far from any platform",
+	"last_cell": "Cannot remove the last hull plate",
+	"has_module": "Remove the module before removing this plate",
+	"has_wire": "Remove the wire before removing this plate",
+	"splits_platform": "Removing this plate would split the platform",
+	"hull_blocked": "Another platform occupies this space",
+
 }
 
 var registry = null
 ## Node whose Control children are the open inventory windows (later = on top).
 var window_layer: Node = null
 var hud = null
+
+## Optional callback: Callable(platform) called after a hull plate is added or removed.
+var on_hull_changed: Callable = Callable()
 
 var _platforms: Array = []
 var _ii = null
@@ -341,6 +352,8 @@ func _clear_highlights() -> void:
 
 ## Where would the held entry land if released now?
 ## Returns {target: none|wire|grid, state: ok|bad|interact, reason, cells, ...}
+## Where would the held entry land if released now?
+## Returns {target: none|wire|hull|hull_remove|grid, state: ok|bad|interact|store, reason, cells, ...}
 func _evaluate() -> Dictionary:
 	var none := {"target": "none", "state": "bad", "reason": "no_target", "cells": []}
 	var mouse: Vector2 = get_viewport().get_mouse_position()
@@ -352,6 +365,34 @@ func _evaluate() -> Dictionary:
 		return _evaluate_grid(win.model, hit["inv"], hit["cell"] - _grab, win, hit["cell"])
 	if get_viewport().gui_get_hovered_control() != null:
 		return none
+
+	# Hull plate: snaps to open space adjacent to the nearest platform
+	if _held.layer == "hull":
+		var attach := _find_hull_attach_target()
+		if not attach.is_empty():
+			var ok: bool = not bool(attach["blocked"])
+			return {
+				"target": "hull",
+				"platform": attach["platform"],
+				"renderer": attach["renderer"],
+				"state": "ok" if ok else "bad",
+				"pos": attach["cell"],
+				"cells": [attach["cell"]],
+				"reason": "" if ok else "hull_blocked",
+			}
+		var over := _find_world_target_at_mouse()
+		if not over.is_empty():
+			return {
+				"target": "hull",
+				"platform": over["platform"],
+				"renderer": over["renderer"],
+				"state": "bad",
+				"pos": over["cell"],
+				"cells": [over["cell"]],
+				"reason": "hull_occupied",
+			}
+		return {"target": "none", "state": "bad", "reason": "too_far", "cells": []}
+
 	var target := _find_world_target_at_mouse()
 	if target.is_empty():
 		return none
@@ -363,8 +404,33 @@ func _evaluate() -> Dictionary:
 		return {"target": "wire", "platform": p, "renderer": r, "state": "ok" if ok else "bad",
 				"pos": cell, "cells": [cell],
 				"reason": "" if ok else ("occupied" if r.in_platform(cell) else "out_of_bounds")}
+
 	var res := _evaluate_grid(p.world_inventory, "main", cell - _grab, null, cell)
 	res["renderer"] = r
+
+	# Crowbar over a hull cell (when not triggering an Item-on-Item recipe like trash_pile)
+	if _held.def_id == "crowbar" and res["state"] != "interact":
+		var block: String = p.get_hull_remove_block_reason(cell)
+		if block == "":
+			return {
+				"target": "hull_remove",
+				"platform": p,
+				"renderer": r,
+				"state": "interact",
+				"pos": cell,
+				"cells": [cell],
+				"reason": "",
+			}
+		else:
+			return {
+				"target": "hull_remove",
+				"platform": p,
+				"renderer": r,
+				"state": "bad",
+				"pos": cell,
+				"cells": [cell],
+				"reason": block,
+			}
 	return res
 
 
@@ -408,7 +474,18 @@ func _finish_drag() -> void:
 	var entry = _held
 	var reason: String = String(ev.get("reason", ""))
 	if ev["state"] == "ok":
-		if ev["target"] == "wire":
+		if ev["target"] == "hull":
+			var c: Vector2i = ev["pos"]
+			var p = ev["platform"]
+			if p.add_hull_cell(c):
+				if on_hull_changed.is_valid():
+					on_hull_changed.call(p)
+				_bus.entry_placed.emit(entry, "hull")
+				_status("Hull plate added at %s" % str(c), C_OK)
+				_clear_drag()
+				return
+			reason = "hull_occupied"
+		elif ev["target"] == "wire":
 			var c: Vector2i = ev["pos"]
 			var p = ev["platform"]
 			if p.wire_layer.place(c, entry.def_id):
@@ -431,24 +508,37 @@ func _finish_drag() -> void:
 			return
 		reason = String(sr["reason"])
 	elif ev["state"] == "interact":
-		var r: Dictionary = {"ok": false, "reason": "origin_blocked"}
-		if _src["model"] != null:
-			r = _ii.resolve(ev["model"], ev["inv"], entry, ev["pos"],
-					_src["model"], _src["inv"], _src["pos"], _src["orient"], ev.get("cursor", Vector2i(-1, -1)))
-		if r["ok"]:
-			_bus.interaction_resolved.emit(entry, r["target"], r["results"])
-			var names: Array = []
-			for x in r["results"]:
-				names.append(x.display_name)
-			_status("%s + %s -> %s" % [entry.display_name, r["target"].display_name, ", ".join(names)], C_INTERACT)
-			_clear_drag()
-			return
-		reason = String(r["reason"])
+		if ev["target"] == "hull_remove":
+			var c: Vector2i = ev["pos"]
+			var p = ev["platform"]
+			if p.remove_hull_cell(c):
+				_store_removed_plate(p, c)
+				if on_hull_changed.is_valid():
+					on_hull_changed.call(p)
+				_status("Removed hull plate at %s" % str(c), C_INTERACT)
+				_return_to_origin()
+				_clear_drag()
+				return
+			reason = p.get_hull_remove_block_reason(c)
+		else:
+			var r: Dictionary = {"ok": false, "reason": "origin_blocked"}
+			if _src["model"] != null:
+				r = _ii.resolve(ev["model"], ev["inv"], entry, ev["pos"],
+						_src["model"], _src["inv"], _src["pos"], _src["orient"], ev.get("cursor", Vector2i(-1, -1)))
+			if r["ok"]:
+				_bus.interaction_resolved.emit(entry, r["target"], r["results"])
+				var names: Array = []
+				for x in r["results"]:
+					names.append(x.display_name)
+				_status("%s + %s -> %s" % [entry.display_name, r["target"].display_name, ", ".join(names)], C_INTERACT)
+				_clear_drag()
+				return
+			reason = String(r["reason"])
 	_bus.placement_rejected.emit(entry, reason)
 	_status(String(REASON_TEXT.get(reason, "Cannot drop here (%s)" % reason)), C_BAD)
 	_return_to_origin()
 	_clear_drag()
-
+	
 
 func _cancel_drag() -> void:
 	_return_to_origin()
@@ -610,3 +700,63 @@ func _entry_info(e, on_platform: bool = false) -> Dictionary:
 	for line in EntryStatus.get_lines(e, on_platform):
 		desc += ("\n" if desc != "" else "") + line
 	return {"key": "entry:%d" % e.uid, "name": String(e.display_name), "desc": desc}
+
+
+func _cell_overlaps_other_platform(owner_plat, owner_rend, cell: Vector2i) -> bool:
+	var cell_world: Vector2 = owner_rend.to_global(owner_rend.cell_to_local(cell) + Vector2(CELL, CELL) * 0.5)
+	for item in _platforms:
+		var other_plat = item["platform"]
+		if other_plat == owner_plat:
+			continue
+		var other_rend = item["renderer"]
+		var other_cell: Vector2i = other_rend.global_to_cell(cell_world)
+		if other_plat.is_hull_cell(other_cell):
+			return true
+	return false
+
+
+func _find_hull_attach_target() -> Dictionary:
+	var best_dist: float = INF
+	var best := {}
+	for i in range(_platforms.size() - 1, -1, -1):
+		var item: Dictionary = _platforms[i]
+		var p = item["platform"]
+		var r = item["renderer"]
+		var mouse_world: Vector2 = r.get_global_mouse_position()
+		var cell: Vector2i = r.global_to_cell(mouse_world)
+		if not p.can_add_hull_cell(cell):
+			continue
+		var cell_center_local: Vector2 = r.cell_to_local(cell) + Vector2(CELL, CELL) * 0.5
+		var dist: float = r.to_global(cell_center_local).distance_to(mouse_world)
+		if dist < best_dist:
+			best_dist = dist
+			var blocked: bool = _cell_overlaps_other_platform(p, r, cell)
+			best = {"platform": p, "renderer": r, "cell": cell, "blocked": blocked}
+	return best
+
+
+func _store_removed_plate(plat, near_cell: Vector2i) -> bool:
+	var plate = registry.create_entry("hull_plate")
+	if plate == null:
+		return false
+	# 1. Try existing plate_box on this platform, then across docked cluster
+	var search_plats: Array = [plat]
+	if plat.has_method("get_docked_cluster"):
+		for cp in plat.get_docked_cluster():
+			if cp != plat:
+				search_plats.append(cp)
+	for sp in search_plats:
+		for e in sp.main_grid.get_entries():
+			if e.has_tag("plate_box") and e.has_inventory():
+				var sr: Dictionary = e.inventory.store(plate)
+				if sr.get("ok", false):
+					return true
+	# 2. Otherwise create a new plate_box containing the plate on a free cell
+	var box = registry.create_entry("plate_box")
+	if box == null:
+		return false
+	box.inventory.auto_place("main", plate)
+	var pos: Vector2i = plat.main_grid.find_nearest_free_position(box, near_cell)
+	if pos.x < 0 or not plat.main_grid.place(box, pos):
+		return false
+	return true

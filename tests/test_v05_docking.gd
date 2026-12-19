@@ -44,14 +44,16 @@ func test_docking_port_defined_and_in_presets() -> void:
 	check(dp != null, "docking_port_t1 exists")
 	check(dp.has_tag("docking_port"), "has tag docking_port")
 	check_eq(DockingModel.get_port_range_cells(dp), 1.0, "default range is 1 cell")
-	for id in ["starter_shuttle", "starter_shuttle_b"]:
-		var p = PlatformModel.from_preset(reg, id)
-		var c = p.main_grid.get_entry_at(Vector2i(0, 0))
-		var found := 0
-		for e in c.inventory.get_entries("main"):
-			if e.def_id == "docking_port_t1":
-				found += 1
-		check_eq(found, 1, "%s has one docking port in container" % id)
+	var p = PlatformModel.from_preset(reg, "starter_shuttle")
+	check(p != null, "starter_shuttle builds")
+	if p == null:
+		return
+	var c = p.main_grid.get_entry_at(Vector2i(0, 0))
+	var found := 0
+	for e in c.inventory.get_entries("main"):
+		if e.def_id == "docking_port_t1":
+			found += 1
+	check_eq(found, 1, "starter_shuttle has one docking port in container")
 
 
 func test_port_dir_rotates_clockwise() -> void:

@@ -109,13 +109,14 @@ func _ready() -> void:
 	world_input.name = "WorldInput"
 	add_child(world_input)
 	world_input.setup(null, null, registry, window_layer, hud)
+	world_input.on_hull_changed = _on_platform_hull_changed
 
 	_spawn_asteroid("Asteroid_Iron", Vector2(180, 740), 420.0, 80, "iron_ore")
 	_spawn_asteroid("Asteroid_Copper", Vector2(-780, 680), 380.0, 80, "copper_ore")
 
 	_spawn_shuttle("shuttle_1", "Shuttle 1", "starter_shuttle", Vector2.ZERO)
 	_spawn_shuttle("shuttle_2", "Shuttle 2", "starter_shuttle_b", Vector2(360, 0))
-	_spawn_station("station_1", "Station 1", "starter_station", Vector2(-460, 0))
+	_spawn_station("station_1", "Station 1", "starter_station", Vector2(-2000, -2000))
 
 	_beam_layer = Node2D.new()
 	_beam_layer.name = "LaserBeams"
@@ -138,7 +139,8 @@ func _ready() -> void:
 	if not units.is_empty():
 		selected_unit = units[0]
 		hud.set_platforms(hud_items, selected_unit["id"])
-		camera.set_anchor(selected_unit["renderer"].get_center_global(), CAMERA_RADIUS)
+		camera.set_anchor(selected_unit["renderer"].get_center_global(), _get_camera_radius(selected_unit))
+		_update_camera_zoom_min(selected_unit)
 		camera.anchor_rotation = _get_target_camera_rotation(selected_unit)
 		camera.rotation = camera.anchor_rotation
 		_refresh_camera_input()
@@ -169,7 +171,8 @@ func _spawn_shuttle(id: String, display_name: String, preset_id: String, spawn_p
 	renderer.name = "GridRenderer"
 	shuttle.add_child(renderer)
 	renderer.bind_platform(platform)
-	renderer.position = -Vector2(platform.width, platform.height) * renderer.CELL_SIZE * 0.5
+	var b: Rect2i = platform.get_bounds()
+	renderer.position = -(Vector2(b.position) + Vector2(b.size) * 0.5) * renderer.CELL_SIZE
 	shuttle.bind_platform(platform)
 
 	var power := PowerNetwork.new()
@@ -420,11 +423,11 @@ func _step_docking(delta: float) -> void:
 
 		var ls = lu["shuttle"]
 		var fs = fu["shuttle"]
-		var target := DockingModel.compute_dock_transform(
+		var target := DockingModel.compute_dock_transform_bounds(
 				ls.global_position, ls.global_rotation,
-				Vector2i(lu["platform"].width, lu["platform"].height),
+				lu["platform"].get_bounds(),
 				lp.origin, DockingModel.port_dir(lp.rot),
-				Vector2i(fu["platform"].width, fu["platform"].height),
+				fu["platform"].get_bounds(),
 				fp.origin, DockingModel.port_dir(fp.rot),
 				CELL_SIZE)
 		var t_pos: Vector2 = target["position"]
@@ -604,23 +607,28 @@ func _start_dock_alignment(unit_a: Dictionary, port_a, unit_b: Dictionary, port_
 
 	var ls = leader_unit["shuttle"]
 	var fs = follower_unit["shuttle"]
-	var size_l := Vector2(leader_unit["platform"].width, leader_unit["platform"].height) * CELL_SIZE
-	var size_f := Vector2(follower_unit["platform"].width, follower_unit["platform"].height) * CELL_SIZE
-	var target := DockingModel.compute_dock_transform(
+	var lp_plat = leader_unit["platform"]
+	var fp_plat = follower_unit["platform"]
+	var target := DockingModel.compute_dock_transform_bounds(
 			ls.global_position, ls.global_rotation,
-			Vector2i(leader_unit["platform"].width, leader_unit["platform"].height),
+			lp_plat.get_bounds(),
 			leader_port.origin, DockingModel.port_dir(leader_port.rot),
-			Vector2i(follower_unit["platform"].width, follower_unit["platform"].height),
+			fp_plat.get_bounds(),
 			follower_port.origin, DockingModel.port_dir(follower_port.rot),
 			CELL_SIZE)
 
-	if DockingModel.path_intersects_obb(
+
+	if DockingModel.path_intersects_shapes(
 			fs.global_position, fs.global_rotation,
-			target["position"], float(target["rotation"]), size_f,
-			ls.global_position, ls.global_rotation, size_l):
+			target["position"], float(target["rotation"]),
+			fp_plat.get_collision_rects(), fp_plat.get_bounds(),
+			ls.global_position, ls.global_rotation,
+			lp_plat.get_collision_rects(), lp_plat.get_bounds(),
+			CELL_SIZE):
 		port_a.state["docking_status"] = "blocked"
 		port_b.state["docking_status"] = "blocked"
 		return false
+
 
 	_set_piloting(false, follower_unit)
 	_reparent_cluster_root(follower_unit)
@@ -650,9 +658,9 @@ func _finalize_dock(leader_unit: Dictionary, follower_unit: Dictionary, leader_p
 	var l_dir := DockingModel.port_dir(leader_port.rot)
 	var f_dir := DockingModel.port_dir(follower_port.rot)
 
-	var pairs := DockingModel.compute_seam_pairs(
-			Vector2i(lp_plat.width, lp_plat.height), leader_port.origin, l_dir,
-			Vector2i(fp_plat.width, fp_plat.height), follower_port.origin, f_dir)
+	var pairs := DockingModel.compute_seam_pairs_for_platforms(
+			lp_plat, leader_port.origin, l_dir,
+			fp_plat, follower_port.origin, f_dir)
 	var pairs_l: Array = []
 	var pairs_f: Array = []
 	for item in pairs:
@@ -827,8 +835,8 @@ func _select_platform(id: String) -> void:
 				camera.set_follow(s, angle_off)
 		else:
 			var root: Node2D = selected_unit["root"]
-			camera.focus_anchor(root.global_position, _get_target_camera_rotation(selected_unit), CAMERA_RADIUS)
-
+			camera.focus_anchor(root.global_position, _get_target_camera_rotation(selected_unit), _get_camera_radius(selected_unit))
+			_update_camera_zoom_min(selected_unit)
 	_refresh_pilot_menu()
 
 
@@ -847,6 +855,31 @@ func _get_angle_offset(unit: Dictionary) -> float:
 func _get_target_camera_rotation(unit: Dictionary) -> float:
 	var root: Node2D = unit["root"]
 	return root.global_rotation + _get_angle_offset(unit)
+
+
+func _get_camera_radius(unit: Dictionary) -> float:
+	if unit.is_empty():
+		return CAMERA_RADIUS
+	var plat = unit.get("platform", null)
+	if plat == null:
+		return CAMERA_RADIUS
+	var b: Rect2i = plat.get_bounds()
+	var max_side_px: float = float(maxi(b.size.x, b.size.y)) * CELL_SIZE
+	return maxf(CAMERA_RADIUS, max_side_px * 1.5)
+
+
+func _update_camera_zoom_min(unit: Dictionary) -> void:
+	if camera == null or unit.is_empty():
+		return
+	var plat = unit.get("platform", null)
+	if plat == null:
+		return
+	var b: Rect2i = plat.get_bounds()
+	var size_px := Vector2(maxf(float(b.size.x) * CELL_SIZE, 1.0), maxf(float(b.size.y) * CELL_SIZE, 1.0))
+	var vp_size := get_viewport().get_visible_rect().size
+	# Fit the whole platform on screen with 25% margin
+	var fit_zoom := minf(vp_size.x / (size_px.x * 1.25), vp_size.y / (size_px.y * 1.25))
+	camera.set_zoom_min(minf(camera.ZOOM_MIN_BASE, fit_zoom))
 
 
 func _update_follow_angle() -> void:
@@ -874,7 +907,8 @@ func _set_piloting(on: bool, unit: Dictionary = selected_unit) -> void:
 		camera.set_follow(s, _get_angle_offset(unit))
 	else:
 		camera.clear_follow()
-		camera.set_anchor(s.global_position, CAMERA_RADIUS)
+		camera.set_anchor(s.global_position, _get_camera_radius(selected_unit))
+		_update_camera_zoom_min(selected_unit)
 		camera.anchor_rotation = _get_target_camera_rotation(unit)
 
 
@@ -1179,6 +1213,7 @@ func _toggle_admin_panel() -> void:
 		admin_panel.setup(registry)
 		admin_panel.item_spawn_selected.connect(_arm_item_spawn)
 		admin_panel.preset_spawn_selected.connect(_arm_preset_spawn)
+		admin_panel.single_platform_spawn_requested.connect(spawn_new_single_plate_platform)
 		admin_panel.asteroid_spawn_selected.connect(_arm_asteroid_spawn)
 		admin_panel.spawn_cancelled.connect(_clear_spawn_mode)
 		admin_panel.delete_mode_requested.connect(_toggle_delete_mode)
@@ -1681,3 +1716,84 @@ func _delete_platform(unit: Dictionary) -> void:
 	_refresh_hud_platforms()
 	if hud != null:
 		hud.show_status("Deleted platform '%s'" % u_name, Color(1.0, 0.55, 0.45))
+
+
+func _on_platform_hull_changed(plat) -> void:
+	for u in units:
+		if u["platform"] == plat:
+			var r = u["renderer"]
+			var s = u["shuttle"]
+			var b: Rect2i = plat.get_bounds()
+			var new_rend_pos: Vector2 = -(Vector2(b.position) + Vector2(b.size) * 0.5) * r.CELL_SIZE
+			var delta_local: Vector2 = new_rend_pos - r.position
+			if not delta_local.is_zero_approx():
+				r.position = new_rend_pos
+				var new_pos: Vector2 = s.global_position - delta_local.rotated(s.global_rotation)
+				s.global_position = new_pos
+				PhysicsServer2D.body_set_state(
+					s.get_rid(),
+					PhysicsServer2D.BODY_STATE_TRANSFORM,
+					Transform2D(s.global_rotation, new_pos)
+				)
+			s.refresh_layout()
+			if u == selected_unit and camera != null:
+				camera.radius = _get_camera_radius(u)
+				_update_camera_zoom_min(u)
+				if camera.follow_target == null:
+					camera.anchor = s.global_position
+			break
+
+
+## Creates a new 1-plate platform beside the currently selected unit.
+func spawn_new_single_plate_platform() -> Dictionary:
+	var base_pos := Vector2.ZERO
+	var offset_x := 180.0
+	if not selected_unit.is_empty():
+		var ref_s = selected_unit["shuttle"]
+		var ref_b: Rect2i = selected_unit["platform"].get_bounds()
+		base_pos = ref_s.global_position
+		offset_x = float(ref_b.size.x) * CELL_SIZE * 0.5 + 160.0
+	var platform = PlatformModel.single_cell()
+	var idx := units.size() + 1
+	var id := "platform_%d" % idx
+	var spawn_pos := base_pos + Vector2(offset_x, 0.0)
+
+	var shuttle = ShuttleFlightScript.new()
+	shuttle.name = id
+	shuttle.position = spawn_pos
+	add_child(shuttle)
+
+	var renderer = GridRendererScript.new()
+	renderer.name = "GridRenderer"
+	shuttle.add_child(renderer)
+	renderer.bind_platform(platform)
+	var b: Rect2i = platform.get_bounds()
+	renderer.position = -(Vector2(b.position) + Vector2(b.size) * 0.5) * renderer.CELL_SIZE
+	shuttle.bind_platform(platform)
+
+	var power := PowerNetwork.new()
+	var ticker = SimTicker.new(platform, SimTicker.DEFAULT_TICK_RATE)
+	ticker.add_system(power)
+	ticker.add_system(AdjacencyRules.new())
+	ticker.add_system(MiningSystem.new(registry, power, _resolve_laser_target))
+	ticker.add_system(ProductionSystem.new(registry, power))
+	ticker.add_system(ConveyorSystem.new())
+
+	world_input.add_platform(platform, renderer)
+
+	var unit := {
+		"id": id,
+		"name": "Platform %d" % idx,
+		"kind": "shuttle",
+		"root": shuttle,
+		"shuttle": shuttle,
+		"platform": platform,
+		"renderer": renderer,
+		"ticker": ticker,
+		"autopilot": AutopilotModel.new(),
+		"piloting": false,
+	}
+	units.append(unit)
+	if hud != null:
+		hud.show_status("Created %s (1 hull plate)" % unit["name"], Color(0.45, 0.9, 1.0))
+	return unit

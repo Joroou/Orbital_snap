@@ -250,3 +250,11 @@ func _grid_filter(entry, _pos: Vector2i, inv_name: String) -> bool:
 
 func _on_grid_changed(inv_name: String) -> void:
 	changed.emit(inv_name)
+
+func add_shaped_inventory(inv_name: String, layout_rows: Array, allow_tags: Array = [], deny_tags: Array = []) -> GridModel:
+	var grid := GridModel.new(1, 1)
+	grid.set_valid_cells_from_rows(layout_rows)
+	grid.placement_filter = Callable(self, "_grid_filter").bind(inv_name)
+	grid.changed.connect(_on_grid_changed.bind(inv_name))
+	_slots[inv_name] = {"grid": grid, "allow": allow_tags.duplicate(), "deny": deny_tags.duplicate()}
+	return grid

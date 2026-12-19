@@ -122,8 +122,11 @@ func hit_test(global_pos: Vector2) -> Dictionary:
 	for n in _grid_rects.keys():
 		var r: Rect2 = _grid_rects[n]
 		if r.has_point(p):
-			var c := Vector2i(floori((p.x - r.position.x) / CELL), floori((p.y - r.position.y) / CELL))
-			return {"zone": "grid", "inv": n, "cell": c}
+			var g = model.get_grid(n)
+			var rel := Vector2i(floori((p.x - r.position.x) / CELL), floori((p.y - r.position.y) / CELL))
+			var c: Vector2i = rel + g.bounds.position
+			if g.in_bounds(c):
+				return {"zone": "grid", "inv": n, "cell": c}
 	return {"zone": "frame"}
 
 
@@ -186,14 +189,14 @@ func _draw() -> void:
 	for n in _grid_rects.keys():
 		var r: Rect2 = _grid_rects[n]
 		var g = model.get_grid(n)
+		var b_pos: Vector2i = g.bounds.position
 		draw_string(font, Vector2(r.position.x, r.position.y - 4.0), "%s  %dx%d" % [n, g.width, g.height],
 				HORIZONTAL_ALIGNMENT_LEFT, r.size.x, 11, Color(0.75, 0.8, 0.9))
-		for cy in g.height:
-			for cx in g.width:
-				var col: Color = C_CELL_A if (cx + cy) % 2 == 0 else C_CELL_B
-				draw_rect(Rect2(r.position + Vector2(cx, cy) * CELL, Vector2(CELL, CELL)), col)
+		for c in g.get_valid_cells():
+			var col: Color = C_CELL_A if posmod(c.x + c.y, 2) == 0 else C_CELL_B
+			draw_rect(Rect2(r.position + Vector2(c - b_pos) * CELL, Vector2(CELL, CELL)), col)
 		for e in g.get_entries():
-			var er := Rect2(r.position + Vector2(e.origin) * CELL, Vector2(e.shape.width, e.shape.height) * CELL)
+			var er := Rect2(r.position + Vector2(e.origin - b_pos) * CELL, Vector2(e.shape.width, e.shape.height) * CELL)
 			draw_texture_rect(PlaceholderTextures.get_entry_texture(e), er, false)
 			if e.layer != "wire":
 				PlaceholderTextures.draw_label(self, e, er, 10)
@@ -204,6 +207,6 @@ func _draw() -> void:
 			for c in _hl_cells:
 				if not g.in_bounds(c):
 					continue
-				var hr := Rect2(r.position + Vector2(c) * CELL, Vector2(CELL, CELL))
+				var hr := Rect2(r.position + Vector2(c - b_pos) * CELL, Vector2(CELL, CELL))
 				draw_rect(hr, Color(_hl_color.r, _hl_color.g, _hl_color.b, 0.45))
 				draw_rect(hr, Color(_hl_color.r, _hl_color.g, _hl_color.b, 0.95), false, 2.0)
